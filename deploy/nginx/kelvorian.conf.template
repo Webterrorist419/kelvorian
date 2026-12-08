@@ -1,0 +1,87 @@
+# Подключается один раз в контексте http через /etc/nginx/conf.d/kelvorian.conf.
+map $uri $kelvorian_language {
+    default en;
+    ~^/(?<kelvorian_locale>en|ru|de|es|fr|pt|tr|pl|id|hi)(/|$) $kelvorian_locale;
+}
+server {
+    listen 80;
+    listen [::]:80;
+    server_name __DOMAIN__;
+    return 301 https://__DOMAIN__$request_uri;
+}
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name __DOMAIN__;
+    ssl_certificate __CERT__;
+    ssl_certificate_key __KEY__;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /opt/kelvorian/current/dist;
+    index index.html;
+    server_tokens off;
+    access_log off;
+    error_log /var/log/nginx/kelvorian-error.log warn;
+    client_max_body_size 600k;
+    client_body_timeout 5s;
+    send_timeout 15s;
+    include /etc/nginx/snippets/kelvorian-security.conf;
+    error_page 404 /$kelvorian_language/404/index.html;
+
+    location ^~ /admin {
+        proxy_pass http://127.0.0.1:8081;
+        include /etc/nginx/snippets/kelvorian-proxy.conf;
+    }
+    location = /api/admin/upload {
+        client_max_body_size 8m;
+        client_body_timeout 30s;
+        proxy_pass http://127.0.0.1:8081;
+        include /etc/nginx/snippets/kelvorian-proxy.conf;
+    }
+    location ^~ /_ads/ {
+        internal;
+        proxy_pass http://127.0.0.1:8081;
+        include /etc/nginx/snippets/kelvorian-proxy.conf;
+    }
+    location ^~ /media/ads/ {
+        proxy_pass http://127.0.0.1:8081;
+        include /etc/nginx/snippets/kelvorian-proxy.conf;
+    }
+
+    location ^~ /api/ {
+        proxy_pass http://127.0.0.1:8081;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_connect_timeout 2s;
+        proxy_read_timeout 16s;
+        proxy_send_timeout 5s;
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_no_cache 1;
+        proxy_cache_bypass 1;
+        proxy_hide_header Content-Security-Policy;
+        proxy_hide_header X-Content-Type-Options;
+        proxy_hide_header Referrer-Policy;
+        proxy_hide_header Permissions-Policy;
+    }
+    location /assets/ {
+        try_files $uri =404;
+        expires 7d;
+    }
+    location = /sw.js {
+        expires -1;
+        try_files $uri =404;
+    }
+    location = /manifest.webmanifest {
+        default_type application/manifest+json;
+        expires -1;
+        try_files $uri =404;
+    }
+    location ~ /\. { deny all; }
+    location / {
+        ssi on;
+        ssi_silent_errors on;
+        expires -1;
+        try_files $uri $uri/ =404;
+    }
+}
