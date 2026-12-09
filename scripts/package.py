@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/'Kelvorian.zip'
-FOLDERS=('frontend','backend','scripts','deploy','tests','docs','dist')
+FOLDERS=('frontend','backend','telegram_bot','scripts','deploy','tests','docs','dist')
 FILES=('install.sh','.env.example','.gitignore','package.json','package-lock.json','site.config.json','requirements.txt','requirements-dev.txt','README.md','THIRD_PARTY.md')
 SKIP={'__pycache__','.pytest_cache','.qa','node_modules','.venv','.git','.local-data'}
 

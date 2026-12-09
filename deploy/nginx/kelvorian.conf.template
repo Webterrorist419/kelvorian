@@ -27,6 +27,8 @@ server {
     include /etc/nginx/snippets/kelvorian-security.conf;
     error_page 404 /$kelvorian_language/404/index.html;
 
+    location ^~ /api/internal/ { return 404; }
+
     location ^~ /admin {
         proxy_pass http://127.0.0.1:8081;
         include /etc/nginx/snippets/kelvorian-proxy.conf;

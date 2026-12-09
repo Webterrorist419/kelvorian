@@ -111,6 +111,30 @@ class ValidationTests(unittest.TestCase):
             self.assertEqual(main([]), 0)
         self.assertIn('Полностью удалить сайт', output.getvalue())
 
+    def test_visible_password_and_token_inputs_with_numeric_owner_id(self):
+        token = '123456789:' + 'KELVORIAN_TEST_TOKEN_NOT_REAL_0000'
+        answers = iter(['Visible-password-2026', 'Visible-password-2026', token, '@wrong', '-5', '0', '123456789', '987654321'])
+        prompts = []
+        installer = Installer(ask=lambda prompt: (prompts.append(prompt), next(answers))[1], say=lambda _: None, bot_lookup=lambda value: 'KelvorianTestBot' if value == token else '')
+        encoded = installer.collect_password()
+        settings = installer.collect_telegram(Settings('tools.example.com','/cert','/key',encoded))
+        self.assertTrue(verify_password('Visible-password-2026', encoded))
+        self.assertEqual(settings.telegram_token, token)
+        self.assertEqual(settings.telegram_admin_id, '987654321')
+        self.assertNotIn(token, repr(settings))
+        self.assertNotIn(token, json.dumps(settings.public()))
+        self.assertTrue(any('Токен бота' in prompt for prompt in prompts))
+
+    def test_existing_bot_token_is_preserved_without_echoing_in_prompt(self):
+        token = '123456789:' + 'KELVORIAN_TEST_TOKEN_NOT_REAL_0000'
+        settings = Settings('tools.example.com','/cert','/key', PASSWORD_HASH, telegram_token=token, telegram_admin_id='987654321', telegram_username='KelvorianTestBot')
+        answers = iter(['',''])
+        prompts = []
+        installer = Installer(ask=lambda prompt: (prompts.append(prompt), next(answers))[1], say=lambda _: None, bot_lookup=lambda _: 'KelvorianTestBot')
+        self.assertEqual(installer.collect_telegram(settings), settings)
+        self.assertNotIn(token, '\n'.join(prompts))
+
+
 
 class LifecycleTests(unittest.TestCase):
     def setUp(self):
@@ -210,25 +234,32 @@ class LifecycleTests(unittest.TestCase):
         self.assertTrue(verify_password('long-password-2026', result.password_hash))
         self.assertNotIn('long-password-2026', repr(result))
 
-    def test_update_preserves_advertisements_and_removes_legacy_service(self):
+    def test_update_preserves_advertisements_bot_credentials_and_analytics(self):
+        token = '123456789:' + 'KELVORIAN_TEST_TOKEN_NOT_REAL_0000'
+        self.settings.telegram_token = token
+        self.settings.telegram_admin_id = '987654321'
+        self.settings.telegram_username = 'KelvorianTestBot'
         self.installer.install(self.settings)
         data = self.paths.data / 'advertisements.json'
         data.write_text('{"enabled":true,"ads":[]}', encoding='utf-8')
-        values = read_env(self.paths.env)
-        values['TELEGRAM_BOT_TOKEN'] = 'obsolete-test-value'
-        atomic_write(self.paths.env, env_text(values), 0o600)
-        self.paths.unit('kelvorian-bot.service').write_text('# ' + OWNER, encoding='utf-8')
-        self.runner.active.add('kelvorian-bot.service')
-        self.runner.enabled.add('kelvorian-bot.service')
+        analytics = self.paths.data / 'analytics.sqlite3'
+        analytics.write_bytes(b'preserved-test-database')
+        first_env = read_env(self.paths.env)
         self.paths.legacy_available.parent.mkdir(parents=True, exist_ok=True)
         self.paths.legacy_available.write_text('# ' + OWNER, encoding='utf-8')
         self.paths.enabled.parent.mkdir(parents=True, exist_ok=True)
         self.paths.enabled.symlink_to(self.paths.legacy_available)
         self.installer.install(self.installer.saved_settings())
+        values = read_env(self.paths.env)
         self.assertEqual(data.read_text('utf-8'), '{"enabled":true,"ads":[]}')
-        self.assertNotIn('TELEGRAM_BOT_TOKEN', read_env(self.paths.env))
-        self.assertFalse(self.paths.unit('kelvorian-bot.service').exists())
-        self.assertNotIn('kelvorian-bot.service', self.runner.active)
+        self.assertEqual(analytics.read_bytes(), b'preserved-test-database')
+        for key in ('TELEGRAM_BOT_TOKEN','TELEGRAM_ADMIN_ID','TELEGRAM_INTERNAL_KEY','ANALYTICS_SECRET','ADMIN_PASSWORD_HASH'):
+            self.assertEqual(values[key], first_env[key])
+        self.assertIn('kelvorian-bot.service', self.runner.active)
+        self.assertIn('telegram_bot.main', self.paths.unit('kelvorian-bot.service').read_text('utf-8'))
+        self.assertNotIn(token, repr(self.runner.commands))
+        self.assertNotIn(token, self.paths.state.read_text('utf-8'))
+        self.assertNotIn(token, self.paths.config.read_text('utf-8'))
         self.assertFalse(self.paths.enabled.is_symlink())
         self.assertFalse(self.paths.legacy_available.exists())
 

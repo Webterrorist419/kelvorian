@@ -1,4 +1,5 @@
 import {$,t,pageData,icon} from './lib/ui.js';
+import './analytics.js';
 const safeStore=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
 if(pageData.root){try{const lang=localStorage.getItem('kelvorian-language');if(lang&&lang!==pageData.lang&&/^(en|ru|de|es|fr|pt|tr|pl|id|hi)$/.test(lang))location.replace(`/${lang}/`);}catch{}}
 safeStore('kelvorian-language',pageData.lang);

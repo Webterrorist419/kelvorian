@@ -1,5 +1,6 @@
 import asyncio
 import ipaddress
+import hmac
 import json
 import os
 import re
@@ -7,7 +8,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse, RedirectResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.staticfiles import StaticFiles
@@ -18,6 +19,7 @@ from backend.security.proxy import client_ip, parse_networks
 from backend.services.certificates import check_certificate
 from backend.services.dns import query_records
 from backend.services.advertising import AdStore, AdConfig
+from backend.services.analytics import Analytics
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -28,6 +30,7 @@ app = FastAPI(title='Kelvorian API', docs_url=None, redoc_url=None, openapi_url=
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
 admin_auth = AdminAuth()
 ad_store = AdStore(os.getenv('KELVORIAN_DATA_DIR', str(ROOT / '.local-data')))
+analytics = Analytics(ad_store.directory, DIST, os.getenv('PUBLIC_ORIGIN', 'https://kelvorian.com'))
 
 def observed_ip(request: Request):
     peer = request.client.host if request.client else '127.0.0.1'
@@ -37,7 +40,7 @@ def observed_ip(request: Request):
 async def security(request: Request, call_next):
     is_api = request.url.path.startswith('/api/')
     is_admin = request.url.path.startswith(('/admin', '/api/admin'))
-    if is_api and not limiter.allow(observed_ip(request)):
+    if is_api and not request.url.path.startswith(('/api/analytics/', '/api/internal/')) and not limiter.allow(observed_ip(request)):
         response = JSONResponse({'error': 'rateLimit'}, status_code=429, headers={'Retry-After': '60'})
     else:
         try:
@@ -146,6 +149,82 @@ async def admin_ads(request: Request):
     admin_auth.require(request)
     return ad_store.read()
 
+@app.get('/api/admin/analytics')
+async def admin_analytics(request: Request, days: int = 1):
+    admin_auth.require(request)
+    return await asyncio.to_thread(analytics.summary, days)
+
+def analytics_origin(request):
+    if request.headers.get('origin') != analytics.origin or request.headers.get('sec-fetch-site', 'same-origin') != 'same-origin':
+        raise HTTPException(403, 'Недопустимый источник запроса.')
+
+@app.post('/api/analytics/challenge')
+async def analytics_challenge(request: Request):
+    analytics_origin(request)
+    data = await small_json(request, 4096)
+    if not isinstance(data, dict): raise HTTPException(400, 'Некорректный запрос.')
+    if request.cookies.get(admin_auth.cookie): return Response(status_code=204)
+    result = analytics.challenge(data, observed_ip(request), request.headers.get('user-agent', ''))
+    return result if result else Response(status_code=204)
+
+@app.post('/api/analytics/confirm')
+async def analytics_confirm(request: Request):
+    analytics_origin(request)
+    data = await small_json(request, 512)
+    if not isinstance(data, dict): raise HTTPException(400, 'Некорректный запрос.')
+    accepted = await asyncio.to_thread(analytics.confirm, data, observed_ip(request), request.headers.get('user-agent', ''))
+    return {'accepted': accepted}
+
+def internal_bot(request):
+    key = os.getenv('TELEGRAM_INTERNAL_KEY', '')
+    peer = request.client.host if request.client else ''
+    try: local = ipaddress.ip_address(peer).is_loopback
+    except ValueError: local = False
+    supplied = request.headers.get('x-kelvorian-bot-key', '')
+    if not key or not local or not hmac.compare_digest(supplied.encode(), key.encode()):
+        raise HTTPException(404, 'Не найдено.')
+
+@app.get('/api/internal/telegram/ads')
+async def bot_ads(request: Request):
+    internal_bot(request)
+    return ad_store.read()
+
+@app.put('/api/internal/telegram/ads')
+async def bot_save_ads(request: Request):
+    internal_bot(request)
+    try: config = AdConfig.model_validate(await small_json(request))
+    except ValueError: raise HTTPException(400, 'Проверьте поля объявления, ссылку HTTPS и место показа.') from None
+    return await asyncio.to_thread(ad_store.save, config)
+
+@app.get('/api/internal/telegram/analytics')
+async def bot_analytics(request: Request, days: int = 1):
+    internal_bot(request)
+    return await asyncio.to_thread(analytics.summary, days)
+
+@app.get('/api/internal/telegram/notifications/settings')
+async def bot_notification_settings(request: Request):
+    internal_bot(request)
+    return await asyncio.to_thread(analytics.notification_settings)
+
+@app.put('/api/internal/telegram/notifications/settings')
+async def bot_save_notification_settings(request: Request):
+    internal_bot(request)
+    data = await small_json(request, 256)
+    if not isinstance(data, dict) or type(data.get('enabled')) is not bool: raise HTTPException(400, 'Укажите состояние уведомлений.')
+    return await asyncio.to_thread(analytics.notification_settings, data['enabled'])
+
+@app.get('/api/internal/telegram/notifications')
+async def bot_notifications(request: Request):
+    internal_bot(request)
+    return {'items': await asyncio.to_thread(analytics.pending_notifications)}
+
+@app.post('/api/internal/telegram/notifications/{identifier}/ack')
+async def bot_ack_notification(request: Request, identifier: str):
+    internal_bot(request)
+    if not re.fullmatch(r'[a-f0-9]{32}', identifier): raise HTTPException(400, 'Неверный идентификатор.')
+    await asyncio.to_thread(analytics.acknowledge, identifier)
+    return {'ok': True}
+
 @app.put('/api/admin/ads')
 async def admin_save_ads(request: Request):
     admin_auth.require(request, write=True)
@@ -156,6 +235,14 @@ async def admin_save_ads(request: Request):
 @app.post('/api/admin/upload')
 async def admin_upload(request: Request):
     admin_auth.require(request, write=True)
+    return await upload_image(request)
+
+@app.post('/api/internal/telegram/upload')
+async def bot_upload(request: Request):
+    internal_bot(request)
+    return await upload_image(request)
+
+async def upload_image(request):
     if request.headers.get('content-type', '').split(';')[0] not in ('image/png', 'image/jpeg', 'image/webp'):
         raise HTTPException(400, 'Выберите изображение PNG, JPEG или WebP.')
     body = bytearray()

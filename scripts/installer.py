@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-import getpass
+import secrets
 import os
 import re
 import shlex
@@ -22,8 +22,8 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1]
 OWNER = 'kelvorian-installer-v2'
-SERVICE_NAMES = ('kelvorian-api.service',)
-LEGACY_SERVICE = 'kelvorian-bot.service'
+SERVICE_NAMES = ('kelvorian-api.service', 'kelvorian-bot.service')
+BOT_SERVICE = 'kelvorian-bot.service'
 sys.path.insert(0, str(SOURCE))
 from backend.security.passwords import hash_password
 from scripts.nginx_repository import install_official_nginx, NginxRepositoryError
@@ -81,6 +81,9 @@ class Settings:
     password_hash: str = field(default='', repr=False)
     username: str = 'admin'
     feedback: str = ''
+    telegram_token: str = field(default='', repr=False)
+    telegram_admin_id: str = ''
+    telegram_username: str = ''
 
     def public(self):
         return {'domain': self.domain, 'cert': self.cert, 'key': self.key,
@@ -171,6 +174,19 @@ def validate_certificates(cert, key):
         raise InstallerError('Не удалось прочитать сертификат и ключ: проверьте формат PEM, соответствие пары и отсутствие пароля на ключе.') from None
 
 
+def lookup_bot(token):
+    if not re.fullmatch(r'\d+:[A-Za-z0-9_-]{20,200}', token):
+        raise InstallerError('Формат токена неверен. Скопируйте токен целиком из BotFather.')
+    request = urllib.request.Request('https://api.telegram.org/bot' + token + '/getMe', data=b'{}', headers={'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response: result = json.loads(response.read(65536))
+        bot = result.get('result', {})
+        if not result.get('ok') or not bot.get('is_bot') or not re.fullmatch(r'[A-Za-z0-9_]{5,32}', bot.get('username', '')): raise ValueError()
+        return bot['username']
+    except (OSError, ValueError):
+        raise InstallerError('Не удалось проверить токен через Telegram. Проверьте токен и доступ сервера к api.telegram.org.') from None
+
+
 class Runner:
     def __init__(self, path): self.path = path
 
@@ -203,12 +219,14 @@ def wait_health():
 
 class Installer:
     def __init__(self, paths=None, *, source=SOURCE, runner=None, ask=input, say=print,
-                 health=wait_health, which=shutil.which, secret=getpass.getpass):
+                 health=wait_health, which=shutil.which, secret=None, bot_lookup=lookup_bot):
         self.paths = paths or Paths()
         self.source = Path(source).resolve()
         self.runner = runner or Runner(self.paths.log)
         self.ask, self.say = ask, say
-        self.health, self.which, self.secret = health, which, secret
+        self.health, self.which = health, which
+        self.secret = secret or (lambda label: self.ask(label))
+        self.bot_lookup = bot_lookup
 
     def state(self):
         if not self.paths.state.exists(): return {}
@@ -238,7 +256,8 @@ class Installer:
                     if name == 'ssl_certificate' and not cert: cert = value
                     if name == 'ssl_certificate_key' and not key: key = value
         return Settings(domain, cert, key, env.get('ADMIN_PASSWORD_HASH', ''), env.get('ADMIN_USERNAME', 'admin'),
-                        public.get('feedback') or config.get('feedbackUrl', ''))
+                        public.get('feedback') or config.get('feedbackUrl', ''), env.get('TELEGRAM_BOT_TOKEN', ''),
+                        env.get('TELEGRAM_ADMIN_ID', ''), env.get('TELEGRAM_BOT_USERNAME', ''))
 
     def prompt(self, label, default=''):
         suffix = f' [{default}]' if default else ''
@@ -266,10 +285,29 @@ class Installer:
         password_hash = old.password_hash
         if not password_hash or self.ask('Сменить пароль администратора? [д/Н]: ').strip().lower() in ('д', 'да'):
             password_hash = self.collect_password()
-        return Settings(domain, cert, key, password_hash, username, old.feedback)
+        return Settings(domain, cert, key, password_hash, username, old.feedback, old.telegram_token, old.telegram_admin_id, old.telegram_username)
+
+    def collect_telegram(self, settings):
+        self.say('\nАдминистраторский Telegram-бот. Ввод токена отображается.')
+        hint = 'Ввод — сохранить; «нет» — отключить' if settings.telegram_token else 'Ввод — пока не подключать'
+        while True:
+            entered = self.ask('Токен бота (' + hint + '): ').strip()
+            token = '' if entered.lower() == 'нет' else entered or settings.telegram_token
+            if not token:
+                settings.telegram_token = settings.telegram_admin_id = settings.telegram_username = ''
+                return settings
+            try: username = self.bot_lookup(token); break
+            except InstallerError as error: self.say(str(error))
+        while True:
+            identifier = self.prompt('Ваш числовой Telegram ID — доступ к боту получит только этот аккаунт', settings.telegram_admin_id)
+            if re.fullmatch(r'[1-9][0-9]{0,18}', identifier) and int(identifier) < 2 ** 63 and identifier != token.split(':', 1)[0]: break
+            self.say('Укажите положительный числовой ID своего личного Telegram-аккаунта. Имя @username и ID самого бота не подходят.')
+        settings.telegram_token, settings.telegram_admin_id, settings.telegram_username = token, identifier, username
+        self.say('Бот подтверждён: @' + username)
+        return settings
 
     def collect_password(self):
-        self.say('Задайте пароль администратора: от 12 до 256 символов. Ввод пароля скрыт.')
+        self.say('Задайте пароль администратора: от 12 до 256 символов. Ввод пароля отображается.')
         while True:
             password = self.secret('Пароль администратора: ')
             if not 12 <= len(password) <= 256:
@@ -323,7 +361,7 @@ class Installer:
                 raise InstallerError('Имя включённого сайта Kelvorian занято другим файлом. Другие сайты не изменены.')
         signatures = [(path, 'root /opt/kelvorian/current/dist;') for path in (self.paths.available, self.paths.legacy_available)]
         signatures += [(self.paths.snippet, 'add_header Content-Security-Policy'), (self.paths.proxy, 'proxy_pass')]
-        signatures += [(self.paths.unit(name), '/opt/kelvorian/current/.venv/bin/python') for name in (*SERVICE_NAMES, LEGACY_SERVICE)]
+        signatures += [(self.paths.unit(name), '/opt/kelvorian/current/.venv/bin/python') for name in SERVICE_NAMES]
         for path, signature in signatures:
             if path.exists() and signature not in path.read_text('utf-8') and OWNER not in path.read_text('utf-8'):
                 raise InstallerError(f'Файл {path} не принадлежит Kelvorian. Изменение или удаление отменено.')
@@ -386,6 +424,8 @@ class Installer:
                 raise InstallerError('Храните общие SSL-сертификаты и ключи вне каталогов Kelvorian, например в /etc/ssl.')
         if not re.fullmatch(r'[A-Za-z0-9._-]{3,64}', settings.username):
             raise InstallerError('Логин администратора указан некорректно.')
+        if settings.telegram_token and (not re.fullmatch(r'\d+:[A-Za-z0-9_-]{20,200}', settings.telegram_token) or not re.fullmatch(r'[1-9][0-9]{0,18}', settings.telegram_admin_id) or int(settings.telegram_admin_id) >= 2 ** 63):
+            raise InstallerError('Задайте токен и числовой Telegram ID администратора через установщик.')
         if not re.fullmatch(r'pbkdf2_sha256\$600000\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+', settings.password_hash):
             raise InstallerError('Задайте пароль администратора через меню установки.')
         self.ensure_dependencies()
@@ -421,10 +461,12 @@ class Installer:
         self.runner.run(['chown', '-R', 'root:kelvorian', str(release)])
         self.runner.run(['chmod', '-R', 'g+rX,o+rX', str(release)])
         values = read_env(self.paths.env) if self.paths.env.exists() else read_env(self.source / '.env.example')
-        values.pop('TELEGRAM_BOT_TOKEN', None)
         values.pop('FEEDBACK_URL', None)
         values.update(PUBLIC_ORIGIN='https://' + settings.domain, ADMIN_USERNAME=settings.username, ADMIN_PASSWORD_HASH=settings.password_hash,
-                      ADMIN_COOKIE_SECURE='1', KELVORIAN_DATA_DIR='/var/lib/kelvorian')
+                      ADMIN_COOKIE_SECURE='1', KELVORIAN_DATA_DIR='/var/lib/kelvorian',
+                      TELEGRAM_BOT_TOKEN=settings.telegram_token, TELEGRAM_ADMIN_ID=settings.telegram_admin_id,
+                      TELEGRAM_BOT_USERNAME=settings.telegram_username, TELEGRAM_INTERNAL_KEY=values.get('TELEGRAM_INTERNAL_KEY') or secrets.token_urlsafe(32),
+                      ANALYTICS_SECRET=values.get('ANALYTICS_SECRET') or secrets.token_urlsafe(32))
         self.paths.data.mkdir(parents=True, mode=0o700, exist_ok=True)
         self.runner.run(['chown', '-R', 'kelvorian:kelvorian', str(self.paths.data)])
         self.runner.run(['chmod', '0700', str(self.paths.data)])
@@ -435,18 +477,18 @@ class Installer:
                    self.paths.snippet: ('# ' + OWNER + '\n' + (self.source / 'deploy/nginx/security.conf').read_text('utf-8'), 0o644)}
         for name in SERVICE_NAMES:
             targets[self.paths.unit(name)] = ('# ' + OWNER + '\n' + (self.source / 'deploy/systemd' / name).read_text('utf-8'), 0o644)
-        for path in (self.paths.legacy_available, self.paths.unit(LEGACY_SERVICE)):
+        for path in (self.paths.legacy_available,):
             if path.exists(): targets[path] = (None, 0o644)
         snapshots = {path: path.read_bytes() if path.exists() else None for path in targets}
         had_enabled = self.paths.enabled.is_symlink()
-        bot_was_active = self.runner.ok(['systemctl', 'is-active', '--quiet', LEGACY_SERVICE])
-        bot_was_enabled = self.runner.ok(['systemctl', 'is-enabled', '--quiet', LEGACY_SERVICE])
+        bot_was_active = self.runner.ok(['systemctl', 'is-active', '--quiet', BOT_SERVICE])
+        bot_was_enabled = self.runner.ok(['systemctl', 'is-enabled', '--quiet', BOT_SERVICE])
         try:
             # Сначала останавливаем прежнюю службу: после удаления её файла systemd может отказаться выполнить --now.
-            if self.paths.unit(LEGACY_SERVICE) in targets or bot_was_active or bot_was_enabled:
-                self.runner.run(['systemctl', 'stop', LEGACY_SERVICE], check=False)
-                self.runner.run(['systemctl', 'disable', LEGACY_SERVICE], check=False)
-                if self.runner.ok(['systemctl', 'is-active', '--quiet', LEGACY_SERVICE]):
+            if self.paths.unit(BOT_SERVICE).exists() or bot_was_active or bot_was_enabled:
+                self.runner.run(['systemctl', 'stop', BOT_SERVICE], check=False)
+                self.runner.run(['systemctl', 'disable', BOT_SERVICE], check=False)
+                if self.runner.ok(['systemctl', 'is-active', '--quiet', BOT_SERVICE]):
                     raise InstallerError('Не удалось остановить прежнюю службу. Проверьте systemd и повторите обновление.')
             for path, (content, mode) in targets.items():
                 if content is None:
@@ -460,6 +502,13 @@ class Installer:
             self.runner.run(['systemctl', 'restart', 'kelvorian-api.service'])
             if not self.health() or not self.runner.ok(['systemctl', 'is-active', '--quiet', 'kelvorian-api.service']):
                 raise InstallerError('Серверный API не прошёл проверку запуска.')
+            if settings.telegram_token:
+                self.runner.run(['systemctl', 'enable', BOT_SERVICE])
+                self.runner.run(['systemctl', 'restart', BOT_SERVICE])
+                if not self.runner.ok(['systemctl', 'is-active', '--quiet', BOT_SERVICE]):
+                    raise InstallerError('Не удалось запустить администратора Telegram. Проверьте журнал службы.')
+            else:
+                self.runner.run(['systemctl', 'disable', '--now', BOT_SERVICE], check=False)
             self.runner.run(['systemctl', 'enable', 'nginx'])
             if self.runner.ok(['systemctl', 'is-active', '--quiet', 'nginx']): self.runner.run(['systemctl', 'reload', 'nginx'])
             else: self.runner.run(['systemctl', 'start', 'nginx'])
@@ -475,9 +524,9 @@ class Installer:
             self.runner.run(['systemctl', 'daemon-reload'], check=False)
             if old_release:
                 self.runner.run(['systemctl', 'restart', 'kelvorian-api.service'], check=False)
-                if bot_was_active: self.runner.run(['systemctl', 'restart', LEGACY_SERVICE], check=False)
-                elif self.paths.unit(LEGACY_SERVICE).exists(): self.runner.run(['systemctl', 'stop', LEGACY_SERVICE], check=False)
-                if self.paths.unit(LEGACY_SERVICE).exists(): self.runner.run(['systemctl', 'enable' if bot_was_enabled else 'disable', LEGACY_SERVICE], check=False)
+                if bot_was_active: self.runner.run(['systemctl', 'restart', BOT_SERVICE], check=False)
+                elif self.paths.unit(BOT_SERVICE).exists(): self.runner.run(['systemctl', 'stop', BOT_SERVICE], check=False)
+                if self.paths.unit(BOT_SERVICE).exists(): self.runner.run(['systemctl', 'enable' if bot_was_enabled else 'disable', BOT_SERVICE], check=False)
                 self.runner.run(['systemctl', 'reload', 'nginx'], check=False)
             else:
                 for name in SERVICE_NAMES: self.runner.run(['systemctl', 'disable', '--now', name], check=False)
@@ -490,6 +539,10 @@ class Installer:
         self.say('\nKelvorian успешно установлен или обновлён: https://' + settings.domain)
         self.say('Кабинет администратора: https://' + settings.domain + '/admin/')
         self.say('Логин администратора: ' + settings.username)
+        if settings.telegram_token:
+            self.say('Telegram-бот: @' + settings.telegram_username + '. Администратор: ' + settings.telegram_admin_id)
+            self.say('Откройте своего бота в Telegram и отправьте /start. Уведомления о посещениях можно включать и выключать в его меню.')
+        else: self.say('Telegram-бот пока не подключён. Его можно настроить при следующем запуске установщика.')
         self.say('Настройки: ' + str(self.paths.config_dir))
         self.say('Журнал установки: ' + str(self.paths.log))
 
@@ -510,12 +563,12 @@ class Installer:
             self.say('Удаление отменено.')
             return False
         self.say('Останавливаю службы Kelvorian.')
-        for name in (*SERVICE_NAMES, LEGACY_SERVICE):
+        for name in SERVICE_NAMES:
             self.runner.run(['systemctl', 'disable', '--now', name], check=False)
             if self.runner.ok(['systemctl', 'is-active', '--quiet', name]):
                 raise InstallerError('Служба Kelvorian не остановилась. Файлы установки сохранены; проверьте состояние службы.')
         if self.paths.enabled.is_symlink(): self.paths.enabled.unlink()
-        for path in (self.paths.available, self.paths.legacy_available, self.paths.snippet, self.paths.proxy, *(self.paths.unit(name) for name in (*SERVICE_NAMES, LEGACY_SERVICE))):
+        for path in (self.paths.available, self.paths.legacy_available, self.paths.snippet, self.paths.proxy, *(self.paths.unit(name) for name in SERVICE_NAMES)):
             if path.exists() or path.is_symlink(): path.unlink()
         self.runner.run(['systemctl', 'daemon-reload'])
         self.runner.run(['systemctl', 'reset-failed', *SERVICE_NAMES], check=False)
@@ -543,7 +596,7 @@ def main(argv=None):
     actions = {'--сброс-пароля': 'password', '--установка': 'install', '--обновление': 'update', '--удаление': 'uninstall',
                '--install': 'install', '--update': 'update', '--uninstall': 'uninstall'}
     if arguments in (['--помощь'], ['--help'], ['-h']):
-        print('Управление Kelvorian\nЗапуск меню: sudo bash scripts/install.sh\nДействия: --установка, --обновление, --удаление, --сброс-пароля\nNginx устанавливается из официального репозитория nginx.org. Пароль администратора вводится скрыто.')
+        print('Управление Kelvorian\nЗапуск меню: sudo bash scripts/install.sh\nДействия: --установка, --обновление, --удаление, --сброс-пароля\nNginx устанавливается из официального репозитория nginx.org. Токен бота и пароль администратора вводятся видимо.')
         return 0
     if arguments:
         if len(arguments) != 1 or arguments[0] not in actions:
@@ -570,10 +623,10 @@ def main(argv=None):
         if (not settings.cert or not settings.key or not settings.password_hash
                 or input('Изменить домен, SSL или параметры кабинета? [д/Н]: ').strip().lower() in ('д', 'да')):
             settings = installer.collect_settings(settings)
-        installer.install(settings)
+        installer.install(installer.collect_telegram(settings))
     else:
         previous = installer.saved_settings() if installer.paths.config.exists() else None
-        installer.install(installer.collect_settings(previous))
+        installer.install(installer.collect_telegram(installer.collect_settings(previous)))
     return 0
 
 

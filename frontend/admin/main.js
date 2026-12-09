@@ -21,6 +21,8 @@ if($('#login-form')){
  $('#show-password').addEventListener('click',()=>{const input=$('#admin-password'),show=input.type==='password';input.type=show?'text':'password';$('#show-password').textContent=show?'Скрыть':'Показать';$('#show-password').setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');});
  $('#login-form').addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.target);run(async()=>{await api('/api/admin/login',{method:'POST',body:JSON.stringify(Object.fromEntries(data))});location.replace('/admin/');});});
 }else{
+ async function loadAnalytics(){const data=await api('/api/admin/analytics?days='+$('#analytics-period').value);$('#analytics-visits').textContent=String(data.visits);$('#analytics-views').textContent=String(data.pageviews);$('#analytics-pages').innerHTML=data.pages.length?data.pages.map(item=>`<li>${esc(item.path)} · ${item.views}</li>`).join(''):'<li>Пока нет данных</li>';$('#analytics-sources').innerHTML=data.sources.length?data.sources.map(item=>`<li>${esc(item.source)} · ${item.visits}</li>`).join(''):'<li>Пока нет данных</li>';}
+ $('#analytics-period').addEventListener('change',()=>run(loadAnalytics));
  function preview(){const values=new FormData(form);$('#preview-title').textContent=values.get('title')||'Заголовок объявления';$('#preview-text').textContent=values.get('text')||'';$('#preview-text').hidden=!values.get('text');$('#preview-url').textContent=values.get('url')||'';$('#preview-image').hidden=!image;if(image)$('#preview-image').src=image;else $('#preview-image').removeAttribute('src');$('#remove-banner').hidden=!image;}
  function reset(ad=null){form.reset();editing=ad?.id||'';image=ad?.image||'';if(ad){for(const key of ['title','text','url','position'])form.elements[key].value=ad[key];form.elements.enabled.checked=ad.enabled;}$('#editor-title').textContent=ad?'Редактировать объявление':'Новое объявление';$('#save-ad').lastChild.textContent=ad?'Сохранить изменения':'Сохранить объявление';$('#cancel-edit').textContent=ad?'Отменить редактирование':'Очистить';dirty=false;preview();}
  function mayReset(){return !dirty||confirm('Есть несохранённые изменения. Закрыть их?');}
@@ -43,5 +45,5 @@ if($('#login-form')){
  });
  $('#logout').addEventListener('click',()=>{if(mayReset())run(async()=>{await api('/api/admin/logout',{method:'POST'});dirty=false;location.replace('/admin/login/');});});
  addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue='';}});
- run(async()=>{const session=await api('/api/admin/session');csrf=session.csrf;config=await api('/api/admin/ads');render();reset();});
+ run(async()=>{const session=await api('/api/admin/session');csrf=session.csrf;config=await api('/api/admin/ads');render();reset();await loadAnalytics();});
 }

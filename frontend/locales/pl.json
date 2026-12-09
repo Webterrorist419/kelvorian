@@ -174,7 +174,7 @@
   "openMiniApp": "Otwórz Mini App",
   "legalPrivacy1": "Obrazy, QR, hasła, liczby i JSON są przetwarzane w przeglądarce, bez przesyłania i zapisywania. Zapytania DNS i SSL trafiają do API. Wykrywanie IP ujawnia serwerowi adres połączenia.",
   "legalPrivacy2": "Język i motyw są zapisywane w przeglądarce. PWA może buforować publiczne strony do pracy offline. Panel administratora i odpowiedzi API nigdy nie trafiają do pamięci offline.",
-  "legalPrivacy3": "Lokalne narzędzia przetwarzają dane na Twoim urządzeniu. Narzędzia sieciowe wysyłają tylko wskazaną domenę lub adres. Nie ma kont odwiedzających ani śledzących plików cookie. Tylko prywatny panel administratora używa bezpiecznego pliku cookie sesji. Reklamami zarządza właściciel; mogą one prowadzić do zewnętrznych witryn.",
+  "legalPrivacy3": "Własna analityka liczy aktywne wizyty po 3 sekundach widocznej strony i działaniu użytkownika. Losowy identyfikator w pamięci sesji grupuje odsłony; znane boty są filtrowane. Ścieżka strony, domena źródła i czas są przechowywane do 90 dni, bez surowych adresów IP i identyfikatorów przeglądarki. Właściciel może otrzymywać powiadomienia w prywatnym bocie Telegram. Zewnętrzne reklamy mają własne zasady prywatności.",
   "legalTerms1": "Kelvorian oferuje darmowe narzędzia bez rejestracji. Używaj ich zgodnie z prawem i weryfikuj ważne wyniki. Kontrole sieciowe dotyczą zasobów publicznych; nie obchodź zabezpieczeń.",
   "legalTerms2": "Narzędzia są dostępne bez gwarancji ciągłości czy przydatności. Przeglądarka, pamięć i sieć mogą wpływać na wyniki. Przed zastąpieniem plików zrób kopie.",
   "legalAbout1": "Kelvorian to narzędzia do obrazów, sieci, programowania i bezpiecznego generowania. Jeden interfejs, dziesięć języków, bez konta.",

@@ -174,7 +174,7 @@
   "openMiniApp": "Mini App’i aç",
   "legalPrivacy1": "Görseller, QR içeriği, parolalar, sayılar ve JSON tarayıcıda işlenir; yüklenmez veya saklanmaz. DNS ve SSL sorguları API’mize gönderilir. IP tespiti bağlantı adresinizi sunucuya gösterir.",
   "legalPrivacy2": "Dil ve tema tercihleriniz tarayıcınızda saklanır. PWA, çevrimdışı kullanım için herkese açık sayfaları önbelleğe alabilir. Yönetici paneli ve API yanıtları hiçbir zaman çevrimdışı önbelleğe dahil edilmez.",
-  "legalPrivacy3": "Yerel araçlar verileri cihazınızda işler. Ağ araçları yalnızca istenen alan adını veya adresi gönderir. Ziyaretçi hesabı ve izleme çerezi yoktur. Yalnızca özel yönetici paneli güvenli bir oturum çerezi kullanır. Reklamlar site sahibi tarafından yönetilir ve harici sitelere bağlantı verebilir.",
+  "legalPrivacy3": "Yerel analiz, görünür sayfada 3 saniye ve bir kullanıcı eyleminden sonra aktif ziyaretleri sayar. Oturum depolamasındaki rastgele kimlik sayfa görüntülemelerini gruplar; bilinen botlar filtrelenir. Sayfa yolu, kaynak alan adı ve zaman en fazla 90 gün saklanır; ham IP adresleri ve kullanıcı aracı bilgileri kaydedilmez. Site sahibi özel Telegram botundan bildirim alabilir. Harici reklam bağlantılarının kendi gizlilik kuralları vardır.",
   "legalTerms1": "Kelvorian kayıtsız ücretsiz araçlar sunar. Yasal amaçlarla kullanın ve önemli sonuçları ayrıca doğrulayın. Ağ kontrolleri genel kaynaklarla sınırlıdır; korumaları aşmayın.",
   "legalTerms2": "Araçlar kullanılabilirliğe göre, kesintisizlik veya uygunluk garantisi olmadan sunulur. Tarayıcı, bellek ve ağ sonuçları etkileyebilir. Dosyaları değiştirmeden yedekleyin.",
   "legalAbout1": "Kelvorian görsel, ağ, geliştirme ve güvenli üretim araçları koleksiyonudur. Tek arayüz, on dil, hesap gerektirmez.",

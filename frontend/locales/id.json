@@ -174,7 +174,7 @@
   "openMiniApp": "Buka Mini App",
   "legalPrivacy1": "Gambar, isi QR, kata sandi, angka, dan JSON diproses di browser tanpa unggah atau simpan. Kueri DNS dan SSL dikirim ke API. Deteksi IP mengungkap alamat koneksi ke server.",
   "legalPrivacy2": "Bahasa dan tema disimpan di browser Anda. PWA dapat menyimpan halaman publik untuk penggunaan offline. Panel admin dan respons API tidak pernah dimasukkan ke cache offline.",
-  "legalPrivacy3": "Alat lokal memproses data di perangkat Anda. Alat jaringan hanya mengirim domain atau alamat yang diminta. Tidak ada akun pengunjung atau cookie pelacakan. Hanya panel admin pribadi yang menggunakan cookie sesi aman. Iklan dikelola pemilik situs dan dapat mengarah ke situs eksternal.",
+  "legalPrivacy3": "Analitik situs menghitung kunjungan aktif setelah halaman terlihat selama 3 detik dan ada tindakan pengguna. ID acak dalam penyimpanan sesi mengelompokkan halaman; bot yang dikenal disaring. Jalur halaman, domain sumber, dan waktu disimpan hingga 90 hari tanpa alamat IP atau user-agent asli. Pemilik dapat menerima pemberitahuan melalui bot Telegram pribadinya. Tautan iklan eksternal memiliki aturan privasi sendiri.",
   "legalTerms1": "Kelvorian menyediakan alat gratis tanpa daftar. Gunakan secara sah dan periksa hasil penting secara mandiri. Pemeriksaan jaringan hanya untuk sumber publik; jangan lewati perlindungan.",
   "legalTerms2": "Alat disediakan sesuai ketersediaan tanpa jaminan kelancaran atau kesesuaian. Browser, memori, dan jaringan dapat memengaruhi hasil. Cadangkan sebelum mengganti file.",
   "legalAbout1": "Kelvorian adalah kumpulan alat gambar, jaringan, pengembang, dan generator aman. Satu antarmuka, sepuluh bahasa, tanpa akun.",
