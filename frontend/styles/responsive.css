@@ -7,3 +7,9 @@
 @media(max-width:380px){.button-row>.button{flex-basis:100%}.qr-result>.button-row>.button{flex-basis:7rem}.admin-section-heading{flex-direction:column}.analytics-counters{grid-template-columns:minmax(0,1fr)}.admin-login{padding:20px}.password-wrap input{padding-right:78px}.password-wrap .text-button{right:10px}.header-inner{gap:6px}.admin-back{display:none}}
 
 .tool-card h3,.tool-card p,.feature p,.hero h1{overflow-wrap:anywhere}.tool-tags{min-width:0}.tool-tags .tiny-tag .icon{flex-shrink:0}
+
+/* A translated category gets the space beside the icon, including long single words. */
+.tool-card{min-width:0}
+.card-top{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start}
+.card-top>.category-label{min-width:0;max-width:100%;justify-self:stretch;white-space:normal;overflow-wrap:anywhere;word-break:normal;hyphens:auto;text-align:right}
+.card-bottom>span{min-width:0;overflow-wrap:anywhere}
