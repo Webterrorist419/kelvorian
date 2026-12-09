@@ -27,6 +27,7 @@ await cp('node_modules/@fontsource-variable/inter/LICENSE',path.join(out,'assets
 await cp('THIRD_PARTY.md',path.join(out,'THIRD_PARTY.txt'));
 await cp('frontend/assets/licenses',path.join(out,'assets/licenses'),{recursive:true});
 await cp('node_modules/fflate/LICENSE',path.join(out,'assets/licenses/fflate.txt'));
+for(const name of ['gifenc','utif','pako'])await cp(`node_modules/${name}/LICENSE${name==='gifenc'?'.md':''}`,path.join(out,`assets/licenses/${name}.txt`));
 function brand(lang){return `<a class="brand" href="/${lang}/" aria-label="Kelvorian · ${esc(locales[lang].home)}"><span class="brand-mark">${icon('logo')}</span><span>kelvorian<span aria-hidden="true">.</span></span></a>`;}
 function card(tool,l,lang){return `<a class="tool-card" href="/${lang}/${tool.id}/" data-tool="${tool.id}" data-category="${tool.category}" data-search="${esc([l[`tool.${tool.id}.name`],l[`tool.${tool.id}.description`],l[tool.category],tool.tags].join(' '))}"><div class="card-top"><span class="tool-icon">${icon(tool.icon)}</span><span class="category-label">${esc(l[tool.category])}</span></div><h3>${esc(l[`tool.${tool.id}.name`])}</h3><p>${esc(l[`tool.${tool.id}.description`])}</p><div class="card-bottom">${icon(tool.local?'lock':'globe')}<span>${esc(l[tool.local?'local':'online'])}</span></div></a>`;}
 const route=(lang,page)=>`/${lang}/${page==='home'?'':page+'/'}`;

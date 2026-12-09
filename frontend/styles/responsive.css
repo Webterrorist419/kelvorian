@@ -13,3 +13,7 @@
 .card-top{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start}
 .card-top>.category-label{min-width:0;max-width:100%;justify-self:stretch;white-space:normal;overflow-wrap:anywhere;word-break:normal;hyphens:auto;text-align:right}
 .card-bottom>span{min-width:0;overflow-wrap:anywhere}
+.ip-families{width:100%;margin-top:24px;padding-top:24px;border-top:1px solid var(--border);display:grid;gap:16px;min-width:0}
+.ip-family{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px;align-items:center;text-align:left;min-width:0}
+.ip-family-address{min-width:0;overflow-wrap:anywhere;word-break:normal;font-variant-numeric:tabular-nums}
+.ip-families>.button{justify-self:center;max-width:100%;white-space:normal;overflow-wrap:anywhere}

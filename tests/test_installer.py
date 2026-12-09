@@ -185,6 +185,8 @@ class LifecycleTests(unittest.TestCase):
 
     def test_update_preserves_custom_settings_and_previous_release(self):
         self.installer.install(self.settings)
+        nginx = self.paths.available.read_text('utf-8').replace('listen 80;', 'listen 192.0.2.10:8080;').replace('listen [::]:80;', 'listen [2001:db8::10]:8080;').replace('listen 443 ssl;', 'listen 192.0.2.10:8443 ssl default_server;').replace('listen [::]:443 ssl;', 'listen [2001:db8::10]:8443 ssl;')
+        self.paths.available.write_text(nginx, encoding='utf-8')
         first = self.paths.current.resolve()
         (first / 'dist/assets/old.js').write_text('старый модуль', encoding='utf-8')
         values = read_env(self.paths.env)
@@ -196,9 +198,25 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(read_env(self.paths.env)['MY_SETTING'], 'kept')
         self.assertTrue((self.paths.current / 'dist/assets/old.js').exists())
         self.assertEqual(read_env(self.paths.env)['ADMIN_PASSWORD_HASH'], PASSWORD_HASH)
+        self.assertEqual(self.paths.available.read_text('utf-8'), nginx)
+
+    def test_legacy_site_migration_preserves_listen_addresses(self):
+        self.installer.install(self.settings)
+        nginx = self.paths.available.read_text('utf-8').replace('listen 443 ssl;', 'listen 192.0.2.42:443 ssl;')
+        self.paths.legacy_available.parent.mkdir(parents=True, exist_ok=True)
+        self.paths.legacy_available.write_text(nginx, encoding='utf-8')
+        self.paths.available.unlink()
+        self.paths.enabled.parent.mkdir(parents=True, exist_ok=True)
+        self.paths.enabled.symlink_to(self.paths.legacy_available)
+        self.installer.install(self.installer.saved_settings())
+        self.assertEqual(self.paths.available.read_text('utf-8'), nginx)
+        self.assertFalse(self.paths.legacy_available.exists())
+        self.assertFalse(self.paths.enabled.is_symlink())
 
     def test_failed_health_check_restores_previous_release_and_config(self):
         self.installer.install(self.settings)
+        self.paths.available.write_text(self.paths.available.read_text('utf-8').replace('listen 443 ssl;', 'listen 192.0.2.42:443 ssl;'), encoding='utf-8')
+        old_nginx = self.paths.available.read_bytes()
         first = self.paths.current.resolve()
         old_env, old_config = self.paths.env.read_bytes(), self.paths.config.read_bytes()
         self.installer.health = lambda: False
@@ -207,6 +225,7 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(self.paths.current.resolve(), first)
         self.assertEqual(self.paths.env.read_bytes(), old_env)
         self.assertEqual(self.paths.config.read_bytes(), old_config)
+        self.assertEqual(self.paths.available.read_bytes(), old_nginx)
 
     def test_bad_nginx_configuration_rolls_back_first_install(self):
         self.runner.fail_nginx = True

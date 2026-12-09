@@ -27,6 +27,7 @@ BOT_SERVICE = 'kelvorian-bot.service'
 sys.path.insert(0, str(SOURCE))
 from backend.security.passwords import hash_password
 from scripts.nginx_repository import install_official_nginx, NginxRepositoryError
+from scripts.nginx_config import preserve_listens, NginxConfigError
 
 
 class InstallerError(Exception):
@@ -404,6 +405,12 @@ class Installer:
         text = (self.source / 'deploy/nginx/kelvorian.conf.template').read_text('utf-8')
         values = {'__DOMAIN__': settings.domain, '__CERT__': json.dumps(settings.cert, ensure_ascii=False), '__KEY__': json.dumps(settings.key, ensure_ascii=False)}
         for key, value in values.items(): text = text.replace(key, value)
+        existing = self.paths.available if self.paths.available.is_file() else self.paths.legacy_available
+        if existing.is_file():
+            try:
+                text = preserve_listens(text, existing.read_text('utf-8'))
+            except NginxConfigError as error:
+                raise InstallerError(str(error)) from error
         return '# ' + OWNER + '\n' + text
 
     @staticmethod
@@ -428,6 +435,8 @@ class Installer:
             raise InstallerError('Задайте токен и числовой Telegram ID администратора через установщик.')
         if not re.fullmatch(r'pbkdf2_sha256\$600000\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+', settings.password_hash):
             raise InstallerError('Задайте пароль администратора через меню установки.')
+        # Не начинаем обновление системы, если сокеты нельзя сохранить однозначно.
+        self.render_nginx(settings)
         self.ensure_dependencies()
         state = self.prepare_state()
         self.paths.releases.mkdir(parents=True, exist_ok=True)

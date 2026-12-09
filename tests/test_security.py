@@ -106,6 +106,22 @@ def test_api_is_not_cacheable_and_untrusted_forwarded_ip_is_ignored(client):
     assert response.headers['CDN-Cache-Control']=='no-store'
     assert "script-src 'self'" in response.headers['Content-Security-Policy']
 
+@pytest.mark.parametrize('address,expected,version',[
+    ('2001:0db8:0:0::5','2001:db8::5',6),
+    ('::ffff:192.0.2.5','192.0.2.5',4),
+])
+def test_ip_supports_ipv6_and_mapped_ipv4(monkeypatch,address,expected,version):
+    monkeypatch.setattr(main,'limiter',RateLimiter())
+    with TestClient(main.app,client=(address,1234)) as client:
+        assert client.get('/api/ip',headers={'X-Forwarded-For':'1.2.3.4'}).json()=={'ip':expected,'version':version}
+
+def test_trusted_proxy_can_forward_ipv6_but_not_an_invalid_chain(monkeypatch):
+    monkeypatch.setattr(main,'limiter',RateLimiter())
+    monkeypatch.setattr(main,'TRUSTED_PROXIES',parse_networks('127.0.0.1/32,::1/128'))
+    with TestClient(main.app,client=('::1',1234)) as client:
+        assert client.get('/api/ip',headers={'X-Forwarded-For':'2001:db8::123, 127.0.0.1'}).json()=={'ip':'2001:db8::123','version':6}
+        assert client.get('/api/ip',headers={'X-Forwarded-For':'bad, 2001:db8::123'}).json()=={'ip':'::1','version':6}
+
 def test_invalid_api_requests_have_localizable_codes(client):
     for path in ['/api/ssl?domain=127.0.0.1','/api/ssl?domain=https://example.com','/api/dns?domain=a.com&type=ANY','/api/dns?domain=']:
         response=client.get(path)
