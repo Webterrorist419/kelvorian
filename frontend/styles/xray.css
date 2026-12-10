@@ -2,7 +2,10 @@
 .xray>.tool-form,.xray-node,.xray-row,.xray-fields>*{min-width:0}
 .xray-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin:10px 0}
 .xray-fields[hidden],.xray [hidden]{display:none}
-.xray input,.xray textarea,.xray select{width:100%;min-width:0}
+.xray input:not([type=checkbox]),.xray textarea,.xray select{width:100%;min-width:0}
+.xray .check{min-width:0}
+.xray .check input[type=checkbox]{flex:none}
+.xray .check span{min-width:0;overflow-wrap:anywhere}
 .xray summary{cursor:pointer;overflow-wrap:anywhere;padding:8px 0}
 .xray-advanced,.xray-node{border:1px solid var(--border);border-radius:8px;padding:8px;margin:6px 0}
 .xray-node-body{padding-inline-start:8px}
