@@ -701,5 +701,13 @@
   "xray.httpHost": "HTTP होस्ट",
   "xray.path": "HTTP पथ",
   "xray.keys": "X25519 कुंजियाँ बनाएँ",
-  "xray.wgMTU": "WireGuard MTU"
+  "xray.wgMTU": "WireGuard MTU",
+  "xray.connection": "कनेक्शन",
+  "xray.credentials": "लॉगिन विवरण",
+  "xray.inbounds": "इनबाउंड",
+  "xray.outbounds": "आउटबाउंड",
+  "xray.routing": "रूटिंग और DNS",
+  "xray.services": "सिस्टम",
+  "xray.other": "अन्य फ़ील्ड",
+  "xray.imported": "आयातित"
 }

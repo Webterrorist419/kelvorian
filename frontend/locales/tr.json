@@ -701,5 +701,13 @@
   "xray.httpHost": "HTTP ana bilgisayarı",
   "xray.path": "HTTP yolu",
   "xray.keys": "X25519 anahtarları oluştur",
-  "xray.wgMTU": "WireGuard MTU"
+  "xray.wgMTU": "WireGuard MTU",
+  "xray.connection": "Bağlantı",
+  "xray.credentials": "Kimlik bilgileri",
+  "xray.inbounds": "Girişler",
+  "xray.outbounds": "Çıkışlar",
+  "xray.routing": "Yönlendirme ve DNS",
+  "xray.services": "Sistem",
+  "xray.other": "Diğer alanlar",
+  "xray.imported": "İçe aktarılan"
 }

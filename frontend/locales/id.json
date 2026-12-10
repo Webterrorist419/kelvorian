@@ -701,5 +701,13 @@
   "xray.httpHost": "Host HTTP",
   "xray.path": "Jalur HTTP",
   "xray.keys": "Buat kunci X25519",
-  "xray.wgMTU": "MTU WireGuard"
+  "xray.wgMTU": "MTU WireGuard",
+  "xray.connection": "Koneksi",
+  "xray.credentials": "Kredensial",
+  "xray.inbounds": "Koneksi masuk",
+  "xray.outbounds": "Koneksi keluar",
+  "xray.routing": "Perutean dan DNS",
+  "xray.services": "Sistem",
+  "xray.other": "Bidang lain",
+  "xray.imported": "Hasil impor"
 }

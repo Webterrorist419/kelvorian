@@ -701,5 +701,13 @@
   "xray.httpHost": "Host HTTP",
   "xray.path": "Percorso HTTP",
   "xray.keys": "Genera chiavi X25519",
-  "xray.wgMTU": "MTU WireGuard"
+  "xray.wgMTU": "MTU WireGuard",
+  "xray.connection": "Connessione",
+  "xray.credentials": "Credenziali",
+  "xray.inbounds": "Ingressi",
+  "xray.outbounds": "Uscite",
+  "xray.routing": "Instradamento e DNS",
+  "xray.services": "Sistema",
+  "xray.other": "Altri campi",
+  "xray.imported": "Importato"
 }

@@ -701,5 +701,13 @@
   "xray.httpHost": "Хост HTTP",
   "xray.path": "Путь HTTP",
   "xray.keys": "Создать ключи X25519",
-  "xray.wgMTU": "MTU WireGuard"
+  "xray.wgMTU": "MTU WireGuard",
+  "xray.connection": "Подключение",
+  "xray.credentials": "Данные доступа",
+  "xray.inbounds": "Входы",
+  "xray.outbounds": "Выходы",
+  "xray.routing": "Маршрутизация и DNS",
+  "xray.services": "Служебные настройки",
+  "xray.other": "Другие поля",
+  "xray.imported": "Импортированный"
 }
