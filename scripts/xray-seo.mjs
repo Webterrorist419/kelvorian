@@ -18,6 +18,6 @@ export function xraySEO(lang, locale) {
   const values = rows[lang]?.split('|');
   if (values?.length !== 12 || values.some(value => !value.trim())) throw Error('Incomplete Xray SEO locale: ' + lang);
   const [title, description, heading, intro, generateQ, generateA, profileQ, profileA, panelQ, panelA, localQ, freeQ] = values;
-  const faq = [[generateQ,generateA],[profileQ,profileA],[panelQ,panelA],[localQ,locale.faqLocalA],[freeQ,locale.faqFreeA]];
+  const faq = [[generateQ,generateA],[profileQ,profileA+' '+locale['xray.panelUsers']],[panelQ,panelA],[localQ,locale.faqLocalA],[freeQ,locale['xray.freeAnswer']]];
   return {title,description,html:`<div><h2>${esc(heading)}</h2><p>${esc(intro)}</p></div><div><h2>${esc(locale.faq)}</h2>${faq.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`};
 }

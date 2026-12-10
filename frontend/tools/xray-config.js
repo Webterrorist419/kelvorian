@@ -1,270 +1,352 @@
-import {$,esc,field,input,select,check,copyText,download,t} from '../lib/ui.js';
+import {$,esc,copyText,download,pageData} from '../lib/ui.js';
 import {highlightJSON} from '../lib/json.js';
 import {reportUsage} from '../lib/usage.js';
-import {VERSION,MAX_JSON,inbound,outbound,transport,proxyNames,advancedXHTTP,object,createConfigs,parseConfig,inspectConfig,keyPair,randomKey} from '../xray/model.js';
+import {MAX_JSON,createConfigs,parseConfig,inspectConfig,keyPair,randomKey} from '../xray/model.js';
+import {generateEncryptionPair} from '../xray/vless-encryption.js';
+import {tr} from '../xray/fields.js';
+import {action,applicableSettings,connectionRequirements,readFields,renderWizard,steps,updateWizard} from '../xray/wizard.js';
+import {editorSections,treeView} from '../xray/editor.js';
 
-const tr=(l,k)=>l['xray.'+k]||l[k]||k;
-const title=k=>t('xray.'+k);
-const translator=k=>t('x.'+k);
-const choices=values=>values.map(v=>[v,proxyNames[v]||({raw:'RAW (TCP)',xhttp:'XHTTP',ws:'WebSocket',grpc:'gRPC',httpupgrade:'HTTPUpgrade',kcp:'mKCP',tls:'TLS',reality:'REALITY'})[v]||v]);
-const action=(id,label,primary=false)=>`<button id="xr-${id}" type="button" class="button ${primary?'primary':'secondary'}">${esc(label)}</button>`;
-const box=(l,k,v='',type='text')=>field(tr(l,k),input(k,v,type,'autocomplete="off" spellcheck="false"'));
-const area=(l,k)=>field(tr(l,k),`<textarea name="${k}" rows="3" spellcheck="false" autocomplete="off"></textarea>`);
-const pick=(l,k,values,v)=>field(tr(l,k),select(k,choices(values),v));
-const group=(key,parts)=>`<div class="xray-fields" data-group="${key}">${parts.join('')}</div>`;
-const advanced=(l,html)=>`<details class="xray-advanced"><summary>${esc(tr(l,'advanced'))}</summary>${html}</details>`;
-const sections={inbounds:['inbounds'],outbounds:['outbounds'],routing:['routing','dns'],services:['log','policy','observatory','reverse']};
-const reserved=Object.values(sections).flat();
 const stages=['wizard','editor','preview'];
-const heading=(key,label)=>`<h3 class="xray-heading" data-heading="${key}">${esc(label)}</h3>`;
 
-export function render(l){
-  const help=tr(l,'scope');
-  const direction=field(tr(l,'direction'),select('direction',['server','client','pair'].map(k=>[k,tr(l,k)]),'pair'));
-  const advancedHTTP=group('xopts',[
-    ...advancedXHTTP.ranges.map(k=>box(l,k)),...advancedXHTTP.strings.map(k=>box(l,k)),
-    ...advancedXHTTP.flags.map(k=>check(k,k,false)),...advancedXHTTP.numbers.map(k=>box(l,k,'','number')),
-    ...advancedXHTTP.xmux.map(k=>box(l,k)),area(l,'downloadSettings'),
-  ]);
-  return `<div class="xray">
-    <div class="xray-bar">
-      <div class="xray-tabs button-row" id="xr-tabs" role="tablist" aria-label="${esc(tr(l,'wizard'))}">
-        ${stages.map((key,i)=>`<button id="xr-tab-${key}" type="button" class="button secondary" role="tab" data-stage="${key}" aria-controls="xr-panel-${key}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(tr(l,key))}</button>`).join('')}
+export function render(locale){
+  const label=key=>tr(locale,key);
+  return `<div class="xray" data-mode="simple">
+    <div class="xray-toolbar">
+      <div class="xray-tabs" id="xr-tabs" role="tablist" aria-label="${esc(label('setupConfig'))}">
+        ${stages.map((key,index)=>`<button id="xr-tab-${key}" type="button" class="button secondary" role="tab" data-stage="${key}"
+          aria-controls="xr-panel-${key}" aria-selected="${index===0}" tabindex="${index===0?0:-1}">${esc(label(key==='editor'?'visualEditor':key==='preview'?'jsonPreview':'setupConfig'))}</button>`).join('')}
       </div>
-      <div class="button-row" id="xr-documents" role="group" aria-label="JSON" hidden>${action('server',tr(l,'server'))}${action('client',tr(l,'client'))}${action('imported',tr(l,'imported'))}</div>
+      <div class="xray-mode" role="group" aria-label="${esc(label('formMode'))}">
+        <button id="xr-simple" type="button" class="button secondary" aria-pressed="true">${esc(label('simpleMode'))}</button>
+        <button id="xr-professional" type="button" class="button secondary" aria-pressed="false">${esc(label('professionalMode'))}</button>
+      </div>
     </div>
-    <p class="hint" role="status" id="xr-status" hidden></p>
-    <section class="tool-form" id="xr-panel-wizard" role="tabpanel" aria-labelledby="xr-tab-wizard"><h2>${esc(tr(l,'wizard'))} · ${VERSION}</h2><p class="hint">${esc(help)}</p>
-    <form id="xr-form" autocomplete="off" novalidate>
-    ${heading('connection',tr(l,'connection'))}
-    ${group('always',[direction,pick(l,'protocol',outbound,'vless')])}
-    ${group('server',[box(l,'listen','127.0.0.1')])}
-    ${group('remote',[box(l,'remote')])}
-    ${group('client',[box(l,'localPort','1080','number')])}
-    ${group('port',[box(l,'port','443','number')])}
-    ${heading('credentials',tr(l,'credentials'))}
-    ${group('uuid',[box(l,'uuid'),action('uuid',l.generate+' UUID')])}
-    ${group('user',[box(l,'username')])}
-    ${group('pass',[box(l,'password','','password'),action('password',l.generate)])}
-    ${group('ss',[pick(l,'method',['aes-256-gcm','chacha20-ietf-poly1305','2022-blake3-aes-256-gcm'],'aes-256-gcm')])}
-    ${heading('transport',tr(l,'network')+' / '+tr(l,'security'))}
-    ${group('stream',[pick(l,'network',transport,'raw'),field(tr(l,'security'),select('security',[['none',tr(l,'none')],['tls','TLS'],['reality','REALITY']],'tls'))])}
-    ${group('plain',[check('confirmPlain',tr(l,'plain'),false)])}
-    ${group('vision',[check('vision','XTLS Vision',false)])}
-    ${group('tlsServer',[box(l,'certificateFile'),box(l,'keyFile')])}
-    ${group('sni',[box(l,'serverName')])}
-    ${group('reality',[box(l,'shortId'),action('short',l.generate+' shortId')])}
-    ${group('realityServer',[box(l,'target'),box(l,'realityPrivate','','password'),action('reality-key',tr(l,'keys'))])}
-    ${group('realityClient',[box(l,'realityPublic')])}
-    ${group('route',[box(l,'path','/proxy'),box(l,'httpHost')])}
-    ${group('grpc',[box(l,'serviceName','proxy'),check('multiMode','multiMode',false)])}
-    ${group('kcp',[box(l,'kcpMTU','1350','number'),box(l,'tti','20','number')])}
-    ${group('xhttp',[pick(l,'xmode',['auto','packet-up','stream-up','stream-one'],'auto'),area(l,'headers')])}
-    ${advanced(l,`<p class="hint">${esc(tr(l,'xhttpHint'))}</p>${advancedHTTP}`)}
-    ${heading('wireguard','WireGuard')}
-    ${group('wg',[box(l,'serverAddress','10.17.0.1/32'),box(l,'clientAddress','10.17.0.2/32'),box(l,'serverAllowed','10.17.0.2/32'),box(l,'clientAllowed','0.0.0.0/0, ::/0'),box(l,'wgMTU','1420','number'),box(l,'psk','','password')])}
-    ${group('wgServer',[box(l,'serverPrivate','','password'),action('wg-server',tr(l,'keys')+' · '+tr(l,'server'))])}
-    ${group('wgClient',[box(l,'clientPrivate','','password'),action('wg-client',tr(l,'keys')+' · '+tr(l,'client'))])}
-    ${group('wgPublic',[box(l,'serverPublic'),box(l,'clientPublic')])}
-    <p id="xr-wizard-status" class="hint" role="status"></p><div class="button-row">${action('generate',l.generate,true)}</div></form></section>
-    <section class="tool-form" id="xr-panel-editor" role="tabpanel" aria-labelledby="xr-tab-editor" hidden>
-      <details class="xray-advanced" id="xr-import-box" open><summary>${esc(l.import)}</summary><label class="field"><span>JSON</span><textarea id="xr-source" rows="5" spellcheck="false" autocomplete="off" maxlength="${MAX_JSON}"></textarea></label>
-        <div class="button-row">${action('import',l.import)}<label class="button secondary file-button">${esc(l.files)}<input id="xr-file" type="file" accept=".json,application/json,text/plain"></label></div></details>
-      <div id="xr-sections" class="button-row xray-sections" role="group" aria-label="${esc(tr(l,'editor'))}" hidden>
-        ${[...Object.keys(sections),'other'].map((key,i)=>`<button type="button" class="button secondary" data-section="${key}" aria-pressed="${i===0}">${esc(tr(l,key))}</button>`).join('')}
-      </div>
-      <div id="xr-tree"></div>
+    <p class="hint xray-mode-note" id="xr-mode-note">${esc(label('simpleModeNote'))}</p>
+    <p class="hint xray-global-status" role="status" id="xr-status" hidden></p>
+    <div class="xray-documents" id="xr-documents" role="group" aria-label="${esc(label('documents'))}" hidden>
+      ${action('server',label('server'))}${action('client',label('client'))}${action('imported',label('imported'))}
+    </div>
+    <section class="xray-panel" id="xr-panel-wizard" role="tabpanel" aria-labelledby="xr-tab-wizard">
+      ${renderWizard(locale)}
     </section>
-    <section class="tool-form" id="xr-panel-preview" role="tabpanel" aria-labelledby="xr-tab-preview" hidden>
-      <div class="button-row">${action('format',l.beautify)}${action('minify',l.minify)}${action('copy',l.copy)}${action('download',l.download,true)}</div>
-      <pre class="json-result" id="xr-preview" tabindex="0" aria-label="JSON"></pre></section></div>`;
+    <section class="xray-panel" id="xr-panel-editor" role="tabpanel" aria-labelledby="xr-tab-editor" hidden>
+      <div class="xray-edit-header">
+        <h2>${esc(label('visualEditor'))}</h2>
+        <details class="xray-disclosure xray-card xray-import" id="xr-import-box">
+          <summary>${esc(label('importJson'))}</summary>
+          <label class="field"><span>${esc(label('pasteJson'))}</span><textarea id="xr-source" rows="6" spellcheck="false" autocomplete="off" maxlength="${MAX_JSON}"></textarea></label>
+          <div class="button-row">${action('import',label('importJson'),true)}<label class="button secondary file-button">${esc(locale.files)}<input id="xr-file" type="file" accept=".json,application/json,text/plain"></label></div>
+        </details>
+      </div>
+      <p class="hint" id="xr-editor-guide">${esc(label('previewGuide'))}</p>
+      <div class="xray-editor-layout" id="xr-editor-layout" hidden>
+        <label class="xray-mobile-section"><span>${esc(label('editSections'))}</span>
+          <select id="xr-section-select">${editorSections.map(key=>`<option value="${key}">${esc(label(key))}</option>`).join('')}</select>
+        </label>
+        <nav class="xray-sections" id="xr-sections" aria-label="${esc(label('editSections'))}">
+          ${editorSections.map((key,index)=>`<button type="button" class="button secondary" data-section="${key}" aria-pressed="${index===0}">${esc(label(key))}</button>`).join('')}
+        </nav>
+        <div class="xray-edit-content">
+          <h3 id="xr-editor-heading" tabindex="-1">${esc(label('inbounds'))}</h3>
+          <div id="xr-tree"></div>
+        </div>
+      </div>
+    </section>
+    <section class="xray-panel" id="xr-panel-preview" role="tabpanel" aria-labelledby="xr-tab-preview" hidden>
+      <div class="xray-panel-heading"><h2>${esc(label('jsonPreview'))}</h2>${action('edit-result',label('visualEditor'))}</div>
+      <div class="xray-export-actions button-row">
+        ${action('format',locale.beautify)}${action('minify',locale.minify)}${action('copy',locale.copy)}${action('download',locale.download,true)}
+      </div>
+      <p class="hint" id="xr-preview-guide">${esc(label('previewGuide'))}</p>
+      <p class="hint" id="xr-profile-guide" hidden>${esc(label('panelUsers'))}</p>
+      <pre class="json-result" id="xr-preview" tabindex="0" aria-label="JSON" hidden></pre>
+    </section>
+    <p class="hint xray-scope">${esc(label('scope'))}</p>
+  </div>`;
 }
 
-const templates={
-  inbounds:()=>({protocol:'socks',tag:'local',listen:'127.0.0.1',port:1080,settings:{udp:false}}),
-  outbounds:()=>({protocol:'freedom',tag:'direct',settings:{}}),
-  routing:()=>({domainStrategy:'AsIs',rules:[]}),
-  dns:()=>({servers:[]}),
-  log:()=>({loglevel:'warning'}),
-  policy:()=>({levels:{}}),
-  observatory:()=>({subjectSelector:[],probeInterval:'1m'}),
-  reverse:()=>({bridges:[],portals:[]}),
-  sniffing:()=>({enabled:false,destOverride:[]}),
-  sockopt:()=>({}),
-  mux:()=>({enabled:false}),
-  streamSettings:()=>({network:'raw',security:'none'}),
-};
-const commonFields={routing:['rules','balancers','domainStrategy'],dns:['servers','hosts','queryStrategy'],policy:['levels','system'],log:['loglevel','access','error'],observatory:['subjectSelector','probeURL','probeInterval','enableConcurrency'],reverse:['bridges','portals'],sniffing:['enabled','destOverride','routeOnly'],sockopt:['tcpFastOpen','tcpKeepAliveInterval','domainStrategy','mark','interface'],mux:['enabled','concurrency','xudpConcurrency']};
-const groups={inbounds:['sniffing','streamSettings'],outbounds:['mux','streamSettings'],streamSettings:['sockopt']};
-const defaults={rules:[],balancers:[],bridges:[],portals:[],servers:[],hosts:{},levels:{},system:{},subjectSelector:[],destOverride:[],enabled:false,routeOnly:false,enableConcurrency:false,tcpFastOpen:false};
-const defaultValue=k=>structuredClone(templates[k]?templates[k]():Object.hasOwn(defaults,k)?defaults[k]:'');
-const btn=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='button secondary';b.textContent=label;b.onclick=fn;return b;};
-const el=(tag,cls)=>Object.assign(document.createElement(tag),cls?{className:cls}:{});
-function treeView(root,config,changed,redraw,problem,opened,section){
-  const preferred=sections[section]||Object.keys(config).filter(k=>!reserved.includes(k));
-  function branch(parent,key,path=[],depth=0){
-    const value=parent[key], here=[...path,key], kind=Array.isArray(value)?'array':object(value)?'object':typeof value;
-    const label=String(typeof key==='number'?key+1:key);
-    if(depth>=6||value===null||kind!=='object'&&kind!=='array'){
-      const box=el('label','field');const name=el('span');name.textContent=label;box.append(name);
-      const control=el(kind==='string'||kind==='number'||kind==='boolean'?'input':'textarea');
-      if(kind==='boolean'){control.type='checkbox';control.checked=value;}
-      else if(kind==='string'||kind==='number'){control.type='text';control.value=String(value);}
-      else{control.value=JSON.stringify(value,null,2);control.rows=3;}
-      control.autocomplete='off';control.spellcheck=false;box.append(control);
-      const update=()=>{
-        try{
-          let next;
-          if(kind==='boolean')next=control.checked;
-          else if(kind==='string')next=control.value;
-          else if(kind==='number'){
-            if(!/^-?(?:0|[1-9]\d*)(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(control.value))throw Error('invalidInput');
-            next=parseConfig('{"v":'+control.value+'}').v;
-          }else next=parseConfig('{"v":'+control.value+'}').v;
-          parent[key]=next;control.removeAttribute('aria-invalid');changed();
-        }catch(e){control.setAttribute('aria-invalid','true');problem(e.message);}
-      };
-      control.addEventListener(kind==='string'||kind==='boolean'?'input':'change',update);
-      return box;
-    }
-    const node=el('details','xray-node');node.dataset.node=JSON.stringify(here);const summary=el('summary');summary.textContent=label+(kind==='array'?' · '+value.length:object(value)&&typeof value.protocol==='string'?' · '+value.protocol:'');node.append(summary);
-    if(opened.has(node.dataset.node)||depth===0&&['inbounds','outbounds'].includes(key))node.open=true;
-    const inside=el('div','xray-node-body');node.append(inside);
-    let built=false;
-    const populate=()=>{
-      if(built||!node.open)return;built=true;
-      for(const [k,v]of Object.entries(value)){
-        const index=kind==='array'?Number(k):k, row=el('div','xray-row'), controls=el('div','button-row');
-        row.append(branch(value,index,here,depth+1));
-        if(kind==='array'){
-          for(const [delta,text]of [[-1,'↑'],[1,'↓']]){
-            const move=btn(text,()=>{const j=index+delta;[value[index],value[j]]=[value[j],value[index]];redraw();});
-            move.disabled=index+delta<0||index+delta>=value.length;move.setAttribute('aria-label',delta<0?translator('up'):translator('down'));controls.append(move);
-          }
-          controls.append(btn(title('duplicate'),()=>{value.splice(index+1,0,structuredClone(v));redraw();}));
-        }
-        controls.append(btn(t('remove'),()=>{if(kind==='array')value.splice(index,1);else delete value[k];redraw();}));
-        row.append(controls);inside.append(row);
-      }
-      if(kind==='array'){
-        const sample=templates[key]?templates[key]():['servers','subjectSelector','destOverride'].includes(key)?'':key==='rules'?{type:'field',outboundTag:''}:{};
-        inside.append(btn(title('add'),()=>{value.push(sample);redraw();}));
-      }else{
-        const suggested=[...(commonFields[key]||[]),...(groups[path[0]]||[]),...(groups[key]||[])].filter(k=>!Object.hasOwn(value,k));
-        const layout=el('div','button-row'), name=el('input');name.placeholder=title('field');name.setAttribute('aria-label',title('field'));name.autocomplete='off';
-        if(suggested.length){const picks=el('select');picks.setAttribute('aria-label',title('field'));for(const key of ['',...new Set(suggested)])picks.add(new Option(key||title('field'),key));picks.onchange=()=>{name.value=picks.value;};layout.append(picks);}
-        const type=el('select');type.setAttribute('aria-label',t('type'));for(const name of ['auto','string','number','boolean','object','array','null'])type.add(new Option(name,name));layout.append(name,type,btn(title('add'),()=>{
-          const key=name.value.trim();if(!key||Object.hasOwn(value,key))return problem('shape');
-          const initial=type.value==='auto'?defaultValue(key):({string:'',number:0,boolean:false,object:{},array:[],null:null})[type.value];
-          Object.defineProperty(value,key,{value:initial,writable:true,configurable:true,enumerable:true});redraw();
-        }));inside.append(layout);
-      }
-    };
-    node.addEventListener('toggle',populate);queueMicrotask(populate);return node;
-  }
-  for(const key of preferred){
-    if(Object.hasOwn(config,key)){const row=el('div','xray-row');row.append(branch(config,key),btn(t('remove'),()=>{delete config[key];redraw();}));root.append(row);}
-    else root.append(btn(title('add')+' '+key,()=>{config[key]=['inbounds','outbounds'].includes(key)?[]:templates[key]();redraw();}));
-  }
-}
-function mount(){
-  const form=$('#xr-form'), props=form.elements, tree=$('#xr-tree'), info=$('#xr-status'), wizard=$('#xr-wizard-status'), preview=$('#xr-preview');
-  let configs={},active='',compact=false,output='',timer,section='inbounds';
-  const restored=new Map();
+function mount(locale){
+  const label=key=>tr(locale,key);
+  const form=$('#xr-form'), props=form.elements;
+  const root=form.closest('.xray'), tree=$('#xr-tree'), bar=$('#xr-status'), preview=$('#xr-preview');
   const tabs=[...$('#xr-tabs').querySelectorAll('[role=tab]')];
-  function showStage(stage,focus=false){
+  const stepButtons=[...root.querySelectorAll('[data-step]')];
+  const sectionButtons=[...$('#xr-sections').querySelectorAll('[data-section]')];
+  const docs=$('#xr-documents'), sectionSelect=$('#xr-section-select');
+  const opening=new Map(), configs={};
+  let step='main', stage='wizard', section='inbounds', active='', compact=false, output='';
+  let preferredSecurity='tls', formTimer, editTimer, wizardError, attempted=false, showErrors=false;
+  const on=(key,fn)=>$('#xr-'+key).addEventListener('click',fn);
+  const status=message=>{bar.textContent=message;bar.hidden=!message||stage==='wizard';};
+  const professional=()=>root.dataset.mode==='professional';
+  const controlFor=key=>key?document.getElementById('xr-field-'+key):null;
+
+  function changeStep(key,focus=false){
+    step=key;
+    for(const button of stepButtons){
+      if(button.dataset.step===key){
+        button.setAttribute('aria-current','step');
+        if(focus)button.focus();
+      }else button.removeAttribute('aria-current');
+      $('#'+button.getAttribute('aria-controls')).hidden=button.dataset.step!==key;
+    }
+    $('#xr-previous').hidden=key===steps[0];
+    $('#xr-next').hidden=key===steps.at(-1);
+    $('#xr-generate').hidden=key!==steps.at(-1);
+  }
+
+  function showStage(key,focus=false){
+    stage=key;
+    if(key==='editor'&&!professional())setMode(true,false);
     for(const tab of tabs){
-      const selected=tab.dataset.stage===stage;
+      const selected=tab.dataset.stage===key;
       tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden=!selected;
+      $('#'+tab.getAttribute('aria-controls')).hidden=!selected;
       if(selected&&focus)tab.focus();
     }
+    bar.hidden=!bar.textContent||stage==='wizard';
+    docs.hidden=!active||stage==='wizard';
+    if(key==='editor'&&!active)$('#xr-import-box').open=true;
+    if(key!=='wizard')refresh();
   }
-  tabs.forEach((tab,i)=>{
+
+  function setMode(pro,leaveEditor=true){
+    root.dataset.mode=pro?'professional':'simple';
+    $('#xr-simple').setAttribute('aria-pressed',String(!pro));
+    $('#xr-professional').setAttribute('aria-pressed',String(pro));
+    $('#xr-mode-note').textContent=label(pro?'professionalModeNote':'simpleModeNote');
+    updateWizard(form,pro,preferredSecurity);
+    if(leaveEditor&&!pro&&stage==='editor')showStage('wizard');
+  }
+
+  function takeInput(){
+    const values=readFields(form);
+    // Keep an inactive switch in memory without applying it to an incompatible transport.
+    values.vision=values.vision&&applicableSettings(values).vision;
+    for(const input of form.querySelectorAll('input[type=number]')){
+      const row=input.closest('[data-group]');
+      if(row.hidden||input.closest('[data-parameter]').hidden)continue;
+      if(input.validity.badInput||input.validity.rangeUnderflow||input.validity.rangeOverflow||input.validity.stepMismatch){
+        const field=input.name||input.closest('[data-range]').dataset.range;
+        throw Object.assign(Error('invalidInput'),{field});
+      }
+    }
+    return values;
+  }
+
+  function markError(error,global=false){
+    const previous=controlFor(wizardError?.field);
+    if(previous){
+      previous.removeAttribute('aria-invalid');
+      $('#xr-error-'+wizardError.field).hidden=true;
+    }
+    wizardError=error;
+    const input=controlFor(error?.field), message=error?label(error.message):'';
+    const statusBox=$('#xr-wizard-status');
+    statusBox.hidden=!error||!global&&(!input||input.closest('[data-step-panel]').dataset.stepPanel!==step);
+    $('#xr-wizard-message').textContent=message;
+    $('#xr-error-jump').hidden=!input;
+    if(input){
+      input.setAttribute('aria-invalid','true');
+      const note=$('#xr-error-'+error.field);note.textContent=message;note.hidden=false;
+    }
+  }
+
+  function jumpToError(){
+    const input=controlFor(wizardError?.field);
+    if(!input)return;
+    if(input.closest('[data-pro], [data-advanced]')){
+      setMode(true);props.parameterSearch.value='';
+      updateWizard(form,true,preferredSecurity);
+    }
+    const card=input.closest('details.xray-card');if(card)card.open=true;
+    changeStep(input.closest('[data-step-panel]').dataset.stepPanel);
+    input.focus();
+  }
+
+  function evaluateInput(reportMissing=false){
+    try{
+      const next=createConfigs(takeInput());markError(null);return next;
+    }catch(error){
+      const control=controlFor(error.field);
+      if(reportMissing||!(error.message==='required'||!control?.value&&error.message==='encryptionInvalid'))markError(error,showErrors);
+      else markError(null);
+      return null;
+    }
+  }
+
+  function refresh(){
+    clearTimeout(editTimer);
+    const data=configs[active], target=data?JSON.stringify(data,null,compact?0:2):'';
+    const limit=target.length>MAX_JSON;
+    const checks=data?inspectConfig(data):{errors:[],warnings:[]};
+    const editingInvalid=!!tree.querySelector('[aria-invalid=true]');
+    output=limit?'':target;
+    preview.replaceChildren();
+    if(output){
+      const code=document.createElement('code');
+      code.innerHTML=highlightJSON(output);preview.append(code);
+    }
+    preview.hidden=!output;
+    $('#xr-preview-guide').hidden=!!data;
+    $('#xr-profile-guide').hidden=active!=='server';
+    $('#xr-editor-guide').hidden=!!data;
+    $('#xr-editor-layout').hidden=!data;
+    $('#xr-edit-result').disabled=!data;
+    status(limit?label('resourceLimit'):editingInvalid?label('fixEditorField'):
+      [...checks.errors,...checks.warnings].map(label).join(' · '));
+    for(const key of ['format','minify','copy','download']){
+      const exportButton=['copy','download'].includes(key);
+      $('#xr-'+key).disabled=!data||limit||exportButton&&(editingInvalid||checks.errors.length>0);
+    }
+    docs.hidden=!data||stage==='wizard';
+    for(const key of ['server','client','imported']){
+      const button=$('#xr-'+key);button.hidden=!configs[key];
+      button.setAttribute('aria-pressed',String(key===active));
+    }
+  }
+
+  function saveOpen(){
+    if(active)opening.set(active+'/'+section,new Set([...tree.querySelectorAll('details[data-node][open]')].map(node=>node.dataset.node)));
+  }
+
+  function redraw(preserve=true){
+    if(preserve)saveOpen();
+    tree.replaceChildren();
+    for(const button of sectionButtons)button.setAttribute('aria-pressed',String(button.dataset.section===section));
+    sectionSelect.value=section;
+    $('#xr-editor-heading').textContent=label(section);
+    const data=configs[active];
+    if(data)treeView(tree,data,locale,{
+      section,opened:opening.get(active+'/'+section)||new Set(),redraw,
+      changed:()=>{clearTimeout(editTimer);editTimer=setTimeout(refresh,100);},
+      problem:message=>status(label(message)),
+    });
+    refresh();
+  }
+
+  function selectDocument(key){
+    saveOpen();active=key;redraw(false);
+  }
+
+  function generate(){
+    clearTimeout(formTimer);attempted=true;showErrors=true;
+    const next=evaluateInput(true);
+    if(!next){jumpToError();return;}
+    for(const key of ['server','client']){
+      delete configs[key];
+      for(const path of opening.keys())if(path.startsWith(key+'/'))opening.delete(path);
+    }
+    Object.assign(configs,next);
+    active=next.server?'server':'client';
+    section=next.server?'inbounds':'outbounds';
+    $('#xr-import-box').open=false;
+    attempted=showErrors=false;
+    redraw(false);showStage('preview',true);reportUsage('success');
+  }
+
+  for(const [index,tab] of tabs.entries()){
     tab.onclick=()=>showStage(tab.dataset.stage);
     tab.onkeydown=event=>{
-      const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
+      const next={ArrowLeft:(index+tabs.length-1)%tabs.length,ArrowRight:(index+1)%tabs.length,Home:0,End:tabs.length-1}[event.key];
       if(next===undefined)return;
       event.preventDefault();showStage(tabs[next].dataset.stage,true);
     };
-  });
-  const sectionButtons=[...$('#xr-sections').querySelectorAll('[data-section]')];
-  const read=()=>Object.fromEntries([...props].filter(f=>f.name).map(f=>[f.name,f.type==='checkbox'?f.checked:f.value]));
-  const on=(key,fn)=>$('#xr-'+key).addEventListener('click',fn);
-  function message(where,key){
-    where.textContent=key?(t('xray.'+key)!=='xray.'+key?title(key):t(key)):'';
-    if(where===info)info.hidden=!info.textContent;
   }
-  function visibility(){
-    const d=read(),sv=d.direction!=='client',cl=d.direction!=='server';
-    const available=sv?inbound:outbound;
-    for(const option of props.protocol.options){option.hidden=option.disabled=!available.includes(option.value);}
-    if(!available.includes(d.protocol))props.protocol.value=available[0];
-    const p=props.protocol.value,wg=p==='wireguard',has=!['wireguard','freedom','blackhole'].includes(p),vless=['vless','vmess'].includes(p),{network,security}=d;
-    const visible={always:true,server:sv,remote:cl&&(has||wg),client:cl,port:has||wg,uuid:vless,user:['socks','http'].includes(p),pass:has&&!vless,ss:p==='shadowsocks',stream:has,plain:has&&security==='none'&&p!=='shadowsocks',vision:p==='vless'&&network==='raw'&&security!=='none',tlsServer:has&&sv&&security==='tls',sni:has&&(security==='reality'||cl&&security==='tls'),reality:has&&security==='reality',realityServer:has&&sv&&security==='reality',realityClient:has&&cl&&security==='reality',route:has&&['ws','xhttp','httpupgrade'].includes(network),grpc:has&&network==='grpc',kcp:has&&network==='kcp',xhttp:has&&network==='xhttp',xopts:has&&network==='xhttp',wg,wgServer:wg&&sv,wgClient:wg&&cl,wgPublic:wg};
-    if(!visible.vision)props.vision.checked=false;
-    for(const node of form.querySelectorAll('[data-group]'))node.hidden=!visible[node.dataset.group];
-    const headings={credentials:has,transport:has,wireguard:wg};
-    for(const heading of form.querySelectorAll('[data-heading]'))heading.hidden=headings[heading.dataset.heading]===false;
-    form.querySelector('details').hidden=!visible.xopts;
-    for(const k of [...advancedXHTTP.xmux,'downloadSettings'])props[k].closest('label').hidden=!cl;
+  for(const button of stepButtons)button.onclick=()=>changeStep(button.dataset.step);
+  function chooseSection(key){
+    saveOpen();section=key;redraw(false);
   }
-  function draft(){try{const result=createConfigs(read());message(wizard,'');return result;}catch(e){message(wizard,e.message);return {};}}
-  function refresh(){
-    clearTimeout(timer);
-    const data=configs[active], provisional=data?{}:draft(), config=data||provisional.server||provisional.client;
-    output=config?JSON.stringify(config,null,compact?0:2):'';
-    const sized=output.length<=MAX_JSON;
-    preview.replaceChildren();
-    if(sized&&output){const code=el('code');code.innerHTML=highlightJSON(output);preview.append(code);}
-    const checks=config?inspectConfig(config):{errors:[],warnings:[]};
-    info.textContent=(!sized?t('x.resourceLimit'):[...checks.errors,...checks.warnings].map(title).join(' · '))||'';
-    info.hidden=!info.textContent;
-    $('#xr-documents').hidden=!data;
-    $('#xr-sections').hidden=!data;
-    for(const id of ['format','minify','copy','download'])$('#xr-'+id).disabled=!data||!sized;
-    for(const k of ['server','client','imported']){const field=$('#xr-'+k);field.hidden=!configs[k];field.setAttribute('aria-pressed',String(k===active));}
-  }
-  function saveOpen(){
-    restored.set(section,new Set([...tree.querySelectorAll('details[open]')].map(e=>e.dataset.node)));
-  }
-  function redraw(preserve=true){
-    if(preserve)saveOpen();
-    const opened=restored.get(section)||new Set();
-    tree.replaceChildren();
-    for(const button of sectionButtons){
-      button.setAttribute('aria-pressed',String(button.dataset.section===section));
-      button.hidden=button.dataset.section==='other'&&!Object.keys(configs[active]||{}).some(key=>!reserved.includes(key));
+  for(const button of sectionButtons)button.onclick=()=>chooseSection(button.dataset.section);
+  sectionSelect.onchange=()=>chooseSection(sectionSelect.value);
+  for(const key of ['server','client','imported'])on(key,()=>selectDocument(key));
+  on('simple',()=>setMode(false));
+  on('professional',()=>setMode(true));
+  on('previous',()=>changeStep(steps[steps.indexOf(step)-1],true));
+  on('next',()=>{
+    clearTimeout(formTimer);
+    if(step==='connection'){
+      const current=readFields(form);
+      const missing=connectionRequirements(applicableSettings(current)).find(key=>!current[key]?.trim());
+      if(missing){
+        markError(Object.assign(Error('required'),{field:missing}),true);jumpToError();return;
+      }
     }
-    const selected=sectionButtons.find(button=>button.dataset.section===section);
-    if(selected?.hidden){section='inbounds';return redraw(false);}
-    if(configs[active])treeView(tree,configs[active],()=>{clearTimeout(timer);timer=setTimeout(refresh,100);},redraw,k=>message(info,k),opened,section);
-    refresh();
-  }
-  for(const button of sectionButtons)button.onclick=()=>{
-    saveOpen();section=button.dataset.section;redraw(false);
+    evaluateInput(true);
+    if(controlFor(wizardError?.field)?.closest('[data-step-panel]').dataset.stepPanel===step){jumpToError();return;}
+    changeStep(steps[steps.indexOf(step)+1],true);markError(null);
+  });
+  on('generate',generate);
+  form.addEventListener('submit',event=>{
+    event.preventDefault();$('#xr-'+(step===steps.at(-1)?'generate':'next')).click();
+  });
+  form.addEventListener('input',event=>{
+    if(event.target===props.security)preferredSecurity=props.security.value;
+    updateWizard(form,professional(),preferredSecurity);
+    if(event.target===props.parameterSearch)return;
+    clearTimeout(formTimer);formTimer=setTimeout(()=>evaluateInput(attempted),170);
+  });
+  on('error-jump',jumpToError);
+  root.addEventListener('toggle',event=>{
+    if(event.target.matches('.xray-help[open]')){
+      for(const tip of root.querySelectorAll('.xray-help[open]'))if(tip!==event.target)tip.open=false;
+    }
+  },true);
+  root.addEventListener('keydown',event=>{
+    if(event.key!=='Escape')return;
+    const tip=root.querySelector('.xray-help[open]');
+    if(tip){tip.open=false;tip.querySelector('summary').focus();event.stopPropagation();}
+  });
+  on('vless-keys',()=>{
+    try{
+      const keys=generateEncryptionPair(props.authentication.value);
+      for(const key of ['decryption','encryption'])props[key].value=keys[key];
+      markError(null);
+    }catch{markError(Error('encryptionUnavailable'),true);}
+  });
+
+  const load=()=>{
+    try{
+      configs.imported=parseConfig($('#xr-source').value);$('#xr-source').value='';
+      active='imported';section='inbounds';
+      for(const path of opening.keys())if(path.startsWith('imported/'))opening.delete(path);
+      redraw(false);$('#xr-import-box').open=false;
+      $('#xr-editor-heading').focus();reportUsage('success');
+    }catch(error){status(label(error.message));}
   };
-  form.addEventListener('submit',e=>e.preventDefault());
-  form.addEventListener('input',()=>{visibility();if(!active){clearTimeout(timer);timer=setTimeout(refresh,100);}else draft();});
-  on('generate',()=>{const next=draft();if(!Object.keys(next).length)return;Object.assign(configs,next);active=next.server?'server':'client';section='inbounds';restored.clear();redraw(false);$('#xr-import-box').open=false;showStage('editor',true);reportUsage('success');});
-  for(const k of ['server','client','imported'])on(k,()=>{active=k;redraw();});
-  const load=()=>{try{configs.imported=parseConfig($('#xr-source').value);$('#xr-source').value='';active='imported';section='inbounds';restored.clear();redraw(false);$('#xr-import-box').open=false;sectionButtons[0].focus();reportUsage('success');}catch(e){message(info,e.message);}};
   on('import',load);
-  $('#xr-file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>MAX_JSON)throw Error('resourceLimit');$('#xr-source').value=await file.text();load();}catch(e){message(info,e.message);}};
+  $('#xr-file').onchange=async event=>{
+    const file=event.target.files[0];event.target.value='';
+    if(!file)return;
+    try{
+      if(file.size>MAX_JSON)throw Error('resourceLimit');
+      $('#xr-source').value=await file.text();load();
+    }catch(error){status(label(error.message));}
+  };
+  on('edit-result',()=>showStage('editor',true));
   on('format',()=>{compact=false;refresh();});
   on('minify',()=>{compact=true;refresh();});
   on('copy',()=>{refresh();if(!$('#xr-copy').disabled)copyText(output);});
-  on('download',()=>{refresh();if(!$('#xr-download').disabled)download(new Blob([output],{type:'application/json'}),active==='imported'?'config.json':active+'-config.json');});
-  on('uuid',()=>{props.uuid.value=crypto.randomUUID();refresh();});
-  on('password',()=>{props.password.value=randomKey();refresh();});
-  on('short',()=>{props.shortId.value=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');refresh();});
-  const keys=(id,priv,pub,reality=false)=>on(id,async()=>{
-    try{const pair=await keyPair(reality);props[priv].value=pair.privateKey;props[pub].value=pair.publicKey;if(reality&&!props.shortId.value)$('#xr-short').click();refresh();}
-    catch{message(wizard,'keyError');}
+  on('download',()=>{
+    refresh();
+    if(!$('#xr-download').disabled)download(new Blob([output],{type:'application/json'}),active==='imported'?'config.json':active+'-config.json');
   });
+  on('uuid',()=>{props.uuid.value=crypto.randomUUID();markError(null);});
+  on('password',()=>{props.password.value=randomKey();markError(null);});
+  on('short',()=>{props.shortId.value=Array.from(crypto.getRandomValues(new Uint8Array(8)),v=>v.toString(16).padStart(2,'0')).join('');markError(null);});
+  function keys(id,privateField,publicField,reality=false){
+    on(id,async()=>{
+      try{
+        const pair=await keyPair(reality);props[privateField].value=pair.privateKey;props[publicField].value=pair.publicKey;
+        if(reality&&!props.shortId.value)$('#xr-short').click();
+        markError(null);
+      }catch{markError(Error('keyError'),true);}
+    });
+  }
   keys('reality-key','realityPrivate','realityPublic',true);
-  keys('wg-server','serverPrivate','serverPublic');
-  keys('wg-client','clientPrivate','clientPublic');
-  visibility();redraw();
+  keys('wg-server','serverPrivate','serverPublic');keys('wg-client','clientPrivate','clientPublic');
+  updateWizard(form,false,preferredSecurity);changeStep('main');redraw(false);
 }
-if(typeof document!=='undefined')mount();
+
+if(typeof document!=='undefined')mount(pageData.locale);

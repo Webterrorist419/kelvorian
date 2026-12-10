@@ -12,6 +12,8 @@
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",
     "@huggingface/transformers": "4.3.2",
+    "@noble/curves": "1.9.7",
+    "@noble/post-quantum": "0.4.1",
     "@pdf-lib/fontkit": "1.1.1",
     "@peculiar/x509": "3.1.0",
     "bcryptjs": "3.0.3",

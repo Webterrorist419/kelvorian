@@ -5,6 +5,7 @@ All browser resources are served from this site. No external fonts, analytics or
 - Inter variable font: The Inter Project Authors; SIL Open Font License 1.1. Full license: `dist/assets/fonts/OFL.txt`.
 - qrcode-generator 2.0.4: Kazuhiko Arase; MIT. Full license: `dist/assets/licenses/qrcode-generator.txt`.
 - fflate 0.8.4: Arjun Barrett; MIT. Full license: `dist/assets/licenses/fflate.txt`.
+- Xray key generation: `@noble/curves` 1.9.7 (X25519), `@noble/post-quantum` 0.4.1 (FIPS 203 ML-KEM-768) and `@noble/hashes` 1.8.0. Paul Miller and contributors; MIT. Licenses: `dist/assets/licenses/noble-{curves,post-quantum,hashes}.txt`.
 - gifenc 1.0.3: Matt DesLauriers; MIT. Full license: `dist/assets/licenses/gifenc.txt`.
 - UTIF.js 3.1.0: Photopea; MIT. Full license: `dist/assets/licenses/utif.txt`.
 - pako 1.0.11 (TIFF decompression): Vitaly Puzrin and Andrey Tupitsin; MIT / Zlib. Full license: `dist/assets/licenses/pako.txt`.

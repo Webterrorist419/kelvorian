@@ -1,24 +1,255 @@
-.xray{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
-.xray>.tool-form,.xray-node,.xray-row,.xray-fields>*{min-width:0}
-.xray-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end;margin:10px 0}
-.xray-fields[hidden],.xray [hidden]{display:none}
-.xray input:not([type=checkbox]),.xray textarea,.xray select{width:100%;min-width:0}
-.xray .check{min-width:0}
-.xray .check input[type=checkbox]{flex:none}
-.xray .check span{min-width:0;overflow-wrap:anywhere}
-.xray summary{cursor:pointer;overflow-wrap:anywhere;padding:8px 0}
-.xray-advanced,.xray-node{border:1px solid var(--border);border-radius:8px;padding:8px;margin:6px 0}
-.xray-node-body{padding-inline-start:8px}
-.xray-row{border-bottom:1px solid var(--border);padding:4px 0}
-.xray-row .button,.xray .button{min-width:0;max-width:100%;height:auto;white-space:normal;overflow-wrap:anywhere}
-.xray .json-result{max-height:34rem;overflow:auto;tab-size:2}
-.xray [aria-invalid=true]{outline:2px solid currentColor}
-.xray .field>span{overflow-wrap:anywhere}
-@media(max-width:420px){.xray-fields{grid-template-columns:minmax(0,1fr)}.xray-node-body{padding-inline-start:4px}}
-.xray-bar{display:grid;gap:12px}
-.xray-tabs,.xray-sections{gap:8px;align-items:stretch}
-.xray-tabs [aria-selected=true],.xray button[aria-pressed=true]{color:var(--fg);background:var(--raised-hover);border-color:var(--fg)}
-.xray-heading{border-top:1px solid var(--border);padding-top:16px;margin:20px 0 8px}
-.xray-sections{margin:18px 0}
-.xray #xr-status{margin:0;overflow-wrap:anywhere}
-@media(max-width:600px){.xray .xray-tabs,.xray .xray-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.xray {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(12px, 2.2vw, 26px);
+}
+.xray-toolbar, .xray-panel-heading, .xray-edit-header, .xray-wizard-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.xray-tabs, .xray-mode, .xray-documents, .xray-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.xray-mode {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  background: var(--bg);
+}
+.xray .button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  height: auto;
+  padding: 8px 13px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.xray-mode .button { border-color: transparent; }
+.xray [aria-selected=true], .xray .button[aria-pressed=true], .xray-step[aria-current=step] {
+  color: var(--gold-bright);
+  background: var(--raised-hover);
+  border-color: var(--faint);
+}
+.xray-mode-note, .xray-global-status, .xray-scope { margin: 0; overflow-wrap: anywhere; }
+.xray-global-status, .xray-wizard-status {
+  padding: 12px 14px;
+  border: 1px solid var(--faint);
+  border-radius: 10px;
+  background: var(--raised);
+}
+.xray-wizard-status p { margin: 0 0 8px; }
+.xray-panel {
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: clamp(12px, 2.2vw, 24px);
+}
+.xray-panel-heading { margin-bottom: 14px; }
+.xray-panel-heading h2, .xray-edit-header h2, .xray-edit-content > h3, .xray-card > h3 {
+  font-size: 1.05rem;
+  margin: 0;
+}
+.xray-panel-heading small { color: var(--muted); font-size: .75rem; }
+.xray-step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.xray-step {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.xray-step:hover { background: var(--raised); }
+.xray-step-panel { display: grid; align-content: start; gap: 12px; }
+.xray-card {
+  min-width: 0;
+  padding: clamp(12px, 1.8vw, 18px);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.xray-card > h3 { margin-bottom: 10px; }
+.xray-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 12px;
+}
+.xray-fields + .xray-fields { margin-top: 12px; }
+.xray-fields > *, .xray-param, .xray-node, .xray-row, .xray-edit-content { min-width: 0; }
+.xray input:not([type=checkbox]), .xray textarea, .xray select {
+  min-width: 0;
+  width: 100%;
+}
+.xray-param { position: relative; align-self: stretch; }
+.xray-caption, .xray-node-caption, .xray-help-content {
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.xray-caption, .xray-node-caption { display: grid; gap: 2px; min-width: 0; }
+.xray-field-heading {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.xray-json-key, .xray-range small, .xray-field-error {
+  display: block;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.xray-json-key code, .xray .json-result { font-family: Consolas, monospace; }
+.xray-range { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.xray-range small { margin-bottom: 4px; }
+.xray-param-switch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  min-height: 55px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.xray-param-switch .xray-field-heading { margin: 0; }
+.xray-param-switch .xray-field-error { grid-column: 1 / -1; }
+.xray .xray-switch {
+  appearance: none;
+  width: 42px;
+  height: 24px;
+  flex: none;
+  margin: 0;
+  padding: 2px;
+  border-radius: 16px;
+  background: var(--bg);
+  cursor: pointer;
+}
+.xray-switch::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+.xray-switch:checked { background: var(--raised-hover); border-color: var(--gold-bright); }
+.xray-switch:checked::before { margin-inline-start: auto; background: var(--gold-bright); }
+.xray-help > summary {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  list-style: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.xray-help > summary::-webkit-details-marker { display: none; }
+.xray-help[open] > summary { background: var(--raised-hover); border-color: var(--faint); }
+.xray-help-content {
+  position: absolute;
+  z-index: 4;
+  inset-inline: 0;
+  top: 100%;
+  background: var(--panel);
+  border: 1px solid var(--faint);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: .825rem;
+  line-height: 1.55;
+  box-shadow: 0 6px 18px #0003;
+}
+.xray-help-content p { margin: 0 0 6px; }
+.xray-help-content dl, .xray-help-content dd { margin: 0; }
+.xray-help-content div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 8px; }
+.xray-field-error { color: var(--fg); margin-top: 5px; }
+.xray [aria-invalid=true] { outline: 2px solid currentColor; }
+.xray-wizard-actions { justify-content: flex-end; margin-top: 14px; }
+.xray-disclosure > summary, .xray-add-field > summary, .xray-node > summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.xray-disclosure[open] > summary, .xray-add-field[open] > summary { margin-bottom: 12px; }
+.xray-import { max-width: 100%; }
+.xray-import[open] { flex-basis: 100%; }
+.xray-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(155px, .75fr) minmax(0, 2.75fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 12px;
+}
+.xray-sections { display: grid; gap: 5px; }
+.xray-sections .button { justify-content: flex-start; text-align: start; }
+.xray-mobile-section { display: none; }
+.xray-edit-content > h3 { margin-bottom: 10px; }
+.xray-edit-content .xray-card { margin-bottom: 10px; }
+.xray-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.xray-row:last-child { border-bottom: none; }
+.xray-row-actions { justify-content: flex-end; }
+.xray-node {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+.xray-node > summary { padding: 3px 0; }
+.xray-node-caption { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.xray-node-index { color: var(--muted); font-size: .75rem; }
+.xray-node-body { min-width: 0; padding-inline-start: 3px; }
+.xray-object-guide { margin: 5px 0; }
+.xray-add-field { margin-top: 8px; }
+.xray .json-result {
+  max-height: 34rem;
+  overflow: auto;
+  tab-size: 2;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+@media (max-width: 740px) {
+  .xray-editor-layout { grid-template-columns: minmax(0, 1fr); }
+  .xray-sections { display: none; }
+  .xray-mobile-section { display: grid; gap: 5px; }
+  .xray-row { grid-template-columns: minmax(0, 1fr); }
+  .xray-row > .button { justify-self: end; }
+}
+@media (max-width: 520px) {
+  .xray-tabs { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xray-mode { width: 100%; }
+  .xray-mode > .button { flex: 1 1 0; }
+  .xray-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .xray-step { font-size: .8rem; }
+}

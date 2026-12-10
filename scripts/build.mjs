@@ -30,6 +30,7 @@ await cp('node_modules/@fontsource-variable/inter/LICENSE',path.join(out,'assets
 await cp('THIRD_PARTY.md',path.join(out,'THIRD_PARTY.txt'));
 await cp('frontend/assets/licenses',path.join(out,'assets/licenses'),{recursive:true});
 await cp('node_modules/fflate/LICENSE',path.join(out,'assets/licenses/fflate.txt'));
+for(const name of ['curves','hashes','post-quantum'])await cp(`node_modules/@noble/${name}/LICENSE`,path.join(out,`assets/licenses/noble-${name}.txt`));
 for(const name of ['gifenc','utif','pako'])await cp(`node_modules/${name}/LICENSE${name==='gifenc'?'.md':''}`,path.join(out,`assets/licenses/${name}.txt`));
 const runtime=await prepareRuntime(out);
 function brand(lang){return `<a class="brand" href="/${lang}/" aria-label="Kelvorian · ${esc(locales[lang].home)}"><span class="brand-mark">${icon('logo')}</span><span>kelvorian<span aria-hidden="true">.</span></span></a>`;}

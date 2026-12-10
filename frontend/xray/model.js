@@ -1,4 +1,5 @@
 import {calculateSubnet} from '../lib/subnet.js';
+import {parseEncryption,validateEncryptionPair} from './vless-encryption.js';
 
 export const VERSION='v26.11.9';
 export const MAX_JSON=512*1024;
@@ -12,9 +13,21 @@ export const advancedXHTTP={
   numbers:['scMaxBufferedPosts','serverMaxHeaderBytes'],
   xmux:['maxConcurrency','maxConnections','cMaxReuseTimes','hMaxRequestTimes','hMaxReusableSecs','hKeepAlivePeriod'],
 };
+export const xhttpChoices={
+  xPaddingPlacement:['cookie','header','query','queryInHeader'],
+  xPaddingMethod:['repeat-x','tokenish'],
+  sessionIDPlacement:['path','cookie','header','query'],
+  seqPlacement:['path','cookie','header','query'],
+  uplinkDataPlacement:['auto','body','cookie','header'],
+};
+export const xhttpServerOnly=['scMaxBufferedPosts','serverMaxHeaderBytes','scStreamUpServerSecs','noSSEHeader'];
 export const proxyNames={vless:'VLESS',vmess:'VMess',trojan:'Trojan',shadowsocks:'Shadowsocks',socks:'SOCKS',http:'HTTP',wireguard:'WireGuard',freedom:'Freedom',blackhole:'Blackhole'};
 const streamNames={raw:'rawSettings',xhttp:'xhttpSettings',ws:'wsSettings',grpc:'grpcSettings',httpupgrade:'httpupgradeSettings',kcp:'kcpSettings'};
-const fail=key=>{throw Error(key);};
+const fail=(key,field)=>{throw Object.assign(Error(key),{field});};
+function at(field,validate,...values){
+  try{return validate(...values);}
+  catch(error){error.field??=field;throw error;}
+}
 const own=(x,k)=>Object.hasOwn(x,k);
 export const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const required=x=>typeof x==='string'&&x.trim()&&x.length<=4096?x:fail('required');
@@ -61,6 +74,14 @@ export function permitted(proto,network,security,vision){
   if(network==='kcp'&&security!=='none')return false;
   return !vision||proto==='vless'&&network==='raw'&&security!=='none';
 }
+function privateAddress(value){
+  if(typeof value!=='string')return false;
+  if(value.toLowerCase()==='localhost')return true;
+  try{
+    const ip=calculateSubnet(value).address;
+    return /^(?:127\.|10\.|192\.168\.|172\.(?:1[6-9]|2\d|3[01])\.|169\.254\.|fc[\da-f]{2}:|fd[\da-f]{2}:|fe[89ab][\da-f]:)|^::1$/i.test(ip);
+  }catch{return false;}
+}
 function range(x){
   const [a,b,...rest]=String(x).split('-'), minimum=integer(a,0,2147483647);
   if(rest.length)fail('invalidInput');
@@ -68,55 +89,71 @@ function range(x){
 }
 function optionsJSON(x){
   const options=parseConfig(x);
-  if(Object.values(options).some(v=>typeof v!=='string'))fail('invalidInput');
+  if(Object.entries(options).some(([k,v])=>k.toLowerCase()==='host'||typeof v!=='string'||/[\r\n]/.test(v)||!/^[-!#$%&'*+.\^_\x60|~\w]+$/.test(k)))fail('invalidInput');
   return options;
 }
-function stream(d,side,relay){
-  if(!permitted(d.protocol,d.network,d.security,d.vision))fail('incompatible');
-  if(d.security==='none'&&d.protocol!=='shadowsocks'&&!d.confirmPlain)fail('plain');
+function stream(d,side,relay,encrypted){
+  if(!permitted(d.protocol,d.network,d.security,d.vision&&!encrypted))fail('incompatible','security');
+  if(d.security==='none'&&!encrypted&&d.protocol!=='shadowsocks'){
+    const address=side==='server'?d.listen:relay;
+    if((d.protocol==='vless'||d.protocol==='trojan'&&side==='client')&&!privateAddress(address))
+      fail('publicPlain',side==='server'?'listen':'remote');
+    if(!d.confirmPlain)fail('plain','confirmPlain');
+  }
   const network=d.network,s={network,security:d.security};
-  if(['xhttp','ws','httpupgrade'].includes(network))s[streamNames[network]]={path:path(d.path),...(d.httpHost?{host:host(d.httpHost)}:{})};
-  if(network==='grpc')s.grpcSettings={serviceName:required(d.serviceName),multiMode:!!d.multiMode};
-  if(network==='kcp')s.kcpSettings={mtu:integer(d.kcpMTU,576,1460),tti:integer(d.tti,10,100)};
+  if(['xhttp','ws','httpupgrade'].includes(network))s[streamNames[network]]={path:at('path',path,d.path),...(d.httpHost?{host:at('httpHost',host,d.httpHost)}:{})};
+  if(network==='grpc')s.grpcSettings={serviceName:at('serviceName',required,d.serviceName),multiMode:!!d.multiMode};
+  if(network==='kcp')s.kcpSettings={mtu:at('kcpMTU',integer,d.kcpMTU,576,1460),tti:at('tti',integer,d.tti,10,100)};
   if(network==='xhttp'){
-    if(!['auto','packet-up','stream-up','stream-one'].includes(d.xmode))fail('invalidInput');
+    if(!['auto','packet-up','stream-up','stream-one'].includes(d.xmode))fail('invalidInput','xmode');
     const x={...s.xhttpSettings,mode:d.xmode};
-    if(d.headers?.trim())x.headers=optionsJSON(d.headers);
-    for(const k of advancedXHTTP.ranges)if(d[k])x[k]=range(d[k]);
-    for(const k of advancedXHTTP.strings)if(d[k])x[k]=required(d[k]);
-    for(const k of advancedXHTTP.flags)if(d[k])x[k]=true;
-    for(const k of advancedXHTTP.numbers)if(d[k])x[k]=integer(d[k],0,2147483647);
+    if(d.headers?.trim())x.headers=at('headers',optionsJSON,d.headers);
+    const applicable=k=>side==='server'||!xhttpServerOnly.includes(k);
+    for(const k of advancedXHTTP.ranges)if(d[k]&&applicable(k))x[k]=at(k,range,d[k]);
+    for(const k of advancedXHTTP.strings)if(d[k])x[k]=at(k,required,d[k]);
+    for(const k of advancedXHTTP.flags)if(d[k]&&applicable(k))x[k]=true;
+    for(const k of advancedXHTTP.numbers)if(d[k]&&applicable(k))x[k]=at(k,integer,d[k],0,2147483647);
+    for(const [k,allowed] of Object.entries(xhttpChoices))if(x[k]&&!allowed.includes(x[k]))fail('invalidInput',k);
+    if(x.xPaddingBytes&&String(x.xPaddingBytes).startsWith('0-'))fail('invalidInput','xPaddingBytes');
+    if(x.uplinkHTTPMethod&&!/^[A-Za-z]+$/.test(x.uplinkHTTPMethod))fail('invalidInput','uplinkHTTPMethod');
+    if(x.mode!=='packet-up'){
+      if(x.uplinkHTTPMethod?.toUpperCase()==='GET')fail('incompatible','uplinkHTTPMethod');
+      if(['cookie','header'].includes(x.uplinkDataPlacement))fail('incompatible','uplinkDataPlacement');
+    }
     if(side==='client'){
-      const xmux=Object.fromEntries(advancedXHTTP.xmux.filter(k=>d[k]).map(k=>[k,k==='hKeepAlivePeriod'?integer(d[k],0,86400):range(d[k])]));
-      if(own(xmux,'maxConcurrency')&&own(xmux,'maxConnections'))fail('incompatible');
+      const xmux=Object.fromEntries(advancedXHTTP.xmux.filter(k=>d[k]).map(k=>[k,k==='hKeepAlivePeriod'?at(k,integer,d[k],0,86400):at(k,range,d[k])]));
+      if(own(xmux,'maxConcurrency')&&own(xmux,'maxConnections'))fail('incompatible','maxConnections');
       if(Object.keys(xmux).length)x.xmux=xmux;
-      if(d.downloadSettings?.trim())x.downloadSettings=parseConfig(d.downloadSettings);
+      if(d.downloadSettings?.trim()){
+        if(x.mode==='stream-one')fail('incompatible','downloadSettings');
+        x.downloadSettings=at('downloadSettings',parseConfig,d.downloadSettings);
+      }
     }
     s.xhttpSettings=x;
   }
   if(d.security==='tls'){
-    s.tlsSettings=side==='server'?{minVersion:'1.2',certificates:[{certificateFile:required(d.certificateFile),keyFile:required(d.keyFile)}]}:
-      {serverName:host(d.serverName||relay),minVersion:'1.2'};
+    s.tlsSettings=side==='server'?{minVersion:'1.2',certificates:[{certificateFile:at('certificateFile',required,d.certificateFile),keyFile:at('keyFile',required,d.keyFile)}]}:
+      {serverName:at('serverName',host,d.serverName||relay),minVersion:'1.2'};
   }
   if(d.security==='reality'){
     const shortId=d.shortId||'';
-    if(!/^(?:[\da-f]{2}){1,8}$/i.test(shortId))fail('invalidInput');
-    const serverName=host(d.serverName);
-    s.realitySettings=side==='server'?{target:endpoint(d.target),serverNames:[serverName],privateKey:key32(d.realityPrivate,true),shortIds:[shortId]}:
-      {fingerprint:'chrome',serverName,password:key32(d.realityPublic,true),shortId};
+    if(!/^(?:[\da-f]{2}){1,8}$/i.test(shortId))fail('invalidInput','shortId');
+    const serverName=at('serverName',host,d.serverName);
+    s.realitySettings=side==='server'?{target:at('target',endpoint,d.target),serverNames:[serverName],privateKey:at('realityPrivate',key32,d.realityPrivate,true),shortIds:[shortId]}:
+      {fingerprint:'chrome',serverName,password:at('realityPublic',key32,d.realityPublic,true),shortId};
   }
   return s;
 }
 function auth(d){
   const protocol=d.protocol, flow=d.vision?{flow:'xtls-rprx-vision'}:{};
-  if(protocol==='vless'||protocol==='vmess')return {id:uuid(d.uuid),...flow};
-  if(protocol==='trojan')return {password:required(d.password)};
+  if(protocol==='vless'||protocol==='vmess')return {id:at('uuid',uuid,d.uuid),...flow};
+  if(protocol==='trojan')return {password:at('password',required,d.password)};
   if(protocol==='shadowsocks'){
     const method=d.method;
     if(!['aes-256-gcm','chacha20-ietf-poly1305','2022-blake3-aes-256-gcm'].includes(method))fail('invalidInput');
-    return {method,password:method.startsWith('2022-')?key32(d.password):required(d.password)};
+    return {method,password:method.startsWith('2022-')?at('password',key32,d.password):at('password',required,d.password)};
   }
-  return {user:required(d.username),pass:required(d.password)};
+  return {user:at('username',required,d.username),pass:at('password',required,d.password)};
 }
 const log=()=>({loglevel:'warning'});
 const baseOutbound=protocol=>({tag:protocol,protocol,settings:{}});
@@ -125,8 +162,15 @@ export function createConfigs(d){
   if(!['server','client','pair'].includes(d.direction))fail('invalidInput');
   const p=d.protocol, server=d.direction!=='client', client=d.direction!=='server';
   if(server&&!inbound.includes(p)||client&&!outbound.includes(p))fail('incompatible');
-  const port=hasStream(p)||p==='wireguard'?integer(d.port,1,65535):null;
-  const remote=client&&port?host(d.remote):'';
+  const port=hasStream(p)||p==='wireguard'?at('port',integer,d.port,1,65535):null;
+  const remote=client&&port?at('remote',host,d.remote):'';
+  const encryptionEnabled=p==='vless'&&['enabled','manual'].includes(d.encryptionMode);
+  const decryption=encryptionEnabled&&server?d.decryption:'none';
+  const encryption=encryptionEnabled&&client?d.encryption:'none';
+  const serverKey=parseEncryption(decryption,'server'),clientKey=parseEncryption(encryption,'client');
+  if(encryptionEnabled&&server&&!serverKey)fail('encryptionInvalid','decryption');
+  if(encryptionEnabled&&client&&!clientKey)fail('encryptionInvalid','encryption');
+  if(server&&client)validateEncryptionPair(serverKey,clientKey);
   const account=hasStream(p)?auth(d):null;
   const configs={};
   if(server){
@@ -135,45 +179,48 @@ export function createConfigs(d){
     else if(p==='socks')settings={auth:'password',accounts:[account],udp:false};
     else if(p==='http')settings={accounts:[account]};
     else if(p==='shadowsocks')settings={...account,network:'tcp'};
-    else settings={clients:[account],...(p==='vless'?{decryption:'none'}:{})};
-    const incoming={tag:'in',listen:host(d.listen),port,protocol:p,settings};
-    if(hasStream(p))incoming.streamSettings=stream(d,'server',remote);
+    else settings={clients:[account],...(p==='vless'?{decryption}:{})};
+    const incoming={tag:'in',listen:at('listen',host,d.listen),port,protocol:p,settings};
+    if(hasStream(p))incoming.streamSettings=stream(d,'server',remote,!!serverKey);
     configs.server={log:log(),inbounds:[incoming],outbounds:[baseOutbound('freedom')]};
   }
   if(client){
     const target=port?{address:remote,port}:null;
     let settings={};
     if(p==='wireguard')settings=wg(d,'client',remote,port);
-    else if(p==='vless')settings={vnext:[{...target,users:[{...account,encryption:'none'}]}]};
+    else if(p==='vless')settings={vnext:[{...target,users:[{...account,encryption}]}]};
     else if(p==='vmess')settings={vnext:[{...target,users:[{...account,security:'auto'}]}]};
     else if(['shadowsocks','trojan'].includes(p))settings={servers:[{...target,...account}]};
     else if(['http','socks'].includes(p))settings={servers:[{...target,users:[account]}]};
     const outgoing={tag:'out',protocol:p,settings};
-    if(hasStream(p))outgoing.streamSettings=stream(d,'client',remote);
-    configs.client={log:log(),inbounds:[{tag:'local',listen:'127.0.0.1',port:integer(d.localPort,1,65535),protocol:'socks',settings:{udp:false}}],outbounds:[outgoing]};
+    if(hasStream(p))outgoing.streamSettings=stream(d,'client',remote,!!clientKey);
+    configs.client={log:log(),inbounds:[{tag:'local',listen:'127.0.0.1',port:at('localPort',integer,d.localPort,1,65535),protocol:'socks',settings:{udp:false}}],outbounds:[outgoing]};
   }
   return configs;
 }
 function wg(d,side,remote,port){
   const server=side==='server', prefix=server?'server':'client', other=server?'client':'server';
-  return {secretKey:key32(d[prefix+'Private']),address:cidrs(d[prefix+'Address']),mtu:integer(d.wgMTU,576,1500),
-    peers:[{publicKey:key32(d[other+'Public']),allowedIPs:cidrs(d[prefix+'Allowed']),
-      ...(d.psk?{preSharedKey:key32(d.psk)}:{}),
-      ...(server?{}:{endpoint:endpoint((remote.includes(':')?'['+remote+']':remote)+':'+port),keepAlive:25})}]};
+  return {secretKey:at(prefix+'Private',key32,d[prefix+'Private']),address:at(prefix+'Address',cidrs,d[prefix+'Address']),mtu:at('wgMTU',integer,d.wgMTU,576,1500),
+    peers:[{publicKey:at(other+'Public',key32,d[other+'Public']),allowedIPs:at(prefix+'Allowed',cidrs,d[prefix+'Allowed']),
+      ...(d.psk?{preSharedKey:at('psk',key32,d.psk)}:{}),
+      ...(server?{}:{endpoint:at('remote',endpoint,(remote.includes(':')?'['+remote+']':remote)+':'+port),keepAlive:25})}]};
 }
 export function inspectConfig(config){
   const errors=new Set(),warnings=new Set();
+  const tagsBySection={inbounds:new Set(),outbounds:new Set()};
   for(const [section,protocols] of [['inbounds',inbound],['outbounds',outbound]]){
     const entries=config[section];
     if(entries===undefined)continue;
     if(!Array.isArray(entries)){errors.add('shape');continue;}
-    const tags=new Set();
+    const tags=tagsBySection[section];
     for(const entry of entries){
       if(!object(entry)||typeof entry.protocol!=='string'){errors.add('shape');continue;}
       if(entry.settings!==undefined&&!object(entry.settings))errors.add('shape');
       if(!protocols.includes(entry.protocol))warnings.add('unknownProtocol');
+      if(entry.tag!==undefined&&typeof entry.tag!=='string')errors.add('shape');
       if(entry.tag){if(tags.has(entry.tag))errors.add('duplicateTag');tags.add(entry.tag);}
-      if(typeof entry.port==='number'&&(!Number.isInteger(entry.port)||entry.port<1||entry.port>65535))errors.add('shape');
+      if(entry.port!==undefined&&!validPorts(entry.port))errors.add('shape');
+      if(entry.protocol==='vless')inspectVless(entry,section==='inbounds',errors);
       const s=entry.streamSettings;
       if(s!==undefined&&!object(s)){errors.add('shape');continue;}
       if(!s)continue;
@@ -187,5 +234,52 @@ export function inspectConfig(config){
   for(const section of ['routing','dns','log','policy','observatory','reverse']){
     if(own(config,section)&&!object(config[section]))errors.add('shape');
   }
+  inspectRoutes(config,tagsBySection,errors);
   return {errors:[...errors],warnings:[...warnings]};
+}
+function validPorts(port){
+  return String(port).split(',').every(part=>{
+    if(!/^\d{1,5}(?:-\d{1,5})?$/.test(part.trim()))return false;
+    const [min,max=min]=part.split('-').map(Number);
+    return min>=1&&max>=min&&max<=65535;
+  })&&(typeof port==='string'||Number.isInteger(port));
+}
+function inspectVless(entry,server,errors){
+  const settings=entry.settings;
+  if(!object(settings)){errors.add('shape');return;}
+  const users=settings.clients??settings.users;
+  const vnext=settings.vnext;
+  const target=settings.address!==undefined?settings:vnext?.[0];
+  const account=target===settings?settings:target?.users?.[0];
+  const value=server?settings.decryption:account?.encryption;
+  try{
+    const encryption=parseEncryption(value,server?'server':'client');
+    if(server){
+      if(encryption&&settings.fallbacks!=null)errors.add('incompatible');
+      if(users!==undefined&&(!Array.isArray(users)||users.some(user=>!object(user)||!!user.encryption)))errors.add('shape');
+    }else{
+      if(target!==settings&&(!Array.isArray(vnext)||vnext.length!==1||!Array.isArray(target?.users)||target.users.length!==1))errors.add('shape');
+      if(typeof target?.address!=='string'||!target.address||!Number.isInteger(target.port)||!validPorts(target.port))errors.add('shape');
+      if(!encryption&&(!entry.streamSettings?.security||entry.streamSettings.security==='none')&&!privateAddress(target?.address)){
+        // Xray's private-domain matcher can know about domains unavailable in the browser.
+        if(!target?.address||/^[\d.]+$|:/.test(target.address))errors.add('publicPlain');
+      }
+    }
+  }catch{errors.add('encryptionInvalid');}
+}
+function inspectRoutes(config,tags,errors){
+  const rules=config.routing?.rules, balancers=config.routing?.balancers;
+  if((rules!==undefined&&!Array.isArray(rules))||(balancers!==undefined&&!Array.isArray(balancers))){errors.add('shape');return;}
+  const destinations=new Set(tags.outbounds);
+  for(const key of ['api','metrics'])if(config[key]?.tag)destinations.add(config[key].tag);
+  if(Array.isArray(config.reverse?.portals))for(const portal of config.reverse.portals)if(portal?.tag)destinations.add(portal.tag);
+  const balancerTags=new Set(balancers?.map(item=>item?.tag));
+  for(const rule of rules??[]){
+    if(!object(rule)){errors.add('shape');continue;}
+    if(rule.outboundTag&&!destinations.has(rule.outboundTag)||rule.balancerTag&&!balancerTags.has(rule.balancerTag))errors.add('referenceTag');
+    if(rule.inboundTag!==undefined){
+      if(!Array.isArray(rule.inboundTag)||rule.inboundTag.some(tag=>typeof tag!=='string'))errors.add('shape');
+      else if(rule.inboundTag.some(tag=>!tags.inbounds.has(tag)&&tag!==config.api?.tag&&tag!==config.metrics?.tag))errors.add('referenceTag');
+    }
+  }
 }
