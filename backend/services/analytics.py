@@ -17,7 +17,7 @@ from backend.services.visitor import CountryLookup, describe_agent
 
 MOSCOW = timezone(timedelta(hours=3))
 BOT = re.compile(r'googlebot|googleother|adsbot|mediapartners-google|bingbot|bingpreview|yandex|baiduspider|duckduckbot|applebot|petalbot|ahrefsbot|semrushbot|mj12bot|dotbot|bytespider|facebookexternalhit|twitterbot|telegrambot|whatsapp|slackbot|discordbot|pinterestbot|headlesschrome|phantomjs|selenium|playwright|puppeteer|curl/|wget/|python-requests|python-urllib|httpx|aiohttp|go-http-client|uptimerobot|lighthouse|pagespeed|gtmetrix|screamingfrog|(?:^|[\s;/])(?:bot|crawler|spider)(?:[\s;/]|$)', re.I)
-PUBLIC_PATH = re.compile(r'^/(?:en|ru|de|es|fr|pt|tr|pl|id|hi)/(?:[a-z-]+/)?$')
+PUBLIC_PATH = re.compile(r'^/(?:en|ru|de|es|fr|pt|tr|pl|id|hi|it)/(?:[a-z-]+/)?$')
 
 class Analytics:
     def __init__(self, directory, dist, origin, *, secret=None, notify=None, country=None, clock=time.monotonic, wall=time.time):

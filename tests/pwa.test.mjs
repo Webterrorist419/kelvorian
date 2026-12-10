@@ -33,3 +33,14 @@ test('administrator pages, sessions, ads and uploads always bypass the service w
 test('cache updates remove only old Kelvorian caches',async()=>{
  const sw=worker();await sw.event('activate').done();assert.deepEqual(sw.deleted,['kelvorian-obsolete']);
 });
+
+test('Italian manifest and local Xray editor participate in PWA caching',async()=>{
+ const sw=worker(),messages=[];
+ await sw.event('install').done();
+ assert.ok(sw.added.includes('/it/manifest.webmanifest'));
+ assert.ok(sw.added.some(path=>/^\/assets\/xray-config-.*\.js$/.test(path)));
+ await sw.event('message',{data:{type:'CACHE_LANGUAGE',lang:'it'},source:{postMessage:value=>messages.push(value)}}).done();
+ assert.equal(messages[0].success,true);
+ const page={url:'https://kelvorian.test/it/xray-config/',method:'GET',mode:'navigate'};
+ assert.equal(await (await sw.event('fetch',{request:page}).response).text(),'cached:/it/xray-config/');
+});

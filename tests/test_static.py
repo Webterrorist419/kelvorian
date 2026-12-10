@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/'dist'
-LANGS=['en','ru','de','es','fr','pt','tr','pl','id','hi']
+LANGS=['en','ru','de','es','fr','pt','tr','pl','id','hi','it']
 
 class Page(HTMLParser):
     def __init__(self): super().__init__();self.tags=[]
@@ -29,7 +29,7 @@ def test_every_page_has_static_content_metadata_and_existing_local_links():
             assert title not in titles,(file,title)
             titles.add(title)
             assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('rel')=='canonical'])==1
-            assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('hreflang')])==11
+            assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('hreflang')])==len(LANGS)+1
             assert any(attrs.get('name')=='description' and attrs.get('content') for tag,attrs in page.tags if tag=='meta')
             for tag,attrs in page.tags:
                 for key in ('href','src'):
@@ -46,7 +46,7 @@ def test_sitemap_and_hreflang():
     assert len(urls)==expected
     assert len({url.find('s:loc',ns).text for url in urls})==expected
     for url in urls:
-        assert len(url.findall('x:link',ns))==11
+        assert len(url.findall('x:link',ns))==len(LANGS)+1
         assert {link.attrib['hreflang'] for link in url.findall('x:link',ns)}==set(LANGS+['x-default'])
 
 def test_pwa_caches_only_public_resources():

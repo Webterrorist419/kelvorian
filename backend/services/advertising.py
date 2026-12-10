@@ -19,8 +19,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 POSITIONS = ('header', 'categories', 'results', 'sidebar', 'footer')
 IMAGE_NAME = re.compile(r'[a-f0-9]{32}\.webp\Z')
-LANGUAGES = ('en', 'ru', 'de', 'es', 'fr', 'pt', 'tr', 'pl', 'id', 'hi')
-AD_LABELS = dict(zip(LANGUAGES, ('Advertisement', 'Реклама', 'Werbung', 'Publicidad', 'Publicité', 'Publicidade', 'Reklam', 'Reklama', 'Iklan', 'विज्ञापन')))
+LANGUAGES = ('en', 'ru', 'de', 'es', 'fr', 'pt', 'tr', 'pl', 'id', 'hi', 'it')
+AD_LABELS = dict(zip(LANGUAGES, ('Advertisement', 'Реклама', 'Werbung', 'Publicidad', 'Publicité', 'Publicidade', 'Reklam', 'Reklama', 'Iklan', 'विज्ञापन', 'Pubblicità')))
 Image.MAX_IMAGE_PIXELS = 16_000_000
 
 class Creative(BaseModel):

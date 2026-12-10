@@ -1,8 +1,13 @@
 import {$,t,pageData,icon} from './lib/ui.js';
 import './analytics.js';
 const safeStore=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
-if(pageData.root){try{const lang=localStorage.getItem('kelvorian-language');if(lang&&lang!==pageData.lang&&/^(en|ru|de|es|fr|pt|tr|pl|id|hi)$/.test(lang))location.replace(`/${lang}/`);}catch{}}
-safeStore('kelvorian-language',pageData.lang);
+if(pageData.root){
+  const supported=new Set(pageData.languages);
+  let preferred;try{preferred=localStorage.getItem('kelvorian-language');}catch{}
+  const browserLanguage=(navigator.languages||[navigator.language]).map(value=>value?.toLowerCase().split('-')[0]).find(code=>supported.has(code));
+  const language=supported.has(preferred)?preferred:browserLanguage;
+  if(language&&language!==pageData.lang)location.replace('/'+language+'/');
+}else safeStore('kelvorian-language',pageData.lang);
 const themeSelect=$('#theme-select');let stored='system';try{stored=localStorage.getItem('kelvorian-theme')||'system';}catch{}
 if(themeSelect)themeSelect.value=stored;
 function applyTheme(value){const dark=value==='dark'||value==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';const symbol=$('#theme-icon');if(symbol)symbol.innerHTML=icon(dark?'moon':'sun');document.querySelector('meta[name=theme-color]').content=dark?'#0b0b0b':'#fffaf0';}

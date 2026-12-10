@@ -159,6 +159,14 @@
       "gzip": true,
       "sha256": "377db6bea7629904eace4bfc84291d1bf9008bc05c71a1b24af2ffa37b10c521",
       "size": 4166653
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/ita.traineddata",
+      "target": "dist/assets/runtime/tessdata/ita.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827",
+      "size": 2701314
     }
   ]
 }

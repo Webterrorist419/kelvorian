@@ -33,7 +33,7 @@ export const specs={
  'pdf-reorder':spec('pdf',[pdf(),text('order','','pageOrder')],'pdfLimit','pdf'),
  'pdf-to-text':spec('pdf',[pdf(),pages()],'scanNote','txt'),
  'pdf-sign':spec('pdf',[pdf(),file('signature'),n('page',1),n('x',65,'regionX','%'),n('y',80,'regionY','%'),n('markSize',25,'markSize','%')],'signatureNote','pdf'),
- 'ocr':spec('ocr',[file(),select('language',[['eng','=English'],['rus','=Русский'],['deu','=Deutsch'],['spa','=Español'],['fra','=Français'],['por','=Português'],['tur','=Türkçe'],['pol','=Polski'],['ind','=Bahasa Indonesia'],['hin','=हिन्दी']])],'ocrNote','txt'),
+ 'ocr':spec('ocr',[file(),select('language',[['eng','=English'],['ita','=Italiano'],['rus','=Русский'],['deu','=Deutsch'],['spa','=Español'],['fra','=Français'],['por','=Português'],['tur','=Türkçe'],['pol','=Polski'],['ind','=Bahasa Indonesia'],['hin','=हिन्दी']])],'ocrNote','txt'),
  'csv-to-json':spec('format',[...source('name,age\nAlice,30','.csv,text/csv'),delimiter(),check('headers',true)],'tableLimit','json'),
  'json-to-csv':spec('format',[...source('[{"name":"Alice","age":30}]','.json,application/json'),delimiter(),text('columns','','selectedColumns'),select('nested',[['json','=JSON'],['flatten','flatten']]),check('safeCSV',true)],'tableLimit','csv'),
  'csv-editor':spec('table',[...source('name,age\nAlice,30','.csv,text/csv'),delimiter(),check('safeCSV',true)],'tableLimit','csv'),

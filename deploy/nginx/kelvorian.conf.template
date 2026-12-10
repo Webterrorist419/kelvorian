@@ -6,7 +6,7 @@ map $uri $kelvorian_script_sources {
 }
 map $uri $kelvorian_language {
     default en;
-    ~^/(?<kelvorian_locale>en|ru|de|es|fr|pt|tr|pl|id|hi)(/|$) $kelvorian_locale;
+    ~^/(?<kelvorian_locale>en|ru|de|es|fr|pt|tr|pl|id|hi|it)(/|$) $kelvorian_locale;
 }
 server {
     listen 80;
@@ -84,7 +84,7 @@ server {
         expires -1;
         try_files $uri =404;
     }
-    location = /manifest.webmanifest {
+    location ~ ^/(?:[a-z][a-z]/)?manifest\.webmanifest$ {
         default_type application/manifest+json;
         expires -1;
         try_files $uri =404;

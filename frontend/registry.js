@@ -1,4 +1,4 @@
-export const languages = { en:'English', ru:'Русский', de:'Deutsch', es:'Español', fr:'Français', pt:'Português', tr:'Türkçe', pl:'Polski', id:'Bahasa Indonesia', hi:'हिन्दी' };
+export const languages = { en:'English', ru:'Русский', de:'Deutsch', es:'Español', fr:'Français', pt:'Português', tr:'Türkçe', pl:'Polski', id:'Bahasa Indonesia', hi:'हिन्दी', it:'Italiano' };
 import {extraTools} from './extended/catalog.js';
 export const categories = ['all','image','documents','network','developer','security','generators','electronics'];
 export const tools = [
@@ -12,5 +12,6 @@ export const tools = [
   {id:'ssl',category:'security',icon:'shield',local:false,tags:'ssl tls certificate https'},
   {id:'ip',category:'network',icon:'pin',local:false,tags:'ip public address ipv4 ipv6'},
   {id:'random',category:'generators',icon:'shuffle',local:true,tags:'random number generator'},
+  {id:'xray-config',category:'network',icon:'network',local:true,tags:'xray xhttp reality vless vmess trojan shadowsocks socks wireguard json'},
   ...extraTools,
 ];

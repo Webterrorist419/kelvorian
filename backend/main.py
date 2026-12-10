@@ -315,7 +315,7 @@ class LocalizedStatic(StaticFiles):
             if exc.status_code != 404:
                 raise
         lang = path.replace('\\', '/').lstrip('/').split('/')[0]
-        if lang not in ('en', 'ru', 'de', 'es', 'fr', 'pt', 'tr', 'pl', 'id', 'hi'):
+        if lang not in ('en', 'ru', 'de', 'es', 'fr', 'pt', 'tr', 'pl', 'id', 'hi', 'it'):
             lang = 'en'
         return FileResponse(DIST / lang / '404' / 'index.html', status_code=404, media_type='text/html')
 
