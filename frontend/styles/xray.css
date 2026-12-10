@@ -271,3 +271,6 @@
   .xray-help-content div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .xray-step { font-size: .8rem; }
 }
+@media (max-width: 420px) {
+  .xray-step-list { grid-template-columns: minmax(0, 1fr); }
+}
