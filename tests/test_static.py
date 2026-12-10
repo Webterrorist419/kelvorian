@@ -42,8 +42,9 @@ def test_every_page_has_static_content_metadata_and_existing_local_links():
 def test_sitemap_and_hreflang():
     tree=ET.parse(DIST/'sitemap.xml');ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9','x':'http://www.w3.org/1999/xhtml'}
     urls=tree.findall('s:url',ns)
-    assert len(urls)==140
-    assert len({url.find('s:loc',ns).text for url in urls})==140
+    expected=(len(json.loads((DIST / "catalog.json").read_text("utf-8"))["tools"])+4)*len(LANGS)
+    assert len(urls)==expected
+    assert len({url.find('s:loc',ns).text for url in urls})==expected
     for url in urls:
         assert len(url.findall('x:link',ns))==11
         assert {link.attrib['hreflang'] for link in url.findall('x:link',ns)}==set(LANGS+['x-default'])

@@ -1,5 +1,6 @@
 import {errorSlot,$,t,bindForm,copyText,esc,icon,api} from '../lib/ui.js';
 import {normalizeAddress,probeAddress} from '../lib/ip.js';
+import {reportUsage} from '../lib/usage.js';
 export function render(l){return `<form id="tool-form" class="tool-form ip-form" novalidate>
   <div class="ip-illustration">${icon('globe')}</div><h2>${esc(l.publicIP)}</h2>
   <output id="ip-address" class="ip-address" aria-live="polite">—</output><span id="ip-version" class="tiny-tag">IP</span>
@@ -30,6 +31,7 @@ export function mount(){
         show(version,'',t('working'));
         try{const result=await probeAddress(version);show(version,result.ip);}catch{show(version,version===connectionVersion?address:'',t('ipUnavailable'));}
       }));
+      if(Object.values(addresses).some(Boolean))reportUsage();
     }finally{probing=false;probe.disabled=false;refresh.disabled=false;}
   });
 }

@@ -1,4 +1,9 @@
 # Подключается один раз в контексте http через /etc/nginx/conf.d/kelvorian.conf.
+map $uri $kelvorian_script_sources {
+    default "'self'";
+    ~^/assets/extended-worker-[A-Z0-9]+\.js$ "'self' 'wasm-unsafe-eval'";
+    "~^/assets/runtime/[a-f0-9]{16}/(tesseract|ort|pdf)/" "'self' 'wasm-unsafe-eval'";
+}
 map $uri $kelvorian_language {
     default en;
     ~^/(?<kelvorian_locale>en|ru|de|es|fr|pt|tr|pl|id|hi)(/|$) $kelvorian_locale;
@@ -65,6 +70,11 @@ server {
         proxy_hide_header X-Content-Type-Options;
         proxy_hide_header Referrer-Policy;
         proxy_hide_header Permissions-Policy;
+    }
+    location ~ ^/assets/runtime/[a-f0-9]+/.*\.mjs$ {
+        types { application/javascript mjs; }
+        try_files $uri =404;
+        expires 7d;
     }
     location /assets/ {
         try_files $uri =404;

@@ -1,0 +1,164 @@
+{
+  "assets": [
+    {
+      "url": "https://huggingface.co/Xenova/slimsam-77-uniform/resolve/5850ab45f587c112167512ffef949107115e26a0/config.json",
+      "target": "dist/assets/runtime/models/Xenova/slimsam-77-uniform/config.json",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "6339884f168658d3ca6473b486973913fb33e84e625e06ae2dd7b4a808187419",
+      "size": 379
+    },
+    {
+      "url": "https://huggingface.co/Xenova/slimsam-77-uniform/resolve/5850ab45f587c112167512ffef949107115e26a0/preprocessor_config.json",
+      "target": "dist/assets/runtime/models/Xenova/slimsam-77-uniform/preprocessor_config.json",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "225545a743c654e3c495ec6f545a0eaba57c8ba3fbbd8483b3cb1c0fc58db517",
+      "size": 466
+    },
+    {
+      "url": "https://huggingface.co/Xenova/slimsam-77-uniform/resolve/5850ab45f587c112167512ffef949107115e26a0/onnx/vision_encoder_quantized.onnx",
+      "target": "dist/assets/runtime/models/Xenova/slimsam-77-uniform/onnx/vision_encoder_quantized.onnx",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "cce23c7b2e5d4f330932738fb67ba518e04b0d99ccdd1cccd22a7da4e01f2971",
+      "size": 8882165
+    },
+    {
+      "url": "https://huggingface.co/Xenova/slimsam-77-uniform/resolve/5850ab45f587c112167512ffef949107115e26a0/onnx/prompt_encoder_mask_decoder_quantized.onnx",
+      "target": "dist/assets/runtime/models/Xenova/slimsam-77-uniform/onnx/prompt_encoder_mask_decoder_quantized.onnx",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "cb90b279f549d2cab7fd6e20c38522438c65d84bdcca3d2a764cff7d857fdce2",
+      "size": 4903810
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/eng.traineddata",
+      "target": "dist/assets/runtime/tessdata/eng.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "size": 4113088
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/rus.traineddata",
+      "target": "dist/assets/runtime/tessdata/rus.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+      "size": 3861738
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/deu.traineddata",
+      "target": "dist/assets/runtime/tessdata/deu.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+      "size": 1525436
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/spa.traineddata",
+      "target": "dist/assets/runtime/tessdata/spa.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+      "size": 2294433
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/fra.traineddata",
+      "target": "dist/assets/runtime/tessdata/fra.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "size": 1130365
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/por.traineddata",
+      "target": "dist/assets/runtime/tessdata/por.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb",
+      "size": 1982756
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/tur.traineddata",
+      "target": "dist/assets/runtime/tessdata/tur.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7",
+      "size": 4550554
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/pol.traineddata",
+      "target": "dist/assets/runtime/tessdata/pol.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "c4476cdbc0e33d898d32345122b7be1cbf85ace15f920f06c7714756e1ef79b2",
+      "size": 4765518
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/ind.traineddata",
+      "target": "dist/assets/runtime/tessdata/ind.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "69786901da87ab8766c1ea7fbb10b28f2110c14da3f6c8f2735df131fba95d88",
+      "size": 1122661
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/hin.traineddata",
+      "target": "dist/assets/runtime/tessdata/hin.traineddata",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
+      "size": 1122751
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/1179807583d55291a13604e30b6affd988d08bb4/ofl/notosans/NotoSans%5Bwdth%2Cwght%5D.ttf",
+      "target": "dist/assets/runtime/fonts/notosans.ttf",
+      "license": "OFL-1.1",
+      "gzip": false,
+      "sha256": "bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d",
+      "size": 2049096
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/1179807583d55291a13604e30b6affd988d08bb4/ofl/notosans/OFL.txt",
+      "target": "dist/assets/licenses/notosans.txt",
+      "license": "OFL-1.1",
+      "gzip": false,
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a",
+      "size": 4396
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/1179807583d55291a13604e30b6affd988d08bb4/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf",
+      "target": "dist/assets/runtime/fonts/notosansdevanagari.ttf",
+      "license": "OFL-1.1",
+      "gzip": false,
+      "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+      "size": 641944
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/fonts/1179807583d55291a13604e30b6affd988d08bb4/ofl/notosansdevanagari/OFL.txt",
+      "target": "dist/assets/licenses/notosansdevanagari.txt",
+      "license": "OFL-1.1",
+      "gzip": false,
+      "sha256": "a216f6f8d85c7228093e0ee5e258d9d377e6671f68acb4db1930b29583d0f331",
+      "size": 4386
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/87416418657359cb625c412a48b6e1d6d41c29bd/LICENSE",
+      "target": "dist/assets/licenses/tessdata.txt",
+      "license": "Apache-2.0",
+      "gzip": false,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358
+    },
+    {
+      "url": "https://download.db-ip.com/free/dbip-country-lite-2026-12.mmdb.gz",
+      "target": "backend/data/country.mmdb",
+      "license": "CC-BY-4.0",
+      "gzip": true,
+      "sha256": "377db6bea7629904eace4bfc84291d1bf9008bc05c71a1b24af2ffa37b10c521",
+      "size": 4166653
+    }
+  ]
+}

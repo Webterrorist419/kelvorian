@@ -128,3 +128,21 @@ def test_analytics_api_requires_same_origin_and_private_statistics_require_login
         assert client.post('/api/analytics/confirm', json={'token': response.json()['token'], 'active': True}, headers=headers).json()['accepted']
         assert client.get('/api/admin/analytics').status_code == 401
         assert client.get('/api/internal/telegram/analytics').status_code == 404
+
+def test_tool_statistics_require_confirmed_matching_page_and_deduplicate(service):
+    instance, _ = service
+    qr = visit(service, path='/ru/qr/')
+    other = visit(service, path='/en/password/')
+    data = {'token': qr['token'], 'event': 'success', 'tool': 'qr', 'id': '1' * 32}
+    assert not instance.tool_event({**data, 'tool': 'password'}, ADDRESS, UA)
+    assert not instance.tool_event({**data, 'input': 'private'}, ADDRESS, UA)
+    assert instance.tool_event(data, ADDRESS, UA)
+    assert not instance.tool_event(data, ADDRESS, UA)
+    assert instance.tool_event({**data, 'token': other['token'], 'tool': 'password', 'id': '2' * 32}, ADDRESS, UA)
+    statistics = instance.summary()
+    assert statistics['visits'] == 1
+    assert statistics['combinations'][0]['tools'] == ['password', 'qr']
+    notification = instance.pending_notifications()[0]
+    assert notification['browser'] == 'Chrome 131'
+    assert 'Windows' in notification['device']
+    assert len(notification['tools']) == 2

@@ -446,7 +446,7 @@ class Installer:
         if release.exists(): release = Path(tempfile.mkdtemp(prefix=release.name + '-', dir=self.paths.releases))
         old_release = self.current_release()
         self.say('Подготавливаю новый релиз. Предыдущий сайт продолжает работать.')
-        patterns = shutil.ignore_patterns('.git', '.venv', 'node_modules', '.env', '.qa', 'dist', '__pycache__', '.pytest_cache', '.local-data', 'telegram', '*.zip')
+        patterns = shutil.ignore_patterns('.git', '.venv', 'node_modules', '.env', '.qa', '.asset-cache', 'dist', '__pycache__', '.pytest_cache', '.local-data', 'telegram', '*.zip')
         def ignore(directory, names):
             return set(patterns(directory, names)) | {name for name in names if (Path(directory) / name).resolve() in certificates}
         shutil.copytree(self.source, release, dirs_exist_ok=True, ignore=ignore)
@@ -460,7 +460,9 @@ class Installer:
         self.runner.run(['python3', '-m', 'venv', str(release / '.venv')])
         self.say('Устанавливаю зависимости. Подробный вывод сохраняется в журнале.')
         self.runner.run([str(python), '-m', 'pip', 'install', '--disable-pip-version-check', '-r', 'requirements.txt'], cwd=release)
-        self.runner.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=release)
+        if old_release and (old_release / '.asset-cache').is_dir():
+            self.runner.run(['rsync', '-a', str(old_release / '.asset-cache') + '/', str(release / '.asset-cache') + '/'])
+        self.runner.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=release, env=dict(os.environ, ONNXRUNTIME_NODE_INSTALL='skip'))
         self.say('Собираю страницы сайта и офлайн-приложение.')
         self.runner.run(['npm', 'run', 'build'], cwd=release, env=dict(os.environ, KELVORIAN_CONFIG=str(staged_config)))
         if not (release / 'dist/en/index.html').is_file() or not (release / 'dist/sw.js').is_file():

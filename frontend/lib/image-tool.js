@@ -30,6 +30,7 @@ export function mountImageTool(compress=false){
     busy=true;$('#clear-files').disabled=true;$('#image-files').disabled=true;
     try {for(const [i,item] of items.entries()){status(`${t('working')} ${i+1} / ${items.length}`);if(item.outputURL)URL.revokeObjectURL(item.outputURL);item.result=null;item.outputURL=null;item.error=null;try{item.result=await process(item.file,options);item.outputURL=URL.createObjectURL(item.result.preview||item.result.blob);}catch(e){item.error=['invalidFile','encodingFailed'].includes(e.message)?e.message:'encodingFailed';}render();}status(`${t('done')} · ${items.filter(i=>i.result).length} / ${items.length}`);}
     finally{busy=false;$('#clear-files').disabled=false;$('#image-files').disabled=false;render();}
+    if(!items.some(item=>item.result))throw Error('encodingFailed');
   });
   $('[name=quality]').addEventListener('input',e=>$('#quality-value').textContent=e.target.value+'%');
   $('[name=format]').addEventListener('change',e=>{$('[name=quality]').disabled=!hasQuality(e.target.value);});$('[name=quality]').disabled=!hasQuality($('[name=format]').value);

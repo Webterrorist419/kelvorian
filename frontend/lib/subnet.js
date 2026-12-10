@@ -13,6 +13,7 @@ export function formatIP(value,version){
   let start=-1,len=0;for(let i=0;i<8;i++){if(parts[i]!=='0')continue;let j=i;while(j<8&&parts[j]==='0')j++;if(j-i>len){start=i;len=j-i;}i=j-1;}
   if(len<2)return parts.join(':');return parts.slice(0,start).join(':')+'::'+parts.slice(start+len).join(':');
 }
+export function expandIPv6(value){const address=ipv6(value);return Array.from({length:8},(_,i)=>((address>>BigInt((7-i)*16))&65535n).toString(16).padStart(4,'0')).join(':');}
 export function calculateSubnet(input){
   const items=input.trim().split('/');if(items.length>2||!items[0])throw new Error('invalidIP');
   const version=items[0].includes(':')?6:4,bits=version===4?32:128;

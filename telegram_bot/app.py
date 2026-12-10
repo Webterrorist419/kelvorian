@@ -42,6 +42,11 @@ class AdministratorBot:
         text = f'Статистика · {"сегодня" if days == 1 else str(days) + " дней"} · UTC+3\n\nАктивных посещений: {data["visits"]}\nПросмотров страниц: {data["pageviews"]}\n'
         text += '\nПопулярные страницы:\n' + ('\n'.join(f'{item["views"]} · {item["path"]}' for item in data['pages'][:7]) or 'Пока нет подтверждённых посещений.')
         text += '\n\nИсточники переходов:\n' + ('\n'.join(f'{item["visits"]} · {item["source"]}' for item in data['sources'][:7]) or 'Пока нет данных.')
+        text += '\n\nИспользованные инструменты (успехи / посещения / ошибки):\n' + ('\n'.join(f'{item["name"]}: {item["uses"]} / {item["visits"]} / {item["errors"]}' for item in data.get('tools', [])[:10]) or 'Успешных операций пока нет.')
+        text += '\n\nНаборы инструментов за посещение:\n' + ('\n'.join(f'{item["visits"]} · ' + ', '.join(item['names'][:5]) + ('…' if len(item['names']) > 5 else '') for item in data.get('combinations', [])[:4]) or 'Пока нет данных.')
+        for key, label in [('browsers','Браузеры'), ('devices','Устройства'), ('countries','Страны по IP')]:
+            text += '\n\n' + label + ':\n' + ('\n'.join(f'{item["visits"]} · {item["name"]}' for item in data.get(key, [])[:4]) or 'Пока нет данных.')
+        text += '\n\nIP Geolocation by DB-IP: https://db-ip.com · страна приблизительная; VPN меняет результат.'
         text += '\n\nОтсеиваются известные поисковые боты, предпросмотры ссылок и автоматические запросы. Быстрые уходы и посещения без активности не считаются.'
         self.send(text, [[button('Сегодня', 'stats:1'), button('7 дней', 'stats:7'), button('30 дней', 'stats:30')], [button('Главное меню', 'menu')]])
 
@@ -192,7 +197,8 @@ class AdministratorBot:
         for item in self.site.call('notifications')['items']:
             if not self.site.call('notifications/settings')['enabled']: break
             date = datetime.fromtimestamp(item['created'], MOSCOW).strftime('%d.%m.%Y %H:%M:%S')
-            self.send(f'Новое посещение Kelvorian\n\nВремя: {date} · UTC+3\nСтраница: {item["path"]}\nИсточник: {item["source"]}\n\nПосещение подтверждено активностью в браузере.', [[button('Настроить уведомления', 'notifications')]])
+            tools = '\nИнструменты: ' + ', '.join(item['tools']) if item.get('tools') else ''
+            self.send(f'Новое посещение Kelvorian\n\nВремя: {date} · UTC+3\nСтраница: {item["path"]}\nИсточник: {item["source"]}\nБраузер: {item.get("browser") or "Не определено"}\nУстройство: {item.get("device") or "Не определено"}\nСтрана по IP: {item.get("country") or "Не определено"}{tools}\n\nПосещение подтверждено активностью в браузере.\nСтрана приблизительная; при VPN — страна выходного адреса.\nIP Geolocation by DB-IP: https://db-ip.com', [[button('Настроить уведомления', 'notifications')]])
             self.site.call('notifications/' + item['id'] + '/ack', method='POST', data={})
             count += 1
             time.sleep(1.1)

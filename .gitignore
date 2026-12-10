@@ -8,3 +8,5 @@ __pycache__/
 .qa/
 dist/
 .local-data/
+.asset-cache/
+backend/data/

@@ -20,6 +20,7 @@ from backend.services.certificates import check_certificate
 from backend.services.dns import query_records
 from backend.services.advertising import AdStore, AdConfig
 from backend.services.analytics import Analytics
+from backend.services.mx import MXLookup
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -31,6 +32,7 @@ CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' b
 admin_auth = AdminAuth()
 ad_store = AdStore(os.getenv('KELVORIAN_DATA_DIR', str(ROOT / '.local-data')))
 analytics = Analytics(ad_store.directory, DIST, os.getenv('PUBLIC_ORIGIN', 'https://kelvorian.com'))
+mx_lookup = MXLookup()
 
 def observed_ip(request: Request):
     peer = request.client.host if request.client else '127.0.0.1'
@@ -50,7 +52,10 @@ async def security(request: Request, call_next):
                 raise
             # Never expose request data or allow an unexpected API failure to be cached.
             response = JSONResponse({'error': 'apiError'}, status_code=502)
-    response.headers['Content-Security-Policy'] = CSP.replace("frame-ancestors 'self'", "frame-ancestors 'none'") if is_admin else CSP
+    scoped_csp = CSP
+    if re.match(r'^/assets/(?:extended-worker-[A-Z0-9]+\.js$|runtime/[a-f0-9]{16}/(?:tesseract|ort|pdf)/)', request.url.path):
+        scoped_csp = scoped_csp.replace("script-src 'self';", "script-src 'self' 'wasm-unsafe-eval';")
+    response.headers['Content-Security-Policy'] = scoped_csp.replace("frame-ancestors 'self'", "frame-ancestors 'none'") if is_admin else scoped_csp
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'no-referrer'
     response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
@@ -68,7 +73,7 @@ async def security(request: Request, call_next):
 
 @app.exception_handler(HTTPException)
 async def handle_http(_request, exc):
-    return JSONResponse({'error': exc.detail if isinstance(exc.detail, str) else 'apiError'}, status_code=exc.status_code)
+    return JSONResponse({'error': exc.detail if isinstance(exc.detail, str) else 'apiError'}, status_code=exc.status_code, headers=exc.headers)
 
 @app.exception_handler(RequestValidationError)
 async def handle_validation(_request, _exc):
@@ -105,6 +110,10 @@ async def ip(request: Request):
 @app.get('/api/dns')
 async def dns(domain: str = Query(min_length=1, max_length=253), type: str = Query(default='A', max_length=8)):
     return await limited(lambda: query_records(domain, type.upper()))
+
+@app.get('/api/mx')
+async def mx(request: Request, domain: str = Query(min_length=1, max_length=253)):
+    return await mx_lookup.query(domain, observed_ip(request))
 
 @app.get('/api/ssl')
 async def ssl(domain: str = Query(min_length=1, max_length=253)):
@@ -185,6 +194,14 @@ def internal_bot(request):
     supplied = request.headers.get('x-kelvorian-bot-key', '')
     if not key or not local or not hmac.compare_digest(supplied.encode(), key.encode()):
         raise HTTPException(404, 'Не найдено.')
+
+@app.post('/api/analytics/event')
+async def analytics_event(request: Request):
+    analytics_origin(request)
+    data = await small_json(request, 1024)
+    if not isinstance(data, dict): raise HTTPException(400, 'Некорректный запрос.')
+    if request.cookies.get(admin_auth.cookie): return {'accepted': False}
+    return {'accepted': await asyncio.to_thread(analytics.tool_event, data, observed_ip(request), request.headers.get('user-agent', ''))}
 
 @app.get('/api/internal/telegram/ads')
 async def bot_ads(request: Request):
