@@ -28,7 +28,7 @@ TRUSTED_PROXIES = parse_networks(os.getenv('TRUSTED_PROXIES', ''))
 limiter = RateLimiter(limit=int(os.getenv('API_RATE_LIMIT', '30')))
 slots = asyncio.Semaphore(int(os.getenv('API_CONCURRENCY', '8')))
 app = FastAPI(title='Kelvorian API', docs_url=None, redoc_url=None, openapi_url=None)
-CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://api.ipify.org https://api6.ipify.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
+CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://api.ipify.org https://api6.ipify.org https://api64.ipify.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
 admin_auth = AdminAuth()
 ad_store = AdStore(os.getenv('KELVORIAN_DATA_DIR', str(ROOT / '.local-data')))
 analytics = Analytics(ad_store.directory, DIST, os.getenv('PUBLIC_ORIGIN', 'https://kelvorian.com'))

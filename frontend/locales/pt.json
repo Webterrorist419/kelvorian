@@ -172,7 +172,7 @@
   "chooseLanguage": "Escolha seu idioma",
   "openSite": "Abrir site",
   "openMiniApp": "Abrir Mini App",
-  "legalPrivacy1": "Imagens, conteúdo QR, senhas, números e JSON são processados no navegador, sem envio ou armazenamento. Consultas DNS e SSL vão para nossa API. A detecção de IP revela ao servidor seu endereço de conexão. A verificação opcional de IPv4 / IPv6 contacta diretamente api.ipify.org e api6.ipify.org após premir o botão; estes serviços recebem o IP da sua ligação.",
+  "legalPrivacy1": "Imagens, conteúdo QR, senhas, números e JSON são processados no navegador, sem envio ou armazenamento. Consultas DNS e SSL vão para nossa API. A detecção de IP revela ao servidor seu endereço de conexão. A verificação opcional de IPv4 / IPv6 contacta diretamente api.ipify.org, api64.ipify.org e api6.ipify.org após premir o botão; estes serviços recebem o IP da sua ligação.",
   "legalPrivacy2": "O idioma e o tema são guardados no seu navegador. A PWA pode armazenar páginas públicas para uso offline. O painel do administrador e as respostas da API nunca entram no cache offline.",
   "legalPrivacy3": "A análise própria conta visitas ativas após 3 segundos de página visível e uma ação humana. Um identificador aleatório no armazenamento da sessão agrupa as páginas; bots conhecidos são filtrados. O caminho, domínio de origem e horário são guardados por até 90 dias, sem endereços IP ou agentes de usuário originais. O proprietário pode receber avisos no seu bot privado do Telegram. Links publicitários externos têm políticas próprias.",
   "legalTerms1": "Kelvorian oferece ferramentas grátis sem cadastro. Use legalmente e verifique resultados importantes. Verificações de rede são para recursos públicos; não contorne as proteções.",

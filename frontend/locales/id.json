@@ -172,7 +172,7 @@
   "chooseLanguage": "Pilih bahasa",
   "openSite": "Buka situs",
   "openMiniApp": "Buka Mini App",
-  "legalPrivacy1": "Gambar, isi QR, kata sandi, angka, dan JSON diproses di browser tanpa unggah atau simpan. Kueri DNS dan SSL dikirim ke API. Deteksi IP mengungkap alamat koneksi ke server. Pemeriksaan IPv4 / IPv6 opsional menghubungi api.ipify.org dan api6.ipify.org secara langsung setelah tombol ditekan; layanan tersebut menerima IP koneksi Anda.",
+  "legalPrivacy1": "Gambar, isi QR, kata sandi, angka, dan JSON diproses di browser tanpa unggah atau simpan. Kueri DNS dan SSL dikirim ke API. Deteksi IP mengungkap alamat koneksi ke server. Pemeriksaan IPv4 / IPv6 opsional menghubungi api.ipify.org, api64.ipify.org dan api6.ipify.org secara langsung setelah tombol ditekan; layanan tersebut menerima IP koneksi Anda.",
   "legalPrivacy2": "Bahasa dan tema disimpan di browser Anda. PWA dapat menyimpan halaman publik untuk penggunaan offline. Panel admin dan respons API tidak pernah dimasukkan ke cache offline.",
   "legalPrivacy3": "Analitik situs menghitung kunjungan aktif setelah halaman terlihat selama 3 detik dan ada tindakan pengguna. ID acak dalam penyimpanan sesi mengelompokkan halaman; bot yang dikenal disaring. Jalur halaman, domain sumber, dan waktu disimpan hingga 90 hari tanpa alamat IP atau user-agent asli. Pemilik dapat menerima pemberitahuan melalui bot Telegram pribadinya. Tautan iklan eksternal memiliki aturan privasi sendiri.",
   "legalTerms1": "Kelvorian menyediakan alat gratis tanpa daftar. Gunakan secara sah dan periksa hasil penting secara mandiri. Pemeriksaan jaringan hanya untuk sumber publik; jangan lewati perlindungan.",
