@@ -54,6 +54,14 @@ server {
         include /etc/nginx/snippets/kelvorian-proxy.conf;
     }
 
+    location ^~ /api/speedtest/ {
+        client_max_body_size 4m;
+        proxy_http_version 1.1;
+        proxy_request_buffering off;
+        gzip off;
+        proxy_pass http://127.0.0.1:8081;
+        include /etc/nginx/snippets/kelvorian-proxy.conf;
+    }
     location ^~ /api/ {
         proxy_pass http://127.0.0.1:8081;
         proxy_set_header Host $host;

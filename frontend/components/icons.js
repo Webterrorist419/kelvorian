@@ -7,6 +7,7 @@ const paths={
  key:'<circle cx="8" cy="8" r="5"/><path d="m12 12 9 9M15 15l3-3M18 18l3-3"/>',
  code:'<path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/>',
  network:'<rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2" y="16" width="7" height="5" rx="1.5"/><rect x="15" y="16" width="7" height="5" rx="1.5"/><path d="M12 9v4M5.5 16v-3h13v3"/>',
+ speedtest:'<path d="M3.3 18a10 10 0 1 1 17.4 0M5 13h2m10 0h2M7 8l1.5 1.5M12 6v2m1 5 4-5"/><circle cx="12" cy="14" r="1.6"/>',
  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
  shield:'<path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6z"/><path d="m8 12 3 3 5-6"/>',
  pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',

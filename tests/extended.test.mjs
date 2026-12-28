@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {renderExtra} from '../frontend/extended/workbench.js';
+import {escapeHTML} from '../frontend/lib/json.js';
+import ru from '../frontend/locales/ru.json' with {type:'json'};
 import {calculate} from '../frontend/extended/calculators.js';
 import {parseCSV,jsonToCSV,safeTree,pageRange} from '../frontend/extended/data.js';
 import {generate} from '../frontend/extended/generators.js';
@@ -9,6 +12,18 @@ import {specs} from '../frontend/extended/specs.js';
 test('every added catalog entry has a specification, with two existing subnet equivalents',()=>{
  assert.equal(extraTools.length,51);assert.equal(Object.keys(equivalents).length,2);
  assert.deepEqual(new Set(extraTools.map(t=>t.id)),new Set(Object.keys(specs)));
+});
+test('privacy hints match the input and processing method',()=>{
+ const expected={
+  'qr-reader':'uploadPrivacy',ocr:'uploadPrivacy','remove-background':'uploadPrivacy',
+  'pdf-sign':'pdfPrivacy','pdf-to-text':'pdfPrivacy',ppi:'calculationPrivacy',
+  'csv-editor':'filePrivacy','certificate-decoder':'filePrivacy',
+  gradient:'inputPrivacy',htpasswd:'inputPrivacy','mx-lookup':'x.mxNote',
+ };
+ for(const [id,key] of Object.entries(expected)){
+  const hint=renderExtra(ru,id).match(/<p class="privacy-hint">(.*?)<\/p>/)?.[1];
+  assert.ok(hint?.endsWith(escapeHTML(ru[key])),id);
+ }
 });
 test('network units, IPv6 and invalid electrical and RAID combinations',()=>{
  assert.equal(calculate('download-time',{size:1,sizeUnit:'MiB',speed:1,speedUnit:'MiB/s'})[0].value,1);

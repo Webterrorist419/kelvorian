@@ -1,0 +1,20 @@
+.speed-form{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.speed-form [hidden]{display:none}
+.speed-form .button{min-width:min(100%,210px);justify-content:center}
+.speed-form .tiny-tag{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.speed-dial{position:relative;width:min(100%,295px);font-size:.875rem}
+.speed-dial svg{width:100%;display:block;stroke:var(--gold-bright);fill:none;stroke-width:9;stroke-linecap:round}
+.speed-dial .speed-track{stroke:var(--strong)}
+.speed-dial .speed-ticks{stroke:var(--muted);stroke-width:5;stroke-linecap:butt}
+.speed-dial>div{position:absolute;inset:30% 6% 0;display:grid;align-content:center;line-height:1.35}
+.speed-dial strong{font-size:clamp(1.75rem,4vw,2.85rem);letter-spacing:-.05em;font-weight:600;font-variant-numeric:tabular-nums}
+.speed-results{display:flex;flex-direction:column;justify-content:center;gap:22px}
+.speed-results .panel-heading{margin:0;flex-wrap:wrap;gap:10px}
+.speed-grid{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.speed-grid div{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;overflow-wrap:anywhere}
+.speed-grid .measuring{background:var(--raised);border-color:var(--gold-bright)}
+.speed-grid dt{display:flex;align-items:center;gap:8px;font-size:.875rem}
+.speed-grid dd{margin:8px 0 0;font-size:.8rem}
+.speed-grid strong{font-size:1.65rem;letter-spacing:-.04em;font-weight:600;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){#speed-arc{transition:stroke-dasharray .22s ease}}
+@media(max-width:540px){.speed-grid{gap:8px}.speed-grid div{padding:10px}.speed-grid dt{flex-wrap:wrap;gap:5px;font-size:.8rem}.speed-grid .icon{width:17px}.speed-grid strong{display:block;font-size:1.35rem}}

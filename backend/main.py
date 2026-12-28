@@ -21,6 +21,7 @@ from backend.services.dns import query_records
 from backend.services.advertising import AdStore, AdConfig
 from backend.services.analytics import Analytics
 from backend.services.mx import MXLookup
+from backend.services import speedtest
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
@@ -28,6 +29,7 @@ TRUSTED_PROXIES = parse_networks(os.getenv('TRUSTED_PROXIES', ''))
 limiter = RateLimiter(limit=int(os.getenv('API_RATE_LIMIT', '30')))
 slots = asyncio.Semaphore(int(os.getenv('API_CONCURRENCY', '8')))
 app = FastAPI(title='Kelvorian API', docs_url=None, redoc_url=None, openapi_url=None)
+app.include_router(speedtest.router)
 CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' https://api.ipify.org https://api6.ipify.org https://api64.ipify.org; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'"
 admin_auth = AdminAuth()
 ad_store = AdStore(os.getenv('KELVORIAN_DATA_DIR', str(ROOT / '.local-data')))
@@ -42,7 +44,12 @@ def observed_ip(request: Request):
 async def security(request: Request, call_next):
     is_api = request.url.path.startswith('/api/')
     is_admin = request.url.path.startswith(('/admin', '/api/admin'))
-    if is_api and not request.url.path.startswith(('/api/analytics/', '/api/internal/')) and not limiter.allow(observed_ip(request)):
+    is_speedtest = request.url.path.startswith('/api/speedtest/')
+    if is_speedtest:
+        allowed = speedtest.allow_probe(request, observed_ip(request))
+    else:
+        allowed = not is_api or request.url.path.startswith(('/api/analytics/', '/api/internal/')) or limiter.allow(observed_ip(request))
+    if not allowed:
         response = JSONResponse({'error': 'rateLimit'}, status_code=429, headers={'Retry-After': '60'})
     else:
         try:
@@ -62,7 +69,7 @@ async def security(request: Request, call_next):
     if is_admin:
         response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
     if is_api or is_admin or request.url.path.startswith('/_ads/'):
-        response.headers['Cache-Control'] = 'no-store, private'
+        response.headers['Cache-Control'] = 'no-store, private' + (', no-transform' if is_speedtest else '')
         response.headers['CDN-Cache-Control'] = 'no-store'
         response.headers['Surrogate-Control'] = 'no-store'
     elif request.url.path.startswith('/assets/'):
