@@ -70,6 +70,18 @@ class FakeRunner:
 
 
 class ValidationTests(unittest.TestCase):
+    def test_redirect_only_for_the_configured_home_language(self):
+        with tempfile.TemporaryDirectory() as directory:
+            paths=Paths(Path(directory))
+            paths.config.parent.mkdir(parents=True)
+            installer=Installer(paths, source=PROJECT)
+            settings=Settings('tools.example.com','/cert','/key',PASSWORD_HASH)
+            for lang in ('en','ru'):
+                paths.config.write_text(json.dumps({'defaultLanguage':lang}),encoding='utf-8')
+                self.assertIn('location ~ ^/'+lang+'/?$ { return 301 /$is_args$args; }',installer.render_nginx(settings))
+            paths.config.write_text('{"defaultLanguage":".*"}',encoding='utf-8')
+            with self.assertRaises(InstallerError): installer.render_nginx(settings)
+
     def test_domain_and_idn(self):
         self.assertEqual(normalize_domain('https://TOOLS.example.com/'), 'tools.example.com')
         self.assertEqual(normalize_domain('пример.рф'), 'xn--e1afmkfd.xn--p1ai')

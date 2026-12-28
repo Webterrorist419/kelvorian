@@ -37,7 +37,8 @@ server {
     def test_https_only_does_not_add_http_socket(self):
         result = preserve_listens(TEMPLATE, 'server { listen [::1]:9443 ssl; }')
         self.assertIn('listen [::1]:9443 ssl;', result)
-        self.assertNotIn('return 301', result)
+        self.assertNotIn('return 301 https://', result)
+        self.assertIn('return 301 /$is_args$args;', result)
         self.assertEqual(result.count('listen '), 1)
 
     def test_mixed_server_retains_all_sockets(self):

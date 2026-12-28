@@ -45,9 +45,31 @@ def test_sitemap_and_hreflang():
     expected=(len(json.loads((DIST / "catalog.json").read_text("utf-8"))["tools"])+4)*len(LANGS)
     assert len(urls)==expected
     assert len({url.find('s:loc',ns).text for url in urls})==expected
+    build=json.loads((DIST/'build-info.json').read_text('utf8'))
+    base,default=build['origin'],build['defaultLanguage']
+    locations={url.find('s:loc',ns).text for url in urls}
+    assert base+'/' in locations and f'{base}/{default}/' not in locations
+    assert (DIST/'index.html').read_bytes()==(DIST/default/'index.html').read_bytes()
     for url in urls:
-        assert len(url.findall('x:link',ns))==len(LANGS)+1
-        assert {link.attrib['hreflang'] for link in url.findall('x:link',ns)}==set(LANGS+['x-default'])
+        loc=url.find('s:loc',ns).text
+        assert loc.startswith(base+'/')
+        path=loc[len(base):]
+        html=(DIST/path.lstrip('/')/'index.html').read_text('utf8')
+        assert re.findall(r'<link rel="canonical" href="([^"]+)"',html)==[loc]
+        assert f'<meta property="og:url" content="{loc}">' in html
+        assert 'name="robots" content="noindex' not in html
+        assert f'href="/{default}/"' not in html
+        links=url.findall('x:link',ns)
+        assert len(links)==len(LANGS)+1
+        alternates={link.attrib['hreflang']:link.attrib['href'] for link in links}
+        assert set(alternates)==set(LANGS+['x-default'])
+        assert set(alternates.values())<=locations
+        assert alternates['x-default']==alternates[default]
+        assert alternates[default if path=='/' else path.split('/')[1]]==loc
+        assert dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"',html))==alternates
+        if path=='/' or path.count('/')==2:
+            assert alternates['x-default']==base+'/'
+            assert '"@type":"WebSite","name":"Kelvorian","url":"'+loc+'"' in html
 
 def test_pwa_caches_only_public_resources():
     manifest=json.loads((DIST/'manifest.webmanifest').read_text('utf8'))

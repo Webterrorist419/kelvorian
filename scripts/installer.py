@@ -403,7 +403,11 @@ class Installer:
 
     def render_nginx(self, settings):
         text = (self.source / 'deploy/nginx/kelvorian.conf.template').read_text('utf-8')
-        values = {'__DOMAIN__': settings.domain, '__CERT__': json.dumps(settings.cert, ensure_ascii=False), '__KEY__': json.dumps(settings.key, ensure_ascii=False)}
+        config_path = self.paths.config if self.paths.config.exists() else self.source / 'site.config.json'
+        language = json.loads(config_path.read_text('utf-8')).get('defaultLanguage', 'en')
+        if not isinstance(language, str) or not re.fullmatch('[a-z]{2}', language):
+            raise InstallerError('Некорректный код языка по умолчанию.')
+        values = {'__DEFAULT_LANGUAGE__': language, '__DOMAIN__': settings.domain, '__CERT__': json.dumps(settings.cert, ensure_ascii=False), '__KEY__': json.dumps(settings.key, ensure_ascii=False)}
         for key, value in values.items(): text = text.replace(key, value)
         existing = self.paths.available if self.paths.available.is_file() else self.paths.legacy_available
         if existing.is_file():

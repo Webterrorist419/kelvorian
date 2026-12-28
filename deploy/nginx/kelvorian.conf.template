@@ -32,6 +32,8 @@ server {
     include /etc/nginx/snippets/kelvorian-security.conf;
     error_page 404 /$kelvorian_language/404/index.html;
 
+    location ~ ^/__DEFAULT_LANGUAGE__/?$ { return 301 /$is_args$args; }
+
     location ^~ /api/internal/ { return 404; }
 
     location ^~ /admin {
