@@ -1,6 +1,58 @@
 @import './main.css';
-@import './admin.css';
+@import './ads.css';
 @import './responsive.css';
-@import './extended.css';
-@import './xray.css';
-@import './speedtest.css';
+
+.tool-information > div, .tool-header > div:last-child, .related .tool-card, .legal {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.tool-header > .tool-icon { flex-shrink: 0; }
+.legal h1 { hyphens: auto; }
+.tool-information h3 {
+  margin: 24px 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.tool-information p + p { margin-top: 12px; }
+.raid-table {
+  container-type: inline-size;
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.raid-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: .875rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.raid-table th, .raid-table td {
+  padding: 10px;
+  text-align: start;
+}
+.raid-table thead { background: var(--raised); }
+.raid-table tbody tr { border-top: 1px solid var(--border); }
+@container (max-width: 470px) {
+  .raid-table table, .raid-table tbody, .raid-table tr { display: block; }
+  .raid-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .raid-table th[scope="row"] { display: block; background: var(--raised); }
+  .raid-table br { display: none; }
+  .raid-table td {
+    display: flex;
+    justify-content: space-between;
+    text-align: end;
+    gap: 12px;
+    padding-block: 6px;
+    overflow-wrap: anywhere;
+  }
+  .raid-table td::before { content: attr(data-label); text-align: start; color: var(--muted); }
+}

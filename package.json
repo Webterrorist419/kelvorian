@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "postbuild": "npm run seo:audit",
+    "seo:audit": "node scripts/python.mjs -X utf8 scripts/seo_audit.py",
+    "seo:keywords": "npm run seo:audit -- --keywords",
     "dev": "node scripts/python.mjs -m uvicorn backend.main:app --host 127.0.0.1 --port 8080 --no-proxy-headers --no-access-log",
     "test": "node --test tests/*.test.mjs",
     "test:api": "node scripts/python.mjs -m pytest -q tests"

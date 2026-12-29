@@ -3,7 +3,7 @@ import {specs} from './specs.js';
 import {pageRange,writeCSV} from './data.js';
 const label=(l,key)=>l['x.'+key]||l[key]||key;
 function field(l,f){
-  const id='extra-'+f.name,title=label(l,f.label)+(f.unit?' · '+f.unit:'');let control;
+  const id=f.name==='text'?'extra-input-text':'extra-'+f.name,title=label(l,f.label)+(f.unit?' · '+f.unit:'');let control;
   if(f.type==='check')return `<label class="check"><input id="${id}" name="${f.name}" type="checkbox"${f.value?' checked':''}><span>${esc(title)}</span></label>`;
   if(f.type==='textarea')control=`<textarea id="${id}" name="${f.name}" rows="5" spellcheck="false" maxlength="5242880">${esc(f.value)}</textarea>`;
   else if(f.type==='select'||f.type==='multiple')control=`<select id="${id}" name="${f.name}"${f.type==='multiple'?' multiple size="5"':''}>${f.options.map(([v,key])=>`<option value="${esc(v)}"${(Array.isArray(f.value)?f.value.includes(v):f.value===v)?' selected':''}>${esc(key.startsWith('=')?key.slice(1):label(l,key))}</option>`).join('')}</select>`;

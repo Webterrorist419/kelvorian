@@ -1,0 +1,1135 @@
+{
+  "exampleTitle": "Exemplo e resultado",
+  "aboutProcessing": "A maioria das ferramentas funciona no seu dispositivo. Verificações de rede, incluindo testes de IP, DNS, SSL e velocidade, servidores de contato. Você pode instalar o site como um aplicativo e usar ferramentas locais em cache offline.",
+  "raid": {
+    "title": "Níveis de RAID e fórmulas de capacidade",
+    "intro": "N é a contagem do disco e S é o menor tamanho do disco. A capacidade utilizável dividida pela capacidade bruta total proporciona eficiência de armazenamento. Os números excluem formatação e sobrecarga do controlador.",
+    "minimum": "Discos mínimos",
+    "usable": "Capacidade utilizável",
+    "failures": "Falhas de disco toleradas",
+    "stripe": "Distribuição em faixas",
+    "mirror": "Espelhamento",
+    "single": "Paridade simples",
+    "double": "Paridade dupla",
+    "pairs": "Pares espelhados",
+    "perPair": "um por par",
+    "note": "Um disco em RAID 0 serve de referência. A distribuição dos dados requer dois ou mais discos. O RAID 1 usa um único grupo espelhado. O resultado indica que pelo menos uma falha é tolerada nos dois níveis com espelhamento. No RAID 10 pode falhar um disco de cada par.",
+    "question": "Por que o RAID não é um backup?",
+    "answer": "A exclusão de um arquivo ou a substituição de dados afeta todo o array. Mantenha um backup independente e teste como restaurá-lo.",
+    "level": "Nível RAID"
+  },
+  "pages": {
+    "home": {
+      "title": "Ferramentas grátis para arquivos, código e redes",
+      "description": "Converta imagens, edite PDFs, formate código e verifique sua conexão. Escolha uma ferramenta do catálogo e comece sem uma conta.",
+      "queries": [
+        "ferramentas online grátis",
+        "calculadoras on-line",
+        "utilitários de navegador gratuitos"
+      ]
+    },
+    "about": {
+      "title": "Sobre nossas ferramentas on-line e processamento local",
+      "description": "Descubra quais ferramentas do Kelvorian funcionam no navegador, quando os testes usam servidores e como acessar recursos offline.",
+      "queries": [
+        "como o Kelvorian funciona",
+        "ferramentas off-line"
+      ]
+    },
+    "privacy": {
+      "title": "Privacidade e estatísticas de utilização",
+      "description": "Saiba como o Kelvorian lida com arquivos, endereços IP, solicitações de rede e estatísticas de visitas, e o que o navegador armazena em seu dispositivo.",
+      "queries": [
+        "Política de privacidade Kelvoriana",
+        "processamento de dados"
+      ]
+    },
+    "terms": {
+      "title": "Termos de uso das ferramentas online",
+      "description": "Leia as condições de uso do Kelvorian, incluindo limites nas verificações de rede, compatibilidade do navegador e responsabilidade pelos resultados.",
+      "queries": [
+        "Termos de uso Kelvorianos",
+        "limites de uso"
+      ]
+    },
+    "qr": {
+      "title": "Gerador de código QR para links, texto e Wi-Fi",
+      "description": "Crie um código QR a partir de um endereço da web, texto ou configurações de Wi-Fi. Personalize as cores e a correção de erros e exporte um arquivo PNG ou SVG.",
+      "h1": "Gerador de QR code",
+      "guide": "Escolha o tipo de conteúdo, preencha seus campos e gere o código. Digitalize antes de imprimir.",
+      "example": "Para um menu de café, codifique o URL da página e baixe o SVG. Dimensionar a imagem vetorial mantém os quadrados nítidos.",
+      "faq": [
+        [
+          "Por que o código é difícil de digitalizar?",
+          "Mantenha uma borda clara e use quadrados escuros sobre um fundo claro. Um link mais curto também reduz a densidade do código."
+        ]
+      ],
+      "queries": [
+        "crie um código QR Wi-Fi",
+        "Código QR para SVG"
+      ]
+    },
+    "convert": {
+      "title": "Conversor de imagens para PNG, JPEG, WebP e mais",
+      "description": "Converta um lote de imagens para PNG, JPEG, WebP, BMP, GIF, TIFF ou ICO em seu navegador. Salve imagens individuais ou baixe um arquivo ZIP.",
+      "h1": "Conversor de imagens",
+      "guide": "Adicione imagens, selecione o formato de saída e defina a qualidade para JPEG ou WebP. Processe os arquivos e baixe os resultados.",
+      "example": "Converta um logotipo PNG transparente em WebP para manter os cantos vazios. Compare-o com um fundo escuro.",
+      "faq": [
+        [
+          "Por que um JPEG perde transparência?",
+          "JPEG não possui canal alfa. Escolha PNG ou WebP para gráficos que precisam ser combinados com fundos diferentes."
+        ]
+      ],
+      "queries": [
+        "converter PNG para WebP",
+        "conversor de imagens em lote",
+        "converter PNG e JPEG"
+      ]
+    },
+    "compress": {
+      "title": "Compressor de imagem para JPEG, WebP e PNG",
+      "description": "Reduza o tamanho dos arquivos de imagem com controles de qualidade e dimensão. Compare o original com a imagem compactada antes de salvá-la localmente.",
+      "h1": "Compressor de imagens",
+      "guide": "Selecione os arquivos e um formato de saída. Defina as dimensões máximas, se necessário, e compare os tamanhos relatados.",
+      "example": "Para uma foto de 4.000 px em um artigo de 1.200 px, limite a largura em 1.200 px. Verifique os detalhes antes de reduzir ainda mais a qualidade.",
+      "faq": [
+        [
+          "Por que o arquivo ficou maior?",
+          "Uma imagem de origem pode já estar compactada. Alterar formatos ou salvar uma foto como PNG sem perdas pode aumentar o tamanho."
+        ]
+      ],
+      "queries": [
+        "reduzir o tamanho da foto",
+        "compactar JPEG on-line"
+      ]
+    },
+    "password": {
+      "title": "Gerador de senhas com tamanho personalizado",
+      "description": "Gere uma ou mais senhas localmente. Escolha o comprimento e os grupos de caracteres e exclua caracteres parecidos para facilitar a digitação.",
+      "h1": "Gerador de senhas",
+      "guide": "Defina o comprimento e a quantidade. Selecione os caracteres que seu serviço aceita, gere as senhas e salve-as em um gerenciador de senhas.",
+      "example": "Para duas contas, gere duas senhas diferentes de 20 caracteres. Copie um resultado separado para cada conta.",
+      "faq": [
+        [
+          "Quando devo excluir caracteres semelhantes?",
+          "Isso ajuda ao digitar uma senha no papel. Também restringe o conjunto de caracteres, portanto considere aumentar o comprimento."
+        ]
+      ],
+      "queries": [
+        "gerar senhas fortes",
+        "senhas sem caracteres semelhantes"
+      ]
+    },
+    "json": {
+      "title": "Formatador JSON, validador e minificador",
+      "description": "Formate JSON com recuo, verifique a sintaxe ou compacte os dados para transferência. Cole um documento ou abra um arquivo local e exporte o resultado.",
+      "h1": "Formatador JSON",
+      "guide": "Cole a fonte, escolha o recuo e execute a validação. Formate o documento para revisão ou reduza-o antes de copiá-lo.",
+      "example": "Formate uma resposta da API com dois espaços para ver quais campos pertencem a cada objeto aninhado.",
+      "faq": [
+        [
+          "Por que uma vírgula final causa um erro?",
+          "JSON não permite uma vírgula após o último item da matriz ou propriedade do objeto. Remova-o e valide novamente."
+        ]
+      ],
+      "queries": [
+        "validar JSON on-line",
+        "reduzir JSON"
+      ]
+    },
+    "subnet": {
+      "title": "Calculadora de sub-rede para CIDR IPv4 e IPv6",
+      "description": "Encontre o endereço de rede, máscara de sub-rede, contagem de endereços e intervalo de hosts para um prefixo IPv4 ou IPv6.",
+      "h1": "Calculadora de sub-redes",
+      "guide": "Insira um endereço seguido por uma barra e o comprimento do prefixo. Compare o limite da rede com o intervalo de hosts.",
+      "example": "Para 192.168.1.10/24 a rede é 192.168.1.0. Existem 256 endereços e 254 endereços de host comuns.",
+      "faq": [
+        [
+          "Por que faltam dois endereços IPv4?",
+          "Em uma sub-rede IPv4 convencional o primeiro endereço identifica a rede e o último é para broadcast. As regras diferem para /31 e /32."
+        ]
+      ],
+      "queries": [
+        "calcular máscara de sub-rede",
+        "Intervalo de endereços IPv6"
+      ]
+    },
+    "dns": {
+      "title": "Pesquisa DNS para registros A, AAAA, TXT, MX e PTR",
+      "description": "Procure registros DNS públicos para um domínio ou DNS reverso para um endereço IP. Compare as respostas IPv4 e IPv6 e copie a tabela de resultados.",
+      "h1": "Consulta DNS",
+      "guide": "Escolha um tipo de registro e insira um domínio. Para uma pesquisa reversa, selecione PTR e insira um endereço IP.",
+      "example": "Verifique A e AAAA separadamente para o mesmo host. Somente uma resposta A fornece um destino IPv4, mas nenhum destino IPv6.",
+      "faq": [
+        [
+          "Por que dois resolvedores podem discordar?",
+          "As respostas armazenadas em cache podem expirar em momentos diferentes após uma atualização de DNS. Compare o tipo de registro, o nome do host e o tempo de vida restante do cache."
+        ]
+      ],
+      "queries": [
+        "verificar registros DNS",
+        "pesquisa DNS reversa"
+      ]
+    },
+    "ssl": {
+      "title": "Verificar o certificado SSL de um site",
+      "description": "Verifique o certificado TLS servido na porta 443. Revise as datas de validade, correspondência de domínio e resultado de confiança do servidor Kelvorian.",
+      "h1": "Verificador SSL",
+      "guide": "Insira um nome de host público sem caminho ou porta. Execute a verificação e revise cada resultado separadamente.",
+      "example": "Verifique o domínio principal e seu endereço www separadamente. Eles podem servir certificados diferentes, mesmo no mesmo host.",
+      "faq": [
+        [
+          "Um certificado válido pode falhar na verificação de nome?",
+          "Sim. Um certificado pode estar dentro do seu período de validade, mas omitir o nome do host solicitado da sua lista de nomes cobertos."
+        ]
+      ],
+      "queries": [
+        "verifique a expiração do SSL",
+        "Correspondência de domínio do certificado TLS"
+      ]
+    },
+    "speedtest": {
+      "title": "Teste de velocidade da internet e ping",
+      "description": "Verifique a velocidade da sua internet no servidor Kelvorian. Meça download, upload, ping e jitter e compare conexões Wi-Fi, com fio e VPN.",
+      "h1": "Teste de velocidade da internet",
+      "guide": "Pause outras transferências e inicie o teste. Repita no mesmo dispositivo próximo ao roteador e pela Ethernet. Altere apenas um fator de cada vez.",
+      "example": "Download é a recepção de dados e upload é o envio. Divida os Mbps por oito para obter MB/s. Por exemplo, 80 Mbps correspondem a 10 MB/s antes das perdas.",
+      "faq": [
+        [
+          "O que ping e jitter significam aqui?",
+          "Ping é a mediana de cinco tempos de resposta HTTP após um aquecimento. Jitter é a mudança absoluta média entre tempos consecutivos. Jitter alto significa atraso menos consistente."
+        ],
+        [
+          "Por que a velocidade muda com Wi-Fi ou VPN?",
+          "A interferência de rádio e a distância afetam o Wi-Fi. Uma VPN altera a rota e adiciona sobrecarga. Este breve teste de navegador usa dois fluxos para um servidor e pode subestimar linhas muito rápidas. Mede a rota atual, não todos os destinos."
+        ]
+      ],
+      "queries": [
+        "medir velocidade da internet",
+        "teste de ping",
+        "teste de velocidade Wi-Fi"
+      ]
+    },
+    "ip": {
+      "title": "Qual é o meu IP? Consulte IPv4 e IPv6",
+      "description": "Veja o seu IP público e confira os endereços IPv4 e IPv6 separadamente. Compare o resultado antes e depois de ligar a VPN.",
+      "h1": "Qual é o meu IP?",
+      "guide": "Leia o endereço da conexão atual. Use a verificação separada para consultar o ipify para ambas as versões e copie o endereço necessário.",
+      "example": "Um dispositivo pode ter 192.168.1.20 em casa enquanto os sites veem o endereço público do roteador ou a saída da VPN. Vários dispositivos podem compartilhá-lo.",
+      "faq": [
+        [
+          "Um IP pode revelar minha localização exata?",
+          "Não. Um banco de dados de localização pode apontar para um provedor ou gateway VPN em outra cidade. Esta ferramenta informa o endereço e não determina sua localização física."
+        ],
+        [
+          "Por que o cheque mostra apenas um endereço?",
+          "IPv4 usa 32 bits e IPv6 usa 128. Cada versão precisa de uma rota funcional para o serviço de teste. Uma VPN pode transportar apenas uma versão. Uma solicitação com falha também pode significar que o serviço está inacessível."
+        ]
+      ],
+      "queries": [
+        "meu IP",
+        "ver meu IPv6",
+        "consultar IP público"
+      ]
+    },
+    "random": {
+      "title": "Gerador de números aleatórios sem repetição",
+      "description": "Sorteie números inteiros entre dois limites, incluindo os extremos. Escolha quantos números gerar e se quer evitar repetições ou ordenar o resultado.",
+      "h1": "Gerador de números aleatórios",
+      "guide": "Insira o mínimo, máximo e quantidade. Escolha se deseja permitir repetições e gerar a lista.",
+      "example": "Para sortear cinco ingressos distintos de 1 a 50, insira esses limites, defina a contagem para cinco e habilite valores únicos.",
+      "faq": [
+        [
+          "Por que só consigo obter onze valores únicos de 10 a 20?",
+          "Ambas as extremidades contam. O número de inteiros disponíveis é igual ao máximo menos o mínimo mais um."
+        ]
+      ],
+      "queries": [
+        "sorteador de números",
+        "gerador de numero aleatorio",
+        "sortear números sem repetir"
+      ]
+    },
+    "xray-config": {
+      "h1": "Gerador de configurações Xray JSON",
+      "guide": "Escolha o modo servidor, cliente ou par. Defina o protocolo, o transporte e a segurança, depois gere ou importe JSON e revise-o antes de exportar.",
+      "example": "Para um par VLESS, compare a porta de destino do cliente com a porta de escuta do servidor. Corrija qualquer incompatibilidade antes de testar os arquivos.",
+      "queries": [
+        "Editor JSON de raio X",
+        "Perfil de configuração Remnawave"
+      ]
+    },
+    "watermark": {
+      "title": "Adicionar marca d’água ou logotipo à foto",
+      "description": "Coloque texto ou logotipo sobre uma imagem. Ajuste a posição, tamanho e opacidade no navegador e exporte a imagem marcada como PNG, JPEG ou WebP.",
+      "h1": "Marca d’água",
+      "guide": "Abra a foto, selecione um texto ou uma imagem e defina a posição e a opacidade. Verifique a visualização e salve uma cópia.",
+      "example": "Experimente um logotipo com 30% de opacidade no canto inferior direito. Observe as partes claras e escuras da imagem antes de salvá-la.",
+      "faq": [
+        [
+          "Posso editar a marca após a exportação?",
+          "A marca passa a fazer parte dos pixels de saída. Mantenha o arquivo original se quiser movê-lo ou substituí-lo posteriormente."
+        ]
+      ],
+      "queries": [
+        "adicionar logotipo à foto",
+        "imagens de marca d’água on-line"
+      ]
+    },
+    "image-blur": {
+      "title": "Desfocar parte de uma imagem no navegador",
+      "description": "Selecione uma área retangular e suavize os detalhes com um desfoque ajustável. Salve a foto editada em formato PNG, JPEG ou WebP.",
+      "h1": "Desfocar imagem",
+      "guide": "Escolha uma foto e marque a região na visualização ou insira sua posição e tamanho como porcentagens. Defina a intensidade do desfoque.",
+      "example": "Em um retrato, selecione um sinal que distraia e tente um desfoque de 15 px. Somente a área selecionada deverá perder detalhes.",
+      "faq": [
+        [
+          "O desfoque é suficiente para texto confidencial?",
+          "As letras ainda podem ser reconhecíveis. Remova totalmente as informações confidenciais antes de publicar um documento."
+        ]
+      ],
+      "queries": [
+        "desfocar uma área de uma foto",
+        "ferramenta de desfoque de imagem"
+      ]
+    },
+    "image-rotate": {
+      "title": "Girar e espelhar fotos no navegador",
+      "description": "Corrija a orientação de uma imagem ou crie uma imagem espelhada. Escolha um ângulo de rotação, vire a imagem e salve um novo arquivo localmente.",
+      "h1": "Rodar e inverter imagens",
+      "guide": "Selecione a imagem, insira o ângulo em graus e ative a direção de espelho desejada. Revise a orientação exportada.",
+      "example": "Para uma foto lateral, experimente 90°. Para uma selfie espelhada, aplique um giro horizontal e verifique as letras.",
+      "faq": [
+        [
+          "Como uma virada difere de uma rotação?",
+          "Um giro horizontal alterna para a esquerda e para a direita. Girar 180° alterna esquerda e direita e parte superior e inferior."
+        ]
+      ],
+      "queries": [
+        "girar foto on-line",
+        "espelhar uma imagem"
+      ]
+    },
+    "svg-to-png": {
+      "title": "Conversor SVG para PNG com dimensões personalizadas",
+      "description": "Transforme um desenho vetorial em um PNG transparente. Defina a largura, altura opcional e escala de exportação para preparar ícones e gráficos para telas.",
+      "h1": "SVG para PNG",
+      "guide": "Escolha um SVG local, defina uma largura e deixe a altura em zero para usar as proporções originais. Escolha a escala e exporte.",
+      "example": "Com largura de 128 e escala de 2, o PNG tem 256 pixels de largura. Use-o para uma exibição de alta densidade.",
+      "faq": [
+        [
+          "Por que faltam algumas partes do desenho?",
+          "Recursos externos, scripts e HTML incorporado são removidos. Verifique se o desenho contém as formas necessárias."
+        ]
+      ],
+      "queries": [
+        "converter SVG para PNG",
+        "PNG transparente de SVG"
+      ]
+    },
+    "collage": {
+      "title": "Criador de colagens de fotos com grade ajustável",
+      "description": "Organize até 16 fotos em uma grade. Defina o tamanho da célula, o número de colunas, o espaçamento e a cor de fundo antes de exportar uma imagem.",
+      "h1": "Colagem de fotos",
+      "guide": "Selecione as imagens juntas. Escolha quantas cabem em cada linha e defina um tamanho de célula, plano de fundo e espaço comuns.",
+      "example": "Quatro fotos em duas colunas com células de 400 × 300 px e zero espaços produzem uma colagem de 800 × 600 px.",
+      "faq": [
+        [
+          "Por que há faixas em branco ao lado de uma foto?",
+          "Cada imagem é dimensionada para caber sem cortes. Uma proporção diferente deixa o fundo visível na célula."
+        ]
+      ],
+      "queries": [
+        "faça uma grade de fotos",
+        "combinar fotos online"
+      ]
+    },
+    "gradient": {
+      "title": "Gerador de gradiente CSS linear e radial",
+      "description": "Crie um plano de fundo CSS com cores e paradas personalizadas. Visualize um gradiente linear ou radial, ajuste sua direção ou centro e copie o CSS.",
+      "h1": "Gerador de gradiente CSS",
+      "guide": "Insira uma cor e posição por linha. Use um valor hexadecimal seguido de um número de 0 a 100. Escolha um modo e verifique a visualização.",
+      "example": "Experimente #111111 0 e #D5B76A 100 em linhas separadas a 90°. O fundo muda de cinza escuro à esquerda para dourado à direita.",
+      "faq": [
+        [
+          "Como faço para definir um limite nítido?",
+          "Dê a duas cores diferentes a mesma posição. A transição nesse ponto se torna uma situação difícil."
+        ]
+      ],
+      "queries": [
+        "criar gradiente CSS",
+        "fundo em degradê"
+      ]
+    },
+    "pixelate": {
+      "title": "Pixelizar uma área selecionada de uma foto",
+      "description": "Aplique um efeito de mosaico a parte de uma imagem. Escolha a área, ajuste o tamanho do bloco de pixels e exporte uma cópia sem enviar a foto.",
+      "h1": "Pixelizar imagem",
+      "guide": "Marque um retângulo na imagem. Defina o tamanho do bloco em pixels e inspecione a área processada em tamanho real.",
+      "example": "Experimente blocos de 12 px em um pequeno detalhe de fundo. Aumente o tamanho para substituir mais detalhes por uma única cor.",
+      "faq": [
+        [
+          "Posso confiar na pixelização para redação?",
+          "Um mosaico pode deixar padrões reconhecíveis. Exclua o texto privado ou corte a imagem antes de compartilhar material confidencial."
+        ]
+      ],
+      "queries": [
+        "efeito de foto em mosaico",
+        "pixelizar parte de uma imagem"
+      ]
+    },
+    "qr-reader": {
+      "title": "Leia um código QR de uma imagem ou captura de tela",
+      "description": "Decodifique um código QR de uma imagem no seu dispositivo. Inspecione e copie o texto ou URL sem abrir automaticamente o destino.",
+      "h1": "Leitor de QR",
+      "guide": "Faça upload de uma captura de tela nítida ou foto contendo todo o código. Leia o texto e verifique o destino antes de seguir qualquer link.",
+      "example": "Leia uma captura de tela de um código de pagamento e compare o destino exibido com o esperado antes de continuar.",
+      "faq": [
+        [
+          "Por que o leitor não encontra nenhum código?",
+          "Cortar a borda, compactação intensa ou reflexos podem distorcer a grade. Experimente uma imagem maior com toda a margem visível."
+        ]
+      ],
+      "queries": [
+        "digitalizar QR da foto",
+        "decodificar código QR on-line"
+      ]
+    },
+    "remove-background": {
+      "title": "Remover o fundo de uma foto com um ponto selecionado",
+      "description": "Marque o assunto a ser mantido e separe-o do fundo usando um modelo local. Inspecione as bordas e salve a imagem com transparência.",
+      "h1": "Remover fundo",
+      "guide": "Selecione uma imagem de até dois megapixels e clique dentro do assunto. Inicie o processamento e aguarde o carregamento do modelo no primeiro uso.",
+      "example": "Para uma foto do produto, clique no centro do produto, longe da sombra. Tente um ponto diferente se a sombra for mantida.",
+      "faq": [
+        [
+          "Por que as bordas são irregulares?",
+          "Cabelos finos, reflexos e cores semelhantes dificultam a separação. Uma imagem com contraste mais forte geralmente produz bordas mais limpas."
+        ]
+      ],
+      "queries": [
+        "fundo transparente da foto",
+        "remover fundo on-line"
+      ]
+    },
+    "pdf-watermark": {
+      "title": "Adicionar marca d’água de texto ou imagem ao PDF",
+      "description": "Marque um PDF com texto ou logotipo PNG. Defina a posição e a opacidade e aplique a marca d'água em todo o documento ou nas páginas selecionadas.",
+      "h1": "Marca d’água em PDF",
+      "guide": "Abra um PDF, escolha a marca e selecione sua posição. Insira um intervalo de páginas ou deixe em branco para marcar todas as páginas.",
+      "example": "Para marcar um rascunho sem tocar na capa, use as páginas 2 a 5 em um arquivo de cinco páginas. A tampa permanece transparente.",
+      "faq": [
+        [
+          "Uma assinatura digital existente permanecerá válida?",
+          "A edição do documento pode invalidar uma assinatura. Guarde o original assinado e use uma cópia separada para revisão."
+        ]
+      ],
+      "queries": [
+        "marca d'água PDF on-line",
+        "adicionar logotipo ao PDF"
+      ]
+    },
+    "pdf-numbering": {
+      "title": "Numerar páginas de PDF a partir de um número",
+      "description": "Numere as páginas do PDF no seu navegador. Escolha o primeiro número, intervalo de páginas, posição, tamanho da fonte e um padrão para cada etiqueta impressa.",
+      "h1": "Numeração de páginas PDF",
+      "guide": "Selecione um PDF e as páginas a serem numeradas. Coloque {n} onde o número deve aparecer no seu padrão e defina o valor inicial.",
+      "example": "Para páginas 2 a 4 e um número inicial de 1, os três rótulos são 1, 2 e 3. A primeira página não tem rótulo.",
+      "faq": [
+        [
+          "Por que o mesmo texto é repetido?",
+          "O contador substitui apenas {n}. Um padrão sem esse espaço reservado imprime a mesma etiqueta em cada página selecionada."
+        ]
+      ],
+      "queries": [
+        "número de páginas PDF",
+        "iniciar a numeração após a capa"
+      ]
+    },
+    "pdf-reorder": {
+      "title": "Reordene as páginas do PDF e salve um novo documento",
+      "description": "Altere a ordem das páginas do PDF usando miniaturas ou uma sequência personalizada. Revise a nova ordem das páginas e exporte uma cópia no seu dispositivo.",
+      "h1": "Reordenar páginas PDF",
+      "guide": "Abra o arquivo e mova as miniaturas para cima ou para baixo. Alternativamente, insira todos os números de página na ordem desejada, separados por vírgulas.",
+      "example": "Em um arquivo de três páginas, insira 3,1,2 para mover a última página para a frente enquanto mantém as outras duas em ordem.",
+      "faq": [
+        [
+          "Posso omitir uma página?",
+          "A lista deve cobrir todas as páginas originais. Use cada número de página uma vez para descrever o novo pedido completo."
+        ]
+      ],
+      "queries": [
+        "reorganizar páginas PDF",
+        "mover páginas em PDF"
+      ]
+    },
+    "pdf-to-text": {
+      "title": "Extraia texto de um PDF ou páginas selecionadas",
+      "description": "Copie a camada de texto existente de um PDF em texto simples. Extraia um intervalo de páginas no navegador sem enviar o documento para um servidor.",
+      "h1": "PDF para texto",
+      "guide": "Selecione um PDF e insira as páginas para ler. Execute a extração e compare a saída com o layout original.",
+      "example": "Para um relatório, use 2-4,7 para extrair três páginas e o apêndice na página sete. Verifique a ordem de leitura das colunas.",
+      "faq": [
+        [
+          "Por que o resultado de uma varredura está vazio?",
+          "Uma página digitalizada pode ser apenas uma imagem. Exporte essa página como uma imagem e use OCR para reconhecer os caracteres."
+        ]
+      ],
+      "queries": [
+        "Conversor de PDF para texto",
+        "copiar texto de PDF"
+      ]
+    },
+    "pdf-sign": {
+      "title": "Coloque uma assinatura visível em uma página PDF",
+      "description": "Desenhe uma assinatura ou adicione uma imagem PNG a uma página PDF selecionada. Ajuste seu tamanho e posição localmente e salve uma cópia assinada visualmente.",
+      "h1": "Assinatura visual em PDF",
+      "guide": "Escolha a página, desenhe ou selecione a assinatura e defina os deslocamentos horizontal e vertical. Mantenha a imagem inteira dentro da página.",
+      "example": "Para uma linha de assinatura próxima à parte inferior, tente X em 60%, Y em 80% e largura em 20%. Verifique o alinhamento da página exportada.",
+      "faq": [
+        [
+          "Isso verifica a identidade do signatário?",
+          "O resultado contém uma imagem visível. Não possui prova criptográfica de identidade ou proteção contra edições posteriores."
+        ]
+      ],
+      "queries": [
+        "desenhar assinatura em PDF",
+        "inserir assinatura PNG"
+      ]
+    },
+    "ocr": {
+      "title": "Imagem para texto com OCR no seu navegador",
+      "description": "Reconheça texto impresso em uma foto ou captura de tela. Escolha o idioma de reconhecimento e copie o texto extraído após verificar se há erros.",
+      "h1": "OCR de imagem",
+      "guide": "Adicione uma imagem nítida e selecione o idioma do material impresso. A primeira execução baixa o mecanismo de reconhecimento e os dados de idioma.",
+      "example": "Para um recibo, corte a área impressa e mantenha as linhas horizontais. Compare totais e casas decimais com a foto.",
+      "faq": [
+        [
+          "Por que letras e números são confundidos?",
+          "Caracteres pequenos, sombras e linguagem errada podem causar erros. Experimente uma imagem mais nítida com iluminação uniforme."
+        ]
+      ],
+      "queries": [
+        "extrair texto da imagem",
+        "conversor de foto para texto"
+      ]
+    },
+    "csv-to-json": {
+      "title": "Conversor CSV para JSON com cabeçalhos de coluna",
+      "description": "Converta linhas CSV em uma matriz JSON em seu navegador. Escolha o separador e decida se a primeira linha contém nomes de propriedades.",
+      "h1": "CSV para JSON",
+      "guide": "Cole uma tabela ou importe um arquivo CSV. Combine o delimitador com a origem e ative os cabeçalhos se a primeira linha nomear as colunas.",
+      "example": "Um cabeçalho city,id seguido por Rome,007 produz um objeto com dois valores de string. Os zeros à esquerda são preservados.",
+      "faq": [
+        [
+          "Por que os cabeçalhos devem ser únicos?",
+          "Cada coluna se torna uma propriedade do mesmo objeto. Renomeie cabeçalhos duplicados ou vazios antes de converter."
+        ]
+      ],
+      "queries": [
+        "converter CSV em array JSON",
+        "Arquivo CSV para JSON"
+      ]
+    },
+    "json-to-csv": {
+      "title": "Conversor JSON para CSV para matrizes de objetos",
+      "description": "Transforme um array JSON em uma tabela delimitada. Selecione colunas, nivele objetos aninhados ou mantenha-os como valores JSON dentro das células da planilha.",
+      "h1": "JSON para CSV",
+      "guide": "Cole uma matriz de objetos. Escolha o separador, os nomes das colunas e o tratamento dos dados aninhados antes de exportar.",
+      "example": "Achate um registro de cliente com um objeto de endereço. A cidade dentro dela se torna uma coluna como address.city.",
+      "faq": [
+        [
+          "Por que algumas células começam com um apóstrofo?",
+          "A proteção de fórmula prefixa valores que uma planilha pode interpretar como fórmulas. Verifique esses campos antes de importar o CSV para outro lugar."
+        ]
+      ],
+      "queries": [
+        "converter JSON para CSV",
+        "nivelar JSON para uma planilha"
+      ]
+    },
+    "csv-editor": {
+      "title": "Editar arquivos CSV em uma tabela online",
+      "description": "Abra um arquivo delimitado em uma grade editável. Revise linhas, altere valores de células e baixe um CSV revisado com proteção de fórmula opcional.",
+      "h1": "Editor de CSV",
+      "guide": "Selecione o delimitador correto, carregue os dados na tabela e edite as células. Exporte e revise o novo arquivo.",
+      "example": "Se cada linha aparecer em uma única célula, tente usar ponto e vírgula em vez de vírgula. As colunas devem estar alinhadas sob seus títulos.",
+      "faq": [
+        [
+          "Qual pode ser o tamanho da grade editável?",
+          "O editor mostra até 500 linhas e 50 colunas. Verifique o tamanho da tabela original antes de usar a cópia exportada."
+        ]
+      ],
+      "queries": [
+        "editor CSV on-line",
+        "editar células CSV"
+      ]
+    },
+    "markdown": {
+      "title": "Editor Markdown com visualização local",
+      "description": "Escreva Markdown, abra um documento local e visualize títulos, listas e ênfases no navegador. Baixe a fonte original do Markdown.",
+      "h1": "Editor de Markdown",
+      "guide": "Insira Markdown e gere a visualização. Compare quebras de parágrafo e níveis de título antes de salvar a fonte.",
+      "example": "Comece uma linha com ## seguido de um espaço e um título. A visualização mostra um título de segundo nível.",
+      "faq": [
+        [
+          "Por que falta uma imagem externa?",
+          "A visualização bloqueia recursos e scripts externos. A exportação preserva a fonte, portanto revise-a antes de publicar em outro lugar."
+        ]
+      ],
+      "queries": [
+        "visualização do Markdown on-line",
+        "editar um arquivo Markdown"
+      ]
+    },
+    "sql-formatter": {
+      "title": "Formatador SQL para PostgreSQL, MySQL e SQLite",
+      "description": "Torne uma consulta SQL mais fácil de ler com recuo consistente. Escolha um dialeto de banco de dados e formate a instrução sem executá-la.",
+      "h1": "Formatador de SQL",
+      "guide": "Cole a instrução e selecione o dialeto usado pelo seu banco de dados. Defina o recuo e compare as cláusulas formatadas.",
+      "example": "Formate uma consulta com duas junções. Separar as condições facilita ver a qual tabela cada junção se refere.",
+      "faq": [
+        [
+          "A formatação prova que uma consulta será executada?",
+          "O formatador não tem conexão com seu banco de dados. Ele não pode verificar nomes de tabelas, permissões ou resultados de uma consulta."
+        ]
+      ],
+      "queries": [
+        "formatar SQL on-line",
+        "Embelezador de consulta SQL"
+      ]
+    },
+    "css-formatter": {
+      "title": "Formatador CSS para folhas de estilo legíveis",
+      "description": "Expanda CSS compacto em regras recuadas. Formate seletores e declarações em seu navegador e copie ou salve a folha de estilo revisada.",
+      "h1": "Formatador de CSS",
+      "guide": "Cole CSS ou abra uma folha de estilo. Escolha o recuo, formate as regras e revise o resultado antes de substituir o original.",
+      "example": "Experimente uma regra com margem, preenchimento e cor em uma linha. A saída formatada separa as declarações para comparação.",
+      "faq": [
+        [
+          "A formatação remove estilos não utilizados?",
+          "O formatador processa apenas o CSS fornecido. Ele não inspeciona as páginas que usam esses seletores."
+        ]
+      ],
+      "queries": [
+        "embelezar CSS online",
+        "formato CSS minificado"
+      ]
+    },
+    "js-formatter": {
+      "title": "Formatador JavaScript para código-fonte legível",
+      "description": "Reformate arquivos e trechos JavaScript com recuo consistente. O navegador analisa a fonte localmente sem executar o script.",
+      "h1": "Formatador de JavaScript",
+      "guide": "Cole JavaScript, escolha o recuo e formate o código. Revise o resultado ou corrija quaisquer erros de sintaxe relatados.",
+      "example": "Formate uma função compacta com condições aninhadas. O recuo facilita a correspondência de cada ramificação com sua chave de fechamento.",
+      "faq": [
+        [
+          "A formatação restaurará os nomes das variáveis ​​originais?",
+          "A minificação pode substituir nomes significativos por nomes curtos. A formatação altera o layout, mas não consegue recuperar os nomes originais."
+        ]
+      ],
+      "queries": [
+        "embelezar JavaScript",
+        "formatar JS on-line"
+      ]
+    },
+    "yaml-to-json": {
+      "title": "Conversor YAML para JSON com análise local",
+      "description": "Converta um documento YAML em JSON recuado. Verifique mapeamentos aninhados, listas e valores simples no navegador sem carregar a configuração.",
+      "h1": "YAML para JSON",
+      "guide": "Cole um documento YAML, verifique seu recuo e converta-o. Revise os tipos de dados no JSON antes de copiar.",
+      "example": "Uma entrada YAML como active: true torna-se uma propriedade booleana. Cite o valor em YAML se seu aplicativo espera texto.",
+      "faq": [
+        [
+          "Por que as chaves duplicadas são rejeitadas?",
+          "Um objeto não pode preservar de forma confiável dois valores diferentes sob o mesmo nome. Torne as chaves distintas ou use uma lista."
+        ]
+      ],
+      "queries": [
+        "converter YAML para JSON on-line",
+        "Configuração YAML para JSON"
+      ]
+    },
+    "css-shadow": {
+      "title": "Gerador de sombra CSS para caixas e texto",
+      "description": "Visualize sombras personalizadas para texto e caixas. Defina deslocamentos, desfoque, cores e múltiplas camadas e, em seguida, copie a declaração CSS gerada.",
+      "h1": "Gerador de sombras CSS",
+      "guide": "Escolha um tipo de sombra. Insira deslocamento horizontal, deslocamento vertical, desfoque, propagação e cor hexadecimal em cada linha. Revise a visualização.",
+      "example": "Experimente 0 4 12 0 #80611F para uma caixa. A sombra desce quatro pixels sem deslocamento horizontal.",
+      "faq": [
+        [
+          "Por que a propagação não tem efeito no texto?",
+          "As sombras do texto CSS usam deslocamentos, desfoque e cor. O valor do spread e a opção de inserção aplicam-se apenas às caixas."
+        ]
+      ],
+      "queries": [
+        "gerador de sombra de caixa",
+        "Sombra de texto CSS"
+      ]
+    },
+    "cron": {
+      "title": "Gerador de cron com horários de execução",
+      "description": "Monte uma expressão cron de cinco campos. Confira as próximas cinco execuções no fuso horário do servidor antes de ativar a tarefa.",
+      "h1": "Gerador de Cron",
+      "guide": "Preencha minuto, hora, dia do mês, mês e dia da semana. Escolha o fuso horário usado pelo seu agendador e gere a expressão.",
+      "example": "Para uma execução diária às 09h30, insira 30 9 * * * nos cinco campos. Verifique as datas na visualização.",
+      "faq": [
+        [
+          "Por que há mais execuções do que o esperado?",
+          "Quando ambos os campos de dia são restritos, uma correspondência em qualquer um dos campos aciona uma execução. Verifique se um deles deve ser um curinga."
+        ]
+      ],
+      "queries": [
+        "construtor de cronograma cron",
+        "próxima execução do cron"
+      ]
+    },
+    "gitignore": {
+      "title": "Criar um arquivo .gitignore usando modelos",
+      "description": "Combine modelos de editores, sistemas e linguagens. Revise as regras do Git e salve um arquivo .gitignore para o seu projeto.",
+      "h1": "Gerador de Gitignore",
+      "guide": "Selecione os templates que correspondem ao projeto e ao seu editor. Verifique os padrões gerados antes de adicioná-los ao repositório.",
+      "example": "A seleção de Node e Python inclui node_modules/ e.venv/. Entradas repetidas aparecem apenas uma vez.",
+      "faq": [
+        [
+          "Por que um arquivo ignorado ainda está visível no Git?",
+          "Ignorar regras afeta caminhos não rastreados. Os arquivos já rastreados permanecem como parte do repositório até que você altere seu status de rastreamento."
+        ]
+      ],
+      "queries": [
+        "gerador gitignore",
+        "Modelos de ignorar Git"
+      ]
+    },
+    "robots": {
+      "title": "Gerador Robots.txt para regras de acesso do rastreador",
+      "description": "Crie um arquivo robots.txt com um agente de usuário, caminhos permitidos e excluídos e um URL de mapa do site. Revise as diretrizes antes de publicar.",
+      "h1": "Gerador de robots.txt",
+      "guide": "Insira o nome do rastreador ou um curinga, liste os caminhos começando com uma barra e adicione o endereço absoluto do mapa do site.",
+      "example": "Para todos os crawlers, use * e coloque /tmp/ nos caminhos excluídos. A regra se aplica a esse diretório no mesmo host.",
+      "faq": [
+        [
+          "Uma regra de rastreamento protege dados privados?",
+          "Não. Um arquivo de robôs é público e voluntário. Use autenticação para restringir o acesso a recursos privados."
+        ]
+      ],
+      "queries": [
+        "criar robots.txt",
+        "diretiva de mapa de site para robots.txt"
+      ]
+    },
+    "meta-tags": {
+      "title": "Gerador de meta tags para SEO e Open Graph",
+      "description": "Gere HTML para o título da página, descrição, URL canônico e visualizações sociais. Verifique a visualização e copie as tags em sua página.",
+      "h1": "Gerador de metatags",
+      "guide": "Insira o título da página, a descrição e o URL preferido. Adicione um URL de imagem pública, se necessário, e revise as tags geradas.",
+      "example": "Para um artigo traduzido, use o URL da própria tradução. Verifique se o URL canônico e social apontam para a mesma página.",
+      "faq": [
+        [
+          "Devo adicionar uma segunda tag canônica?",
+          "Mantenha um link canônico claro. Se o seu modelo já fornece um, atualize-o em vez de anexar uma duplicata."
+        ]
+      ],
+      "queries": [
+        "gerador de Open Graph",
+        "gerador de tag canônico"
+      ]
+    },
+    "csp": {
+      "title": "Gerador de cabeçalho CSP para sites",
+      "description": "Construa um cabeçalho CSP para scripts, imagens, estilos e conexões. Revise a lista de fontes de cada diretiva antes de implantar a política.",
+      "h1": "Gerador de CSP",
+      "guide": "Liste as origens que cada tipo de recurso precisa. Gere o cabeçalho e teste-o no modo somente relatório no site pretendido.",
+      "example": "Uma página que carrega imagens de seu próprio domínio e um host de mídia precisa de ambas as fontes na diretiva de imagem.",
+      "faq": [
+        [
+          "A geração do cabeçalho altera meu site?",
+          "O resultado é um rascunho. Seu servidor deve enviar a política e você deve revisar os relatórios de recursos bloqueados antes da aplicação."
+        ]
+      ],
+      "queries": [
+        "Gerador CSP",
+        "construtor de política de segurança de conteúdo"
+      ]
+    },
+    "htpasswd": {
+      "title": "Gere uma entrada bcrypt para um arquivo htpasswd",
+      "description": "Crie um nome de usuário e um hash bcrypt para autenticação HTTP. Defina o custo e copie a entrada htpasswd resultante do seu navegador.",
+      "h1": "Gerador de htpasswd",
+      "guide": "Insira um nome de usuário sem dois pontos e uma senha de até 72 bytes UTF-8. Escolha um custo e gere a linha. A entrada está visível.",
+      "example": "Para uma conta temporária, insira seu nome e uma senha exclusiva. A saída contém o nome, dois pontos e um hash bcrypt.",
+      "faq": [
+        [
+          "Por que o hash muda a cada execução?",
+          "Um novo salt altera a saída mesmo para a mesma senha. Mantenha a entrada gerada privada."
+        ]
+      ],
+      "queries": [
+        "gerador bcrypt htpasswd",
+        "criar entrada htpasswd"
+      ]
+    },
+    "nginx-generator": {
+      "title": "Gerador de configuração Nginx para sites HTTPS",
+      "description": "Gere uma configuração Nginx para site estático, proxy reverso ou redirecionamento HTTPS. Confira os caminhos e certificados antes de aplicar.",
+      "h1": "Gerador de Nginx",
+      "guide": "Escolha um modelo, insira o domínio e forneça os caminhos ou endereço upstream necessário. Valide a configuração salva com nginx -t.",
+      "example": "Para um aplicativo local na porta 3000, selecione proxy reverso e defina o upstream como http://127.0.0.1:3000. Revise o destino do proxy gerado.",
+      "faq": [
+        [
+          "A ferramenta recarrega o servidor web?",
+          "Produz apenas texto de configuração. Verifique-o em relação aos blocos de servidor e ouvintes existentes antes de aplicar qualquer alteração."
+        ]
+      ],
+      "queries": [
+        "Gerador de proxy reverso Nginx",
+        "Configuração de redirecionamento HTTPS"
+      ]
+    },
+    "download-time": {
+      "title": "Calculadora de tempo de download de arquivos",
+      "description": "Estime o tempo de download pelo tamanho do arquivo e pela velocidade da conexão. Compare GB e GiB e veja a duração em segundos, minutos e horas.",
+      "h1": "Calculadora de tempo de download",
+      "guide": "Insira o tamanho do arquivo e selecione sua unidade. Insira uma velocidade de transferência sustentada e verifique se ela é medida em bits ou bytes por segundo.",
+      "example": "A 100 Mbps, um arquivo de 1 GB leva 80 segundos em condições ideais. Um arquivo de 1 GiB leva cerca de 86 segundos.",
+      "faq": [
+        [
+          "Por que uma transferência real demora mais?",
+          "A sobrecarga do protocolo, o congestionamento e os limites do servidor reduzem a taxa de dados útil. Use uma velocidade medida recentemente para uma estimativa mais próxima."
+        ]
+      ],
+      "queries": [
+        "calculadora de tempo de transferência de arquivos",
+        "duração do download por velocidade"
+      ]
+    },
+    "bandwidth": {
+      "title": "Calculadora de tráfego e consumo de dados",
+      "description": "Estime a quantidade de dados transferidos a uma determinada velocidade em segundos, minutos ou horas. Compare o tráfego em bytes, GB e GiB.",
+      "h1": "Tráfego de rede",
+      "guide": "Escolha a taxa de bits média e insira a duração. Selecione a unidade de tempo e calcule o volume total.",
+      "example": "Um fluxo constante de 8 Mbps durante uma hora transfere 3,6 GB. Isso é aproximadamente 3,35 GiB.",
+      "faq": [
+        [
+          "Por que os valores de GB e GiB são diferentes?",
+          "Um GB equivale a um bilhão de bytes. Um GiB equivale a 1.073.741.824 bytes, portanto o mesmo tráfego tem um número menor em GiB."
+        ]
+      ],
+      "queries": [
+        "calcular o tráfego de rede",
+        "uso de dados por hora"
+      ]
+    },
+    "mtu": {
+      "title": "Calculadora de MTU eficaz para túneis de rede",
+      "description": "Subtraia a sobrecarga de encapsulamento de um MTU de link. Estime o tamanho do pacote disponível dentro de um túnel e compare diferentes tamanhos de cabeçalho.",
+      "h1": "Calculadora de MTU",
+      "guide": "Insira o MTU do link em bytes. Some os cabeçalhos extras usados ​​pelo seu túnel e insira o tamanho combinado.",
+      "example": "Com um MTU de link de 1.500 bytes e 60 bytes de cabeçalhos extras, o pacote interno pode ocupar até 1.440 bytes.",
+      "faq": [
+        [
+          "Isso mede o caminho MTU?",
+          "Ele usa apenas os dois valores inseridos. Outro link ao longo da rota pode impor um limite menor."
+        ]
+      ],
+      "queries": [
+        "calculadora MTU de túnel",
+        "cálculo de sobrecarga de pacote"
+      ]
+    },
+    "ports": {
+      "title": "Números de porta TCP e UDP comuns por serviço",
+      "description": "Encontre atribuições de portas comuns por número, protocolo ou nome de serviço. Compare entradas TCP e UDP em uma referência local sem verificar hosts.",
+      "h1": "Referência de portas",
+      "guide": "Pesquise por número de porta ou nome de serviço e compare a coluna de protocolo para entradas correspondentes.",
+      "example": "Procure 443 para ver HTTPS sobre TCP e QUIC sobre UDP. O mesmo número pode servir diferentes transportes.",
+      "faq": [
+        [
+          "Uma porta listada significa que um serviço está em execução?",
+          "A tabela mostra atribuições comuns. Ele não se conecta a uma máquina nem verifica se uma porta está aberta."
+        ]
+      ],
+      "queries": [
+        "Lista de portas TCP",
+        "Referência de serviço UDP"
+      ]
+    },
+    "ufw-generator": {
+      "title": "Gerador de regras UFW para portas TCP e UDP",
+      "description": "Prepare um comando UFW para uma porta ou intervalo. Escolha uma ação, protocolo de transporte e rede de origem opcional e revise o comando localmente.",
+      "h1": "Gerador de UFW",
+      "guide": "Selecione a ação e o protocolo pretendidos, especifique a porta e verifique o prefixo de origem. Revise as regras de acesso existentes antes de qualquer alteração.",
+      "example": "Para um serviço web interno, compare uma regra para a porta TCP 443 restrita a 192.168.1.0/24 com uma que não possui filtro de origem.",
+      "faq": [
+        [
+          "As regras de firewall são aplicadas automaticamente?",
+          "Somente texto de comando é produzido. Verifique se a administração remota e o acesso à recuperação permanecerão disponíveis antes de aplicar uma regra."
+        ]
+      ],
+      "queries": [
+        "Comandos de firewall UFW",
+        "Regra de intervalo de portas UFW"
+      ]
+    },
+    "spf-generator": {
+      "title": "Gerador de registros SPF para domínios de e-mail",
+      "description": "Crie o registro TXT do SPF com IPs e domínios dos provedores de e-mail autorizados. Confira quantas consultas DNS diretas a regra usa.",
+      "h1": "Gerador de SPF",
+      "guide": "Liste as fontes permitidas, adicione os domínios do provedor exigidos pelo seu serviço de correio e escolha a política final. Revise o valor TXT.",
+      "example": "Para um provedor de e-mail, adicione seu domínio no campo de inclusão. A entrada gerada faz referência à política SPF desse provedor.",
+      "faq": [
+        [
+          "O contador inclui pesquisas aninhadas?",
+          "Conta mecanismos diretos na forma. As políticas incluídas podem acionar mais pesquisas, portanto verifique toda a cadeia antes de publicar um único registro SPF."
+        ]
+      ],
+      "queries": [
+        "criar registro SPF TXT",
+        "SPF com include"
+      ]
+    },
+    "dmarc-generator": {
+      "title": "Gerador de registros DMARC para e-mail",
+      "description": "Crie um registro DMARC TXT com políticas de domínio e subdomínio, configurações de alinhamento e endereços de relatórios. Revise o nome e o valor DNS gerado.",
+      "h1": "Gerador de DMARC",
+      "guide": "Insira o domínio de envio, selecione a política e adicione uma caixa de correio para relatórios agregados. Revise as configurações de alinhamento.",
+      "example": "Para example.com, a política é publicada em _dmarc.example.com. Uma política de monitoramento usa p=none.",
+      "faq": [
+        [
+          "Por que uma caixa de correio externa pode não receber relatórios?",
+          "Um endereço de relatório em um domínio diferente pode exigir autorização desse domínio. Verifique sua configuração de DNS e configurações de caixa de correio."
+        ]
+      ],
+      "queries": [
+        "criar registro DMARC TXT",
+        "Endereço de relatório DMARC"
+      ]
+    },
+    "email-headers": {
+      "title": "Analisar cabeçalhos e rotas de e-mail",
+      "description": "Inspecione linhas recebidas, endereços de remetentes e resultados de autenticação em cabeçalhos de e-mail brutos.",
+      "h1": "Analisador de cabeçalhos de email",
+      "guide": "Copie os cabeçalhos das mensagens originais, incluindo os carimbos de data e hora. Cole-os no formulário e compare as entradas de roteamento.",
+      "example": "Se servidores consecutivos registraram chegada às 10:00:00 e 10:00:03 no mesmo fuso horário, o atraso estimado é de três segundos.",
+      "faq": [
+        [
+          "Por que um atraso pode ser negativo?",
+          "Os relógios dos servidores podem discordar e os cabeçalhos podem ser falsificados. Trate os tempos calculados como evidência a ser revisada junto com os registros de e-mail confiáveis."
+        ]
+      ],
+      "queries": [
+        "analisar cabeçalhos de e-mail",
+        "atraso na entrega de correspondência"
+      ]
+    },
+    "mx-lookup": {
+      "title": "Consulta MX — verifique os servidores de e-mail",
+      "description": "Procure servidores de e-mail para um domínio e compare as prioridades MX e o tempo de cache DNS. Distinguir registros ausentes de um MX nulo explícito.",
+      "h1": "Consulta de registros MX",
+      "guide": "Insira o domínio após o sinal de arroba no endereço de e-mail. Execute a pesquisa de DNS e compare os números próximos a cada servidor de e-mail.",
+      "example": "Se um host tiver prioridade 10 e outro 20, a entrega de correio normalmente tenta primeiro o host com valor 10.",
+      "faq": [
+        [
+          "Um MX nulo significa que uma pesquisa falhou?",
+          "Um MX nulo afirma explicitamente que um domínio não aceita correio. Uma resposta vazia é diferente. Esta verificação não se conecta ao SMTP nem verifica uma caixa de correio."
+        ]
+      ],
+      "queries": [
+        "consultar MX do domínio",
+        "verificar registros de e-mail"
+      ]
+    },
+    "certificate-decoder": {
+      "title": "Decodifique um certificado X.509 de PEM ou DER",
+      "description": "Inspecione um certificado localmente. Leia o assunto, emissor, nomes alternativos, datas de validade e impressão digital SHA-256 de um certificado PEM ou DER.",
+      "h1": "Descodificador de certificados",
+      "guide": "Cole o certificado público no formato PEM ou escolha um arquivo de certificado. Revise os nomes e datas. Mantenha as chaves privadas fora da entrada.",
+      "example": "Decodifique dois certificados com o mesmo assunto e compare suas impressões digitais. Impressões digitais diferentes significam que os arquivos de certificado representam certificados diferentes.",
+      "faq": [
+        [
+          "A decodificação confirma a confiança?",
+          "O decodificador lê os campos sem entrar em contato com o servidor ou verificar a revogação. Uma verificação TLS ao vivo é necessária para inspecionar o certificado entregue."
+        ]
+      ],
+      "queries": [
+        "Decodificador de certificado PEM",
+        "visualizar certificado X.509"
+      ]
+    },
+    "voltage-divider": {
+      "title": "Calculadora do divisor de tensão para dois resistores",
+      "description": "Calcule a tensão de saída sem carga de um divisor de resistor ou resolva para uma resistência. Verifique a corrente do divisor para os valores escolhidos.",
+      "h1": "Divisor de tensão",
+      "guide": "Escolha o valor desconhecido e insira a tensão de alimentação. Preencha as resistências conhecidas em ohms ou a tensão de saída desejada.",
+      "example": "Com 12 V e dois resistores iguais de 10 kΩ, a saída ideal é de 6 V. A corrente através do divisor é de 0,6 mA.",
+      "faq": [
+        [
+          "Por que a tensão medida cai sob carga?",
+          "A carga fica em paralelo com o resistor inferior e reduz a resistência efetiva. O modelo assume uma saída descarregada."
+        ]
+      ],
+      "queries": [
+        "fórmula do divisor de resistor",
+        "calcular a tensão de saída"
+      ]
+    },
+    "led-resistor": {
+      "title": "Calcular a resistência e a potência para LED",
+      "description": "Calcule o resistor em série com um ou mais LEDs. Informe a tensão da fonte, a queda de tensão e a corrente para estimar a potência dissipada.",
+      "h1": "Calculadora de resistor para LED",
+      "guide": "Insira a tensão de um LED, o número em série e a corrente em miliamperes. Verifique a tensão restante no resistor.",
+      "example": "Para uma alimentação de 5 V, um LED de 2 V e 20 mA, a resistência calculada é de 150 Ω. A dissipação é de 0,06 W.",
+      "faq": [
+        [
+          "Por que a alimentação deve exceder a soma das tensões do LED?",
+          "O resistor precisa de uma queda de tensão positiva para limitar a corrente. Verifique as tolerâncias reais dos componentes e a potência nominal antes de escolher uma peça."
+        ]
+      ],
+      "queries": [
+        "Valor do resistor do LED",
+        "Resistor limitador de corrente do LED"
+      ]
+    },
+    "circuit-calculator": {
+      "title": "Resistores e capacitores em série ou paralelo",
+      "description": "Encontre a resistência ou capacitância equivalente de componentes conectados em série ou paralelo. Insira os valores dos resistores em ohms ou dos capacitores em µF.",
+      "h1": "Calculadora de circuitos",
+      "guide": "Selecione resistores ou capacitores e o tipo de conexão. Insira os valores dos componentes separados por vírgulas e calcule o valor equivalente.",
+      "example": "Dois resistores de 100 Ω dão 200 Ω em série e 50 Ω em paralelo. Compare as duas opções com a mesma lista de entrada.",
+      "faq": [
+        [
+          "Os capacitores se combinam como resistores?",
+          "As capacitâncias são somadas em paralelo. Para uma conexão em série, some seus inversos e calcule o inverso da soma."
+        ]
+      ],
+      "queries": [
+        "calculadora de resistência paralela",
+        "calculadora de capacitância em série"
+      ]
+    },
+    "battery-calculator": {
+      "title": "Tensão, capacidade e energia da bateria",
+      "description": "Estime volts nominais, amperes-hora e watt-hora a partir das classificações das células. Compare o efeito de grupos em série e paralelos em uma bateria.",
+      "h1": "Capacidade da bateria",
+      "guide": "Insira a tensão e a capacidade de uma única célula, depois os números em série e paralelo. Calcule os valores nominais do pacote.",
+      "example": "Com células de 3,7 V e 3 Ah em layout 3S2P, o resultado é 11,1 V e 6 Ah, equivalente a 66,6 Wh.",
+      "faq": [
+        [
+          "Por que uma conexão em série deixa Ah inalterado?",
+          "A mesma corrente passa por cada célula em série. As tensões aumentam em série, enquanto os ramos paralelos aumentam a capacidade nominal de carga."
+        ]
+      ],
+      "queries": [
+        "calculadora de capacidade da bateria",
+        "bateria em watts-hora"
+      ]
+    },
+    "ups-calculator": {
+      "title": "Calculadora de autonomia de nobreak (UPS)",
+      "description": "Estime a autonomia do nobreak pela carga, capacidade e tensão da bateria. Ajuste a eficiência do inversor e o percentual de energia utilizável.",
+      "h1": "Autonomia do nobreak (UPS)",
+      "guide": "Insira a tensão da bateria e amperes-hora, carga em watts, eficiência e porcentagem utilizável. Compare a energia com o tempo de execução estimado.",
+      "example": "Uma bateria de 12 V, 9 Ah com 85% de eficiência e 80% de capacidade utilizável produz cerca de 73 Wh, ou 44 minutos a 100 W.",
+      "faq": [
+        [
+          "Por que o tempo real de backup pode ser menor?",
+          "A idade da bateria, a temperatura, a taxa de descarga e os cortes do equipamento afetam a energia disponível. Compare com os dados de tempo de execução do fabricante."
+        ]
+      ],
+      "queries": [
+        "tempo de reserva da bateria",
+        "Calculadora de carga UPS"
+      ]
+    },
+    "electricity-cost": {
+      "title": "Calculadora de custos de eletricidade por aparelho",
+      "description": "Estime o uso diário de energia e os custos diários, mensais e anuais de energia, horas de operação e preço por quilowatt-hora.",
+      "h1": "Custo da eletricidade",
+      "guide": "Insira a potência média em watts, horas diárias e tarifa. Defina o número de dias do mês e escolha a moeda.",
+      "example": "Um aparelho de 1000 W usado quatro horas por dia consome 4 kWh por dia. A 0,20 por kWh, um mês de 30 dias custa 24 unidades monetárias.",
+      "faq": [
+        [
+          "Por que o projeto de lei pode ser diferente?",
+          "A estimativa utiliza uma tarifa única e uma carga diária fixa. Os encargos permanentes, as alterações tarifárias e o uso variável de energia estão fora do cálculo."
+        ]
+      ],
+      "queries": [
+        "calcular o consumo de eletricidade",
+        "custo operacional do aparelho"
+      ]
+    },
+    "raid-calculator": {
+      "title": "Calculadora RAID — capacidade útil dos discos",
+      "description": "Compare RAID 0, 1, 5, 6 e 10. Calcule o espaço útil, a capacidade total e a tolerância a falhas de discos de tamanhos iguais ou diferentes.",
+      "h1": "Calculadora RAID",
+      "guide": "RAID combina discos para distribuir dados ou manter cópias redundantes. Selecione o nível e o número de discos. Insira um tamanho comum ou liste cada disco separadamente na mesma unidade.",
+      "example": "Quatro discos de 4 TB fornecem 16 TB brutos. O RAID 5 deixa 12 TB utilizáveis ​​e o RAID 6 deixa 8 TB. Isso é 75% versus 50% antes da formatação.",
+      "faq": [
+        [
+          "Por que 12 TB aparece como cerca de 10,91 TiB?",
+          "Um TB equivale a 10¹² bytes e um TiB equivale a 2⁴⁰ bytes. A mesma capacidade possui valores numéricos diferentes. A formatação e os metadados podem reduzir ainda mais o espaço."
+        ]
+      ],
+      "queries": [
+        "calcular capacidade RAID",
+        "RAID 5 ou 6"
+      ]
+    },
+    "video-storage": {
+      "title": "Calcular o tamanho e o tempo de gravação de vídeo",
+      "description": "Estime o espaço de um vídeo em GB e GiB a partir da duração e das taxas de áudio e vídeo. Veja quanto tempo de gravação cabe no disco.",
+      "h1": "Armazenamento de vídeo",
+      "guide": "Insira a taxa de vídeo em Mbps, a taxa de áudio em kbps e a duração em minutos. Defina a capacidade disponível em GB para estimar o tempo de gravação.",
+      "example": "Uma hora a 8 Mbps com áudio de 128 kbps precisa de cerca de 3,66 GB. Aumentar qualquer uma das taxas de bits aumenta o tamanho.",
+      "faq": [
+        [
+          "A resolução por si só determina o tamanho do arquivo?",
+          "A estimativa usa a taxa de bits combinada. A compactação variável, a sobrecarga do contêiner e as alterações na complexidade da cena podem afetar o tamanho real."
+        ]
+      ],
+      "queries": [
+        "calculadora de armazenamento de vídeo",
+        "tempo de gravação por taxa de bits"
+      ]
+    },
+    "audio-size": {
+      "title": "Calcular o tamanho de um arquivo de áudio",
+      "description": "Calcule o tamanho do áudio em MB e MiB. Compare o PCM sem compressão com áudio comprimido usando canais, amostragem, duração e taxa de bits.",
+      "h1": "Tamanho de ficheiro de áudio",
+      "guide": "Selecione PCM ou áudio compactado. Insira a duração em segundos e os parâmetros de amostragem ou a taxa de bits codificada.",
+      "example": "Três minutos a 320 kbps dão cerca de 7,2 MB. PCM estéreo a 48 kHz e 16 bits ocupa cerca de 34,56 MB pela mesma duração.",
+      "faq": [
+        [
+          "Por que a estimativa é um pouco diferente do meu arquivo?",
+          "Cabeçalhos, arte e metadados adicionam bytes. Para uma gravação com taxa de bits variável, use a taxa de bits média de toda a trilha."
+        ]
+      ],
+      "queries": [
+        "Tamanho do arquivo PCM",
+        "calculadora de taxa de bits de áudio"
+      ]
+    },
+    "ppi": {
+      "title": "Calculadora de PPI — densidade de pixels da tela",
+      "description": "Calcule pixels por polegada e densidade de pixels a partir da resolução e diagonal da tela. Compare a densidade de um monitor de telefone, laptop ou desktop.",
+      "h1": "Calculadora de PPI",
+      "guide": "Insira a largura e a altura físicas em pixels e a diagonal em polegadas. PPI é o número de pixels por polegada ao longo da tela.",
+      "example": "Um monitor 1920 × 1080 de 24 polegadas tem cerca de 92 PPI. Um telefone 2532 × 1170 de 6,1 polegadas tem cerca de 457 PPI. Densidade mais alta significa pixels menores.",
+      "faq": [
+        [
+          "Qual é a diferença entre PPI e DPI?",
+          "PPI descreve pixels de tela por polegada. DPI descreve pontos por polegada produzidos por uma impressora. Alterar o dimensionamento da interface deixa a densidade física de pixels inalterada."
+        ],
+        [
+          "Como calculo a densidade dos pixels?",
+          "Divida a resolução diagonal em pixels pela diagonal física em polegadas. A distância entre centros de pixels adjacentes em milímetros é 25,4 dividido pelo valor PPI."
+        ]
+      ],
+      "queries": [
+        "calcular PPI do monitor",
+        "densidade de pixels"
+      ]
+    }
+  }
+}

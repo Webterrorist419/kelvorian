@@ -1,0 +1,1132 @@
+{
+  "exampleTitle": "Beispiel und Ergebnis",
+  "aboutProcessing": "Die meisten Tools funktionieren auf Ihrem Gerät. Netzwerkprüfungen, einschließlich IP-, DNS-, SSL- und Geschwindigkeitstests, Kontaktserver. Sie können die Site als App installieren und zwischengespeicherte lokale Tools offline verwenden.",
+  "raid": {
+    "title": "RAID-Level und Kapazitätsformeln",
+    "intro": "N ist die Festplattenanzahl und S ist die kleinste Festplattengröße. Die nutzbare Kapazität dividiert durch die gesamte Rohkapazität ergibt die Speichereffizienz. Die Zahlen verstehen sich ohne Formatierung und Controller-Overhead.",
+    "minimum": "Mindestanzahl an Festplatten",
+    "usable": "Nutzbare Kapazität",
+    "failures": "Festplattenausfälle werden toleriert",
+    "stripe": "Datenverteilung",
+    "mirror": "Spiegelung",
+    "single": "Einfache Parität",
+    "double": "Doppelte Parität",
+    "pairs": "Gespiegelte Paare",
+    "perPair": "eine pro Paar",
+    "note": "Ein einzelnes Laufwerk ist bei RAID 0 als Vergleichswert möglich. Für die Verteilung sind mindestens zwei nötig. RAID 1 bildet einen gemeinsamen Spiegel. Der Rechner zeigt für gespiegelte Systeme mindestens einen tolerierbaren Ausfall. Bei RAID 10 darf pro Paar eine Platte ausfallen.",
+    "question": "Warum ist RAID kein Backup?",
+    "answer": "Das Löschen einer Datei oder das Überschreiben von Daten wirkt sich auf das gesamte Array aus. Erstellen Sie ein unabhängiges Backup und testen Sie, wie Sie es wiederherstellen können.",
+    "level": "RAID-Level"
+  },
+  "pages": {
+    "home": {
+      "title": "Kostenlose Tools für Dateien, Code und Netzwerke",
+      "description": "Bilder konvertieren, PDFs bearbeiten, Code formatieren oder die Verbindung testen. Wählen Sie ein kostenloses Werkzeug direkt im Browser.",
+      "queries": [
+        "kostenlose Online-Tools",
+        "Online-Rechner",
+        "kostenlose Browser-Dienstprogramme"
+      ]
+    },
+    "about": {
+      "title": "Über unsere Online-Tools und die lokale Verarbeitung",
+      "description": "Erfahren Sie, welche Kelvorian-Tools in Ihrem Browser ausgeführt werden, wann eine Netzwerkprüfung einen Server verwendet und wie Sie Tools offline verfügbar halten.",
+      "queries": [
+        "wie Kelvorian funktioniert",
+        "Offline-Tools"
+      ]
+    },
+    "privacy": {
+      "title": "Datenschutzrichtlinie für Online-Tools und Analysen",
+      "description": "Erfahren Sie, wie Kelvorian mit Dateien, IP-Adressen, Netzwerkanfragen und Besuchsstatistiken umgeht und was der Browser auf Ihrem Gerät speichert.",
+      "queries": [
+        "Kelvorian-Datenschutzrichtlinie",
+        "Datenverarbeitung"
+      ]
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen für die Online-Tools",
+      "description": "Lesen Sie die Nutzungsbedingungen von Kelvorian zu Netzwerktests, technischen Grenzen und der Verantwortung für die Ergebnisse.",
+      "queries": [
+        "Nutzungsbedingungen von Kelvorian",
+        "Nutzungsbeschränkungen"
+      ]
+    },
+    "qr": {
+      "title": "QR-Code-Generator für Links, Text und WLAN",
+      "description": "Erstellen Sie einen QR-Code für einen Link, Text oder WLAN. Wählen Sie Farben und Fehlerkorrektur und speichern Sie ihn als PNG oder SVG.",
+      "h1": "QR-Code-Generator",
+      "guide": "Wählen Sie die Art des Inhalts, füllen Sie die Felder aus und generieren Sie den Code. Scannen Sie es vor dem Drucken.",
+      "example": "Für ein Café-Menü kodieren Sie die Seiten-URL und laden Sie SVG herunter. Durch die Skalierung des Vektorbilds bleiben die Quadrate scharf.",
+      "faq": [
+        [
+          "Warum ist der Code schwer zu scannen?",
+          "Achten Sie auf einen klaren Rand und verwenden Sie dunkle Quadrate auf hellem Hintergrund. Ein kürzerer Link verringert auch die Dichte des Codes."
+        ]
+      ],
+      "queries": [
+        "Erstellen Sie einen WLAN-QR-Code",
+        "QR-Code zu SVG"
+      ]
+    },
+    "convert": {
+      "title": "Bildkonverter für PNG, JPEG, WebP und mehr",
+      "description": "Wandeln Sie mehrere Bilder in PNG, JPEG, WebP, BMP, GIF, TIFF oder ICO um. Laden Sie die Ergebnisse einzeln oder als ZIP-Datei herunter.",
+      "h1": "Bildkonverter",
+      "guide": "Fügen Sie Bilder hinzu, wählen Sie das Ausgabeformat und stellen Sie die Qualität auf JPEG oder WebP ein. Verarbeiten Sie die Dateien und laden Sie die Ergebnisse herunter.",
+      "example": "Konvertieren Sie ein transparentes PNG-Logo in WebP, um die leeren Ecken beizubehalten. Vergleichen Sie es vor einem dunklen Hintergrund.",
+      "faq": [
+        [
+          "Warum verliert ein JPEG an Transparenz?",
+          "JPEG hat keinen Alphakanal. Wählen Sie PNG oder WebP für Grafiken, die sich in verschiedene Hintergründe einfügen müssen."
+        ]
+      ],
+      "queries": [
+        "Konvertieren Sie PNG in WebP",
+        "Batch-Bildkonverter",
+        "PNG und JPEG konvertieren"
+      ]
+    },
+    "compress": {
+      "title": "Bildkompressor für JPEG, WebP und PNG",
+      "description": "Verkleinern Sie Bilder über Qualität und Abmessungen. Vergleichen Sie die Dateigrößen vor und nach der Komprimierung direkt im Browser.",
+      "h1": "Bildkomprimierung",
+      "guide": "Wählen Sie die Dateien und ein Ausgabeformat aus. Legen Sie bei Bedarf maximale Abmessungen fest und vergleichen Sie dann die angegebenen Größen.",
+      "example": "Für ein 4000-Pixel-Foto in einem 1200-Pixel-Artikel begrenzen Sie die Breite auf 1200 Pixel. Überprüfen Sie feine Details, bevor Sie die Qualität weiter reduzieren.",
+      "faq": [
+        [
+          "Warum wurde die Datei größer?",
+          "Ein Quellbild ist möglicherweise bereits komprimiert. Durch das Ändern von Formaten oder das Speichern eines Fotos als verlustfreies PNG kann sich die Größe erhöhen."
+        ]
+      ],
+      "queries": [
+        "Fotogröße reduzieren",
+        "JPEG online komprimieren"
+      ]
+    },
+    "password": {
+      "title": "Zufälliger Passwortgenerator mit Längenkontrolle",
+      "description": "Erzeugen Sie mehrere Passwörter auf Ihrem Gerät. Wählen Sie Länge und Zeichengruppen und schließen Sie leicht verwechselbare Zeichen aus.",
+      "h1": "Passwortgenerator",
+      "guide": "Länge und Menge einstellen. Wählen Sie die Zeichen aus, die Ihr Dienst akzeptiert, generieren Sie die Passwörter und speichern Sie sie in einem Passwort-Manager.",
+      "example": "Generieren Sie für zwei Konten zwei verschiedene 20-stellige Passwörter. Kopieren Sie für jedes Konto ein separates Ergebnis.",
+      "faq": [
+        [
+          "Wann sollte ich ähnliche Charaktere ausschließen?",
+          "Dies hilft beim Eingeben eines Passworts auf Papier. Dadurch wird auch der Zeichensatz eingeschränkt. Erwägen Sie daher, die Länge zu erhöhen."
+        ]
+      ],
+      "queries": [
+        "Generieren Sie sichere Passwörter",
+        "Passwörter ohne ähnliche Zeichen"
+      ]
+    },
+    "json": {
+      "title": "JSON-Formatierer, Validator und Minifier",
+      "description": "JSON einrücken, auf Syntaxfehler prüfen oder kompakt speichern. Fügen Sie Text ein oder öffnen Sie eine Datei direkt im Browser.",
+      "h1": "JSON-Formatierer",
+      "guide": "Fügen Sie die Quelle ein, wählen Sie die Einrückung aus und führen Sie die Validierung durch. Formatieren Sie das Dokument zur Überprüfung oder verkleinern Sie es vor dem Kopieren.",
+      "example": "Formatieren Sie eine API-Antwort mit zwei Leerzeichen, um zu sehen, welche Felder zu den einzelnen verschachtelten Objekten gehören.",
+      "faq": [
+        [
+          "Warum verursacht ein abschließendes Komma einen Fehler?",
+          "JSON erlaubt kein Komma nach dem letzten Array-Element oder der letzten Objekteigenschaft. Entfernen Sie es und validieren Sie es erneut."
+        ]
+      ],
+      "queries": [
+        "JSON online validieren",
+        "JSON minimieren"
+      ]
+    },
+    "subnet": {
+      "title": "Subnetzrechner für IPv4 und IPv6 CIDR",
+      "description": "Berechnen Sie Netzadresse, Maske, Hostbereich und Anzahl der Adressen für IPv4 oder IPv6. Geben Sie die Adresse mit CIDR-Präfix ein.",
+      "h1": "Subnetzrechner",
+      "guide": "Geben Sie eine Adresse gefolgt von einem Schrägstrich und der Präfixlänge ein. Vergleichen Sie die Netzwerkgrenze mit dem Hostbereich.",
+      "example": "Für 192.168.1.10/24 ist das Netzwerk 192.168.1.0. Es gibt 256 Adressen und 254 gewöhnliche Hostadressen.",
+      "faq": [
+        [
+          "Warum fehlen zwei IPv4-Adressen?",
+          "In einem herkömmlichen IPv4-Subnetz identifiziert die erste Adresse das Netzwerk und die letzte dient der Übertragung. Die Regeln unterscheiden sich für /31 und /32."
+        ]
+      ],
+      "queries": [
+        "Subnetzmaske berechnen",
+        "IPv6-Adressbereich"
+      ]
+    },
+    "dns": {
+      "title": "DNS-Suche nach A-, AAAA-, TXT-, MX- und PTR-Einträgen",
+      "description": "Fragen Sie DNS-Einträge einer Domain oder den PTR-Eintrag einer IP-Adresse ab. Vergleichen Sie IPv4 und IPv6 und kopieren Sie die Tabelle.",
+      "h1": "DNS-Abfrage",
+      "guide": "Wählen Sie einen Datensatztyp und geben Sie eine Domäne ein. Für eine Reverse-Suche wählen Sie PTR und geben Sie eine IP-Adresse ein.",
+      "example": "Überprüfen Sie A und AAAA getrennt für denselben Host. Eine A-Antwort allein ergibt ein IPv4-Ziel, aber kein IPv6-Ziel.",
+      "faq": [
+        [
+          "Warum können zwei Resolver unterschiedlicher Meinung sein?",
+          "Zwischengespeicherte Antworten können nach einem DNS-Update zu unterschiedlichen Zeiten ablaufen. Vergleichen Sie den Datensatztyp, den Hostnamen und die verbleibende Cache-Lebensdauer."
+        ]
+      ],
+      "queries": [
+        "Überprüfen Sie die DNS-Einträge",
+        "Reverse-DNS-Suche"
+      ]
+    },
+    "ssl": {
+      "title": "SSL-Zertifikatprüfer für öffentliche HTTPS-Sites",
+      "description": "Prüfen Sie das TLS-Zertifikat an Port 443. Vergleichen Sie Gültigkeitsdauer und Hostnamen und lesen Sie das Ergebnis der Vertrauensprüfung.",
+      "h1": "SSL-Zertifikatsprüfung",
+      "guide": "Geben Sie einen öffentlichen Hostnamen ohne Pfad oder Port ein. Führen Sie die Prüfung durch und überprüfen Sie jedes Ergebnis separat.",
+      "example": "Überprüfen Sie die Hauptdomäne und ihre WWW-Adresse separat. Sie können sogar auf demselben Host unterschiedliche Zertifikate bereitstellen.",
+      "faq": [
+        [
+          "Kann ein gültiges Zertifikat die Namensprüfung nicht bestehen?",
+          "Ja. Ein Zertifikat kann innerhalb seiner Gültigkeitsdauer liegen, der angeforderte Hostname jedoch nicht in der Liste der abgedeckten Namen enthalten sein."
+        ]
+      ],
+      "queries": [
+        "SSL-Ablauf prüfen",
+        "TLS-Zertifikatdomänenübereinstimmung"
+      ]
+    },
+    "speedtest": {
+      "title": "Internet-Speedtest für Download, Upload und Ping",
+      "description": "Messen Sie Download, Upload, Ping und Jitter zum Kelvorian-Server. Vergleichen Sie die Ergebnisse über WLAN, Netzwerkkabel oder VPN.",
+      "h1": "Internet-Speedtest",
+      "guide": "Andere Übertragungen anhalten und den Test starten. Wiederholen Sie den Vorgang auf demselben Gerät in der Nähe des Routers und über Ethernet. Ändern Sie jeweils nur einen Faktor.",
+      "example": "Download misst den eingehenden Datenverkehr und Upload misst den ausgehenden Datenverkehr. Teilen Sie Mbit/s durch acht, um MB/s zu erhalten. Ein Download von 80 Mbit/s entspricht 10 MB/s vor Overhead.",
+      "faq": [
+        [
+          "Was bedeuten hier Ping und Jitter?",
+          "Ping ist der Median von fünf HTTP-Antwortzeiten nach einer Aufwärmphase. Jitter ist die durchschnittliche absolute Änderung zwischen aufeinanderfolgenden Zeitpunkten. Hoher Jitter bedeutet weniger konsistente Verzögerung."
+        ],
+        [
+          "Warum ändert sich die Geschwindigkeit bei WLAN oder einem VPN?",
+          "Funkstörungen und Entfernung wirken sich auf WLAN aus. Ein VPN ändert die Route und erhöht den Overhead. Dieser kurze Browsertest verwendet zwei Streams zu einem Server und unterschätzt möglicherweise sehr schnelle Leitungen. Es misst die aktuelle Route, nicht jedes Ziel."
+        ]
+      ],
+      "queries": [
+        "Internetgeschwindigkeit prüfen",
+        "WLAN-Geschwindigkeitstest"
+      ]
+    },
+    "ip": {
+      "title": "Wie lautet meine IP-Adresse? IPv4 und IPv6",
+      "description": "Welche öffentliche IP-Adresse sieht die Website? Prüfen Sie IPv4 und IPv6 einzeln und vergleichen Sie Ihre Adresse mit und ohne VPN.",
+      "h1": "Wie lautet meine IP-Adresse?",
+      "guide": "Die Seite zeigt die aktuelle Adresse an. Prüfen Sie beide IP-Versionen über ipify und kopieren Sie die gewünschte Adresse.",
+      "example": "Ein Gerät hat möglicherweise 192.168.1.20 zu Hause, während Websites die öffentliche Adresse des Routers oder VPN-Ausgangs sehen. Mehrere Geräte können es gemeinsam nutzen.",
+      "faq": [
+        [
+          "Kann eine IP meinen genauen Standort verraten?",
+          "Nein. Eine Standortdatenbank kann auf einen Anbieter oder VPN-Gateway in einer anderen Stadt verweisen. Dieses Tool meldet die Adresse und ermittelt nicht Ihren physischen Standort."
+        ],
+        [
+          "Warum zeigt der Scheck nur eine Adresse?",
+          "IPv4 verwendet 32 ​​Bit und IPv6 128. Jede Version benötigt eine funktionierende Route zum Testdienst. Ein VPN darf nur eine Version enthalten. Eine fehlgeschlagene Anfrage kann auch bedeuten, dass der Dienst nicht erreichbar ist."
+        ]
+      ],
+      "queries": [
+        "meine öffentliche IP",
+        "Überprüfen Sie meine IP-Adresse"
+      ]
+    },
+    "random": {
+      "title": "Zufallszahlen mit und ohne Wiederholung",
+      "description": "Ziehen Sie ganze Zahlen zwischen zwei Grenzen. Wählen Sie die Anzahl, vermeiden Sie doppelte Werte und sortieren Sie die Liste bei Bedarf.",
+      "h1": "Zufallszahlengenerator",
+      "guide": "Geben Sie das Minimum, das Maximum und die Menge ein. Wählen Sie aus, ob Wiederholungen zulässig sind, und erstellen Sie die Liste.",
+      "example": "Um fünf verschiedene Tickets von 1 bis 50 zu ziehen, geben Sie diese Limits ein, legen Sie die Anzahl auf fünf fest und aktivieren Sie eindeutige Werte.",
+      "faq": [
+        [
+          "Warum kann ich nur elf eindeutige Werte von 10 bis 20 erhalten?",
+          "Beide Enden zählen. Die Anzahl der verfügbaren Ganzzahlen entspricht dem Maximum minus dem Minimum plus eins."
+        ]
+      ],
+      "queries": [
+        "Zufallszahlenauswahl",
+        "einzigartige Zufallszahlen"
+      ]
+    },
+    "xray-config": {
+      "h1": "Xray-JSON-Konfigurationsgenerator",
+      "guide": "Wählen Sie den Server-, Client- oder Paarmodus. Legen Sie Protokoll, Transport und Sicherheit fest, generieren oder importieren Sie dann JSON und überprüfen Sie es vor dem Export.",
+      "example": "Vergleichen Sie für ein VLESS-Paar den Client-Zielport mit dem Server-Listening-Port. Korrigieren Sie eventuelle Abweichungen, bevor Sie die Dateien testen.",
+      "queries": [
+        "Xray JSON-Editor",
+        "Remnawave-Konfigurationsprofil"
+      ]
+    },
+    "watermark": {
+      "title": "Wasserzeichen als Text oder Logo ins Foto einfügen",
+      "description": "Versehen Sie ein Foto mit Text oder einem Logo. Passen Sie Größe, Position und Deckkraft an und speichern Sie das Bild als PNG, JPEG oder WebP.",
+      "h1": "Wasserzeichen",
+      "guide": "Öffnen Sie das Foto, wählen Sie Text oder ein Bild aus und legen Sie Position und Deckkraft fest. Überprüfen Sie die Vorschau und speichern Sie eine Kopie.",
+      "example": "Versuchen Sie es mit einem Logo mit 30 % Deckkraft unten rechts. Schauen Sie sich vor dem Speichern sowohl die hellen als auch die dunklen Teile des Bildes an.",
+      "faq": [
+        [
+          "Kann ich die Markierung nach dem Export bearbeiten?",
+          "Die Markierung wird Teil der Ausgabepixel. Behalten Sie die Originaldatei, wenn Sie sie später verschieben oder ersetzen möchten."
+        ]
+      ],
+      "queries": [
+        "Logo zum Foto hinzufügen",
+        "Wasserzeichenbilder online"
+      ]
+    },
+    "image-blur": {
+      "title": "Einen Teil eines Bildes im Browser unscharf machen",
+      "description": "Zeichnen Sie einen rechteckigen Bildbereich weich. Stellen Sie die Stärke ein und speichern Sie das bearbeitete Foto als PNG, JPEG oder WebP.",
+      "h1": "Bild weichzeichnen",
+      "guide": "Wählen Sie ein Foto aus und markieren Sie den Bereich in der Vorschau oder geben Sie dessen Position und Größe in Prozent ein. Stellen Sie die Stärke der Unschärfe ein.",
+      "example": "Wählen Sie auf einem Porträt ein ablenkendes Zeichen aus und versuchen Sie es mit einer 15-Pixel-Unschärfe. Nur der ausgewählte Bereich sollte Details verlieren.",
+      "faq": [
+        [
+          "Ist die Unschärfe für vertraulichen Text ausreichend?",
+          "Buchstaben sind möglicherweise noch erkennbar. Entfernen Sie vertrauliche Informationen vollständig, bevor Sie ein Dokument veröffentlichen."
+        ]
+      ],
+      "queries": [
+        "Einen Bereich eines Fotos verwischen",
+        "Bildunschärfe-Tool"
+      ]
+    },
+    "image-rotate": {
+      "title": "Bilder horizontal oder vertikal drehen und spiegeln",
+      "description": "Drehen Sie ein Bild um den gewünschten Winkel oder spiegeln Sie es horizontal oder vertikal. Speichern Sie eine Kopie direkt im Browser.",
+      "h1": "Bilder drehen und spiegeln",
+      "guide": "Wählen Sie das Bild aus, geben Sie den Winkel in Grad ein und aktivieren Sie die gewünschte Spiegelrichtung. Überprüfen Sie die exportierte Ausrichtung.",
+      "example": "Für ein seitliches Foto versuchen Sie es mit 90°. Wenden Sie für ein gespiegeltes Selfie einen horizontalen Spiegel an und überprüfen Sie etwaige Beschriftungen.",
+      "faq": [
+        [
+          "Wie unterscheidet sich ein Flip von einer Rotation?",
+          "Ein horizontaler Flip vertauscht links und rechts. Bei einer Drehung um 180° werden links und rechts sowie oben und unten vertauscht."
+        ]
+      ],
+      "queries": [
+        "Foto online drehen",
+        "ein Bild spiegeln"
+      ]
+    },
+    "svg-to-png": {
+      "title": "SVG in PNG mit eigener Bildgröße umwandeln",
+      "description": "Wandeln Sie eine SVG-Grafik in ein transparentes PNG um. Legen Sie Breite, Höhe und Skalierung für Symbole oder Bildschirmgrafiken fest.",
+      "h1": "SVG zu PNG",
+      "guide": "Wählen Sie ein lokales SVG, legen Sie eine Breite fest und lassen Sie die Höhe auf Null, um die ursprünglichen Proportionen zu verwenden. Wählen Sie den Maßstab und exportieren Sie ihn.",
+      "example": "Bei einer Breite von 128 und einer Skalierung von 2 ist das PNG 256 Pixel breit. Verwenden Sie es für eine Anzeige mit hoher Dichte.",
+      "faq": [
+        [
+          "Warum fehlen einige Teile der Zeichnung?",
+          "Externe Ressourcen, Skripte und eingebettetes HTML werden entfernt. Überprüfen Sie, ob die Zeichnung die benötigten Formen enthält."
+        ]
+      ],
+      "queries": [
+        "SVG in PNG konvertieren",
+        "transparentes PNG von SVG"
+      ]
+    },
+    "collage": {
+      "title": "Fotocollage-Ersteller mit anpassbarem Raster",
+      "description": "Ordnen Sie bis zu 16 Bilder in einem Raster an. Wählen Sie Spaltenzahl, Zellgröße, Abstand und Hintergrundfarbe für Ihre Fotocollage.",
+      "h1": "Fotocollage",
+      "guide": "Wählen Sie die Bilder gemeinsam aus. Wählen Sie aus, wie viele in jede Zeile passen, und legen Sie eine gemeinsame Zellengröße, einen gemeinsamen Hintergrund und einen gemeinsamen Abstand fest.",
+      "example": "Vier Fotos in zwei Spalten mit 400 × 300 Pixel großen Zellen und null Lücken ergeben eine 800 × 600 Pixel große Collage.",
+      "faq": [
+        [
+          "Warum befinden sich neben einem Foto leere Streifen?",
+          "Jedes Bild wird so skaliert, dass es passt, ohne es zu beschneiden. Bei einem anderen Seitenverhältnis bleibt der Hintergrund in der Zelle sichtbar."
+        ]
+      ],
+      "queries": [
+        "Erstellen Sie ein Fotoraster",
+        "Fotos online kombinieren"
+      ]
+    },
+    "gradient": {
+      "title": "CSS-Farbverlauf erstellen – linear und radial",
+      "description": "Erstellen Sie lineare oder radiale CSS-Farbverläufe. Wählen Sie Farben und Positionen, prüfen Sie die Vorschau und kopieren Sie den Code.",
+      "h1": "CSS-Farbverlauf erstellen",
+      "guide": "Geben Sie eine Farbe und Position pro Zeile ein. Verwenden Sie einen Hexadezimalwert, gefolgt von einer Zahl zwischen 0 und 100. Wählen Sie einen Modus und überprüfen Sie die Vorschau.",
+      "example": "Probieren Sie #111111 0 und #D5B76A 100 auf separaten Leitungen im 90°-Winkel aus. Der Hintergrund wechselt von dunkelgrau links zu goldfarben rechts.",
+      "faq": [
+        [
+          "Wie erstelle ich eine scharfe Grenze?",
+          "Geben Sie zwei verschiedenen Farben die gleiche Position. Der Übergang an diesem Punkt wird zu einer harten Kante."
+        ]
+      ],
+      "queries": [
+        "Linearer Gradientengenerator",
+        "Radialer CSS-Hintergrund"
+      ]
+    },
+    "pixelate": {
+      "title": "Pixelieren Sie einen ausgewählten Bereich eines Fotos",
+      "description": "Verpixeln Sie einen Teil des Fotos. Markieren Sie den Bereich, wählen Sie die Blockgröße und speichern Sie das Bild ohne Upload.",
+      "h1": "Bild verpixeln",
+      "guide": "Markieren Sie ein Rechteck auf dem Bild. Legen Sie die Blockgröße in Pixel fest und prüfen Sie den verarbeiteten Bereich in voller Größe.",
+      "example": "Versuchen Sie es mit 12-Pixel-Blöcken auf einem kleinen Hintergrunddetail. Erhöhen Sie die Größe, um mehr Details durch eine einzelne Farbe zu ersetzen.",
+      "faq": [
+        [
+          "Kann ich mich bei der Schwärzung auf Pixelierung verlassen?",
+          "Ein Mosaik kann Muster erkennbar hinterlassen. Löschen Sie privaten Text oder schneiden Sie das Bild zu, bevor Sie vertrauliches Material teilen."
+        ]
+      ],
+      "queries": [
+        "Mosaik-Fotoeffekt",
+        "Teil eines Bildes verpixeln"
+      ]
+    },
+    "qr-reader": {
+      "title": "Lesen Sie einen QR-Code aus einem Bild oder Screenshot",
+      "description": "Dekodieren Sie einen QR-Code aus einem Bild auf Ihrem Gerät. Überprüfen und kopieren Sie den Text oder die URL, ohne das Ziel automatisch zu öffnen.",
+      "h1": "QR-Code-Leser",
+      "guide": "Laden Sie einen scharfen Screenshot oder ein Foto hoch, das den gesamten Code enthält. Lesen Sie den Text und überprüfen Sie das Ziel, bevor Sie einem Link folgen.",
+      "example": "Lesen Sie einen Screenshot eines Zahlungscodes und vergleichen Sie das angezeigte Ziel mit dem erwarteten, bevor Sie fortfahren.",
+      "faq": [
+        [
+          "Warum findet der Leser keinen Code?",
+          "Durch Beschneiden des Randes, starke Komprimierung oder Spiegelungen kann das Raster verzerrt werden. Versuchen Sie es mit einem größeren Bild, bei dem der gesamte Rand sichtbar ist."
+        ]
+      ],
+      "queries": [
+        "QR vom Foto scannen",
+        "QR-Code online dekodieren"
+      ]
+    },
+    "remove-background": {
+      "title": "Hintergrund eines Fotos im Browser entfernen",
+      "description": "Wählen Sie das Motiv per Klick aus und entfernen Sie den Hintergrund mit einem lokalen Modell. Prüfen Sie die Kanten und speichern Sie das Bild.",
+      "h1": "Hintergrund entfernen",
+      "guide": "Wählen Sie ein Bild mit bis zu zwei Megapixeln aus und klicken Sie in das Motiv. Beginnen Sie mit der Verarbeitung und warten Sie, bis das Modell bei der ersten Verwendung geladen wird.",
+      "example": "Klicken Sie für ein Produktfoto auf die Mitte des Produkts, entfernt vom Schatten. Versuchen Sie es mit einem anderen Punkt, wenn der Schatten erhalten bleibt.",
+      "faq": [
+        [
+          "Warum sind die Kanten uneben?",
+          "Feine Haare, Spiegelungen und ähnliche Farben erschweren die Trennung. Ein Bild mit stärkerem Kontrast ergibt oft klarere Kanten."
+        ]
+      ],
+      "queries": [
+        "Transparenter Fotohintergrund",
+        "Hintergrund online entfernen"
+      ]
+    },
+    "pdf-watermark": {
+      "title": "Text oder Logo als Wasserzeichen in PDFs einfügen",
+      "description": "Markieren Sie PDF-Seiten mit Text oder einem PNG-Logo. Passen Sie Position und Transparenz an und wählen Sie den gewünschten Seitenbereich.",
+      "h1": "PDF-Wasserzeichen",
+      "guide": "Öffnen Sie eine PDF-Datei, wählen Sie die Markierung und ihre Position aus. Geben Sie einen Seitenbereich ein oder lassen Sie das Feld leer, um jede Seite zu markieren.",
+      "example": "Um einen Entwurf zu markieren, ohne das Cover zu berühren, verwenden Sie die Seiten 2–5 in einer fünfseitigen Datei. Die Abdeckung bleibt klar.",
+      "faq": [
+        [
+          "Bleibt eine bestehende digitale Signatur gültig?",
+          "Durch die Bearbeitung des Dokuments kann eine Signatur ungültig werden. Bewahren Sie das unterschriebene Original auf und verwenden Sie eine separate Kopie zur Durchsicht."
+        ]
+      ],
+      "queries": [
+        "Wasserzeichen-PDF online",
+        "Logo zum PDF hinzufügen"
+      ]
+    },
+    "pdf-numbering": {
+      "title": "PDF-Seiten ab einer eigenen Startnummer nummerieren",
+      "description": "Nummerieren Sie PDF-Seiten ab einer eigenen Startzahl. Wählen Sie den Seitenbereich, die Position, Schriftgröße und das Zahlenformat.",
+      "h1": "PDF-Seitennummerierung",
+      "guide": "Wählen Sie ein PDF und die zu nummerierenden Seiten aus. Platzieren Sie {n} an der Stelle, an der die Zahl in Ihrem Muster erscheinen soll, und legen Sie dann den Startwert fest.",
+      "example": "Für die Seiten 2–4 und die Anfangsnummer 1 lauten die drei Beschriftungen 1, 2 und 3. Die erste Seite hat keine Beschriftung.",
+      "faq": [
+        [
+          "Warum wird derselbe Text wiederholt?",
+          "Der Zähler ersetzt nur {n}. Bei einem Muster ohne diesen Platzhalter wird auf jeder ausgewählten Seite das gleiche Etikett gedruckt."
+        ]
+      ],
+      "queries": [
+        "Anzahl PDF-Seiten",
+        "Nummerierung nach Umschlag beginnen"
+      ]
+    },
+    "pdf-reorder": {
+      "title": "Reihenfolge der PDF-Seiten ändern und speichern",
+      "description": "Ändern Sie die Reihenfolge der PDF-Seiten per Miniaturansicht oder Nummernliste. Prüfen Sie die Anordnung und speichern Sie eine Kopie.",
+      "h1": "PDF-Seiten neu anordnen",
+      "guide": "Öffnen Sie die Datei und verschieben Sie die Miniaturansichten nach oben oder unten. Alternativ geben Sie alle Seitenzahlen in der gewünschten Reihenfolge, durch Kommas getrennt, ein.",
+      "example": "Geben Sie in einer dreiseitigen Datei 3,1,2 ein, um die letzte Seite nach vorne zu verschieben, während die anderen beiden in der richtigen Reihenfolge bleiben.",
+      "faq": [
+        [
+          "Kann ich eine Seite weglassen?",
+          "Die Liste muss jede Originalseite umfassen. Verwenden Sie jede Seitenzahl einmal, um die vollständige neue Reihenfolge zu beschreiben."
+        ]
+      ],
+      "queries": [
+        "PDF-Seiten neu anordnen",
+        "Seiten in PDF verschieben"
+      ]
+    },
+    "pdf-to-text": {
+      "title": "Text aus PDF-Dateien und Einzelseiten extrahieren",
+      "description": "Kopieren Sie die vorhandene Textebene einer PDF-Datei in einfachen Text. Extrahieren Sie einen Seitenbereich im Browser, ohne das Dokument an einen Server zu senden.",
+      "h1": "PDF zu Text",
+      "guide": "Wählen Sie ein PDF aus und geben Sie die zu lesenden Seiten ein. Führen Sie die Extraktion durch und vergleichen Sie die Ausgabe mit dem Originallayout.",
+      "example": "Für einen Bericht extrahieren Sie mit 2-4,7 drei Seiten und den Anhang auf Seite sieben. Überprüfen Sie die Lesereihenfolge der Spalten.",
+      "faq": [
+        [
+          "Warum ist das Ergebnis bei einem Scan leer?",
+          "Eine gescannte Seite kann nur ein Bild sein. Exportieren Sie diese Seite als Bild und verwenden Sie OCR, um die Zeichen zu erkennen."
+        ]
+      ],
+      "queries": [
+        "PDF-zu-Text-Konverter",
+        "Text aus PDF kopieren"
+      ]
+    },
+    "pdf-sign": {
+      "title": "Sichtbare Unterschrift in eine PDF-Datei einfügen",
+      "description": "Zeichnen Sie eine Unterschrift oder wählen Sie ein PNG. Platzieren Sie die Grafik auf einer PDF-Seite und speichern Sie eine Kopie.",
+      "h1": "Sichtbare PDF-Unterschrift",
+      "guide": "Wählen Sie die Seite, zeichnen oder wählen Sie die Signatur aus und legen Sie den horizontalen und vertikalen Versatz fest. Behalten Sie das gesamte Bild innerhalb der Seite.",
+      "example": "Für eine Signaturlinie am unteren Rand versuchen Sie X bei 60 %, Y bei 80 % und Breite bei 20 %. Überprüfen Sie die exportierte Seite auf Ausrichtung.",
+      "faq": [
+        [
+          "Wird dadurch die Identität des Unterzeichners überprüft?",
+          "Das Ergebnis enthält ein sichtbares Bild. Es gibt keinen kryptografischen Identitätsnachweis oder Schutz vor späteren Änderungen."
+        ]
+      ],
+      "queries": [
+        "Signatur auf PDF zeichnen",
+        "PNG-Signatur einfügen"
+      ]
+    },
+    "ocr": {
+      "title": "Bild zu Text mit OCR in Ihrem Browser",
+      "description": "Erkennen Sie gedruckten Text in einem Foto oder Screenshot. Wählen Sie die Sprache, prüfen Sie das Ergebnis und kopieren Sie den Text.",
+      "h1": "Texterkennung im Bild",
+      "guide": "Fügen Sie ein klares Bild hinzu und wählen Sie die Sprache des gedruckten Materials aus. Beim ersten Durchlauf werden die Erkennungs-Engine und die Sprachdaten heruntergeladen.",
+      "example": "Bei einer Quittung schneiden Sie den Beleg auf den gedruckten Bereich zu und halten die Linien horizontal. Vergleichen Sie Summen und Dezimalstellen mit dem Foto.",
+      "faq": [
+        [
+          "Warum werden Buchstaben und Zahlen verwechselt?",
+          "Kleine Zeichen, Schatten und die falsche Sprache können Fehler verursachen. Versuchen Sie es mit einem schärferen Bild und gleichmäßiger Beleuchtung."
+        ]
+      ],
+      "queries": [
+        "Text aus Bild extrahieren",
+        "Foto-zu-Text-Konverter"
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV-zu-JSON-Konverter mit Spaltenüberschriften",
+      "description": "Konvertieren Sie CSV-Zeilen in Ihrem Browser in ein JSON-Array. Wählen Sie das Trennzeichen und entscheiden Sie, ob die erste Zeile Eigenschaftsnamen enthält.",
+      "h1": "CSV zu JSON",
+      "guide": "Fügen Sie eine Tabelle ein oder importieren Sie eine CSV-Datei. Passen Sie das Trennzeichen an die Quelle an und aktivieren Sie Kopfzeilen, wenn die erste Zeile die Spalten benennt.",
+      "example": "Ein Header city,id gefolgt von Rome,007 erzeugt ein Objekt mit zwei Zeichenfolgewerten. Die führenden Nullen bleiben erhalten.",
+      "faq": [
+        [
+          "Warum müssen Header eindeutig sein?",
+          "Jede Spalte wird zu einer Eigenschaft desselben Objekts. Benennen Sie doppelte oder leere Header vor dem Konvertieren um."
+        ]
+      ],
+      "queries": [
+        "CSV in JSON-Array konvertieren",
+        "CSV-Datei zu JSON"
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON-zu-CSV-Konverter für Arrays von Objekten",
+      "description": "Wandeln Sie ein JSON-Array in eine CSV-Tabelle um. Wählen Sie Spalten und Trennzeichen und teilen Sie verschachtelte Objekte bei Bedarf auf.",
+      "h1": "JSON zu CSV",
+      "guide": "Ein Array von Objekten einfügen. Wählen Sie vor dem Export das Trennzeichen, die Spaltennamen und die Behandlung verschachtelter Daten.",
+      "example": "Reduzieren Sie einen Kundendatensatz mit einem Adressobjekt. Die Stadt darin wird zu einer Säule wie address.city.",
+      "faq": [
+        [
+          "Warum beginnen manche Zellen mit einem Apostroph?",
+          "Der Formelschutz stellt Werte voran, die eine Tabellenkalkulation als Formeln interpretieren könnte. Überprüfen Sie diese Felder, bevor Sie die CSV-Datei woanders importieren."
+        ]
+      ],
+      "queries": [
+        "JSON in CSV konvertieren",
+        "JSON für eine Tabellenkalkulation reduzieren"
+      ]
+    },
+    "csv-editor": {
+      "title": "CSV-Datei online als Tabelle bearbeiten",
+      "description": "CSV-Dateien als Tabelle öffnen, Trennzeichen auswählen und Zellen bearbeiten. Speichern Sie die neue Datei mit optionalem Formelschutz.",
+      "h1": "CSV-Editor",
+      "guide": "Wählen Sie das richtige Trennzeichen, laden Sie die Daten in die Tabelle und bearbeiten Sie die Zellen. Exportieren und überprüfen Sie die neue Datei.",
+      "example": "Wenn jede Zeile in einer einzelnen Zelle erscheint, versuchen Sie es mit einem Semikolon anstelle eines Kommas. Die Spalten sollten unter ihren Überschriften ausgerichtet sein.",
+      "faq": [
+        [
+          "Wie groß darf das bearbeitbare Raster sein?",
+          "Der Editor zeigt bis zu 500 Zeilen und 50 Spalten an. Überprüfen Sie die Größe der Originaltabelle, bevor Sie die exportierte Kopie verwenden."
+        ]
+      ],
+      "queries": [
+        "Online-CSV-Editor",
+        "CSV-Zellen bearbeiten"
+      ]
+    },
+    "markdown": {
+      "title": "Markdown-Editor mit lokaler Vorschau",
+      "description": "Schreiben Sie Markdown, öffnen Sie ein lokales Dokument und zeigen Sie eine Vorschau der Überschriften, Listen und Hervorhebungen im Browser an.",
+      "h1": "Markdown-Editor",
+      "guide": "Geben Sie Markdown ein und generieren Sie die Vorschau. Vergleichen Sie Absatzumbrüche und Überschriftenebenen, bevor Sie die Quelle speichern.",
+      "example": "Beginnen Sie eine Zeile mit ##, gefolgt von einem Leerzeichen und einem Titel. Die Vorschau zeigt eine Überschrift der zweiten Ebene.",
+      "faq": [
+        [
+          "Warum fehlt ein externes Bild?",
+          "Die Vorschau blockiert externe Ressourcen und Skripte. Beim Export bleibt die Quelle erhalten. Überprüfen Sie sie daher, bevor Sie sie an anderer Stelle veröffentlichen."
+        ]
+      ],
+      "queries": [
+        "Markdown online ansehen",
+        "Bearbeiten Sie eine Markdown-Datei"
+      ]
+    },
+    "sql-formatter": {
+      "title": "SQL-Formatierer für PostgreSQL, MySQL und SQLite",
+      "description": "Formatieren Sie SQL-Abfragen mit einheitlichen Einzügen. Wählen Sie den SQL-Dialekt Ihrer Datenbank und prüfen Sie die Struktur ohne Ausführung.",
+      "h1": "SQL-Formatierer",
+      "guide": "Fügen Sie die Anweisung ein und wählen Sie den von Ihrer Datenbank verwendeten Dialekt aus. Legen Sie den Einzug fest und vergleichen Sie die formatierten Klauseln.",
+      "example": "Formatieren Sie eine Abfrage mit zwei Joins. Durch die Trennung der Bedingungen können Sie leichter erkennen, auf welche Tabelle sich jeder Join bezieht.",
+      "faq": [
+        [
+          "Beweist die Formatierung, dass eine Abfrage ausgeführt wird?",
+          "Der Formatierer hat keine Verbindung zu Ihrer Datenbank. Tabellennamen, Berechtigungen oder die Ergebnisse einer Abfrage können nicht überprüft werden."
+        ]
+      ],
+      "queries": [
+        "SQL online formatieren",
+        "SQL-Abfrageverschönerer"
+      ]
+    },
+    "css-formatter": {
+      "title": "CSS-Formatierer für lesbare Stylesheets",
+      "description": "Bringen Sie kompakte CSS-Regeln in eine lesbare Form. Prüfen Sie Selektoren und Eigenschaften und speichern Sie das formatierte Stylesheet.",
+      "h1": "CSS-Formatierer",
+      "guide": "Fügen Sie CSS ein oder öffnen Sie ein Stylesheet. Wählen Sie die Einrückung, formatieren Sie die Regeln und überprüfen Sie das Ergebnis, bevor Sie das Original ersetzen.",
+      "example": "Versuchen Sie es mit einer Regel mit Rand, Abstand und Farbe in einer Zeile. Die formatierte Ausgabe trennt die Deklarationen zum Vergleich.",
+      "faq": [
+        [
+          "Werden durch die Formatierung nicht verwendete Stile entfernt?",
+          "Der Formatierer verarbeitet nur das mitgelieferte CSS. Die Seiten, die diese Selektoren verwenden, werden nicht überprüft."
+        ]
+      ],
+      "queries": [
+        "CSS online verschönern",
+        "Format minimiertes CSS"
+      ]
+    },
+    "js-formatter": {
+      "title": "JavaScript-Formatierer für lesbaren Quellcode",
+      "description": "Formatieren Sie JavaScript-Dateien und Snippets mit konsistenter Einrückung neu. Der Browser analysiert die Quelle lokal, ohne das Skript auszuführen.",
+      "h1": "JavaScript-Formatierer",
+      "guide": "Fügen Sie JavaScript ein, wählen Sie die Einrückung und formatieren Sie den Code. Überprüfen Sie das Ergebnis oder korrigieren Sie alle gemeldeten Syntaxfehler.",
+      "example": "Formatieren Sie eine kompakte Funktion mit verschachtelten Bedingungen. Durch die Einrückung ist es einfacher, jeden Zweig seiner schließenden Klammer zuzuordnen.",
+      "faq": [
+        [
+          "Werden durch die Formatierung die ursprünglichen Variablennamen wiederhergestellt?",
+          "Durch die Minimierung können aussagekräftige Namen durch kurze ersetzt werden. Durch die Formatierung wird das Layout geändert, die ursprünglichen Namen können jedoch nicht wiederhergestellt werden."
+        ]
+      ],
+      "queries": [
+        "JavaScript verschönern",
+        "JS online formatieren"
+      ]
+    },
+    "yaml-to-json": {
+      "title": "YAML-zu-JSON-Konverter mit lokaler Analyse",
+      "description": "Konvertieren Sie YAML in eingerücktes JSON. Prüfen Sie Listen, Zuordnungen und einfache Werte lokal, ohne die Konfiguration hochzuladen.",
+      "h1": "YAML zu JSON",
+      "guide": "Fügen Sie ein YAML-Dokument ein, überprüfen Sie seine Einrückung und konvertieren Sie es. Überprüfen Sie vor dem Kopieren die Datentypen im JSON.",
+      "example": "Ein YAML-Eintrag wie active: true wird zu einer booleschen Eigenschaft. Geben Sie den Wert in YAML an, wenn Ihre Anwendung Text erwartet.",
+      "faq": [
+        [
+          "Warum werden Nachschlüssel abgelehnt?",
+          "Ein Objekt kann zwei verschiedene Werte nicht zuverlässig unter demselben Namen speichern. Machen Sie die Schlüssel eindeutig oder verwenden Sie eine Liste."
+        ]
+      ],
+      "queries": [
+        "YAML online in JSON konvertieren",
+        "YAML-Konfiguration für JSON"
+      ]
+    },
+    "css-shadow": {
+      "title": "CSS-Schattengenerator für Boxen und Text",
+      "description": "Erstellen Sie CSS-Schatten für Text und Boxen. Legen Sie Versatz, Farbe, Unschärfe und Ebenen fest und kopieren Sie den Code aus der Vorschau.",
+      "h1": "CSS-Schattengenerator",
+      "guide": "Wählen Sie einen Schattentyp. Geben Sie für jede Zeile horizontalen Versatz, vertikalen Versatz, Unschärfe, Ausbreitung und Hex-Farbe ein. Sehen Sie sich die Vorschau an.",
+      "example": "Probieren Sie 0 4 12 0 #80611F als Box aus. Der Schatten verschiebt sich ohne horizontalen Versatz um vier Pixel nach unten.",
+      "faq": [
+        [
+          "Warum hat die Ausbreitung keinen Einfluss auf den Text?",
+          "CSS-Textschatten verwenden Versätze, Unschärfe und Farbe. Der Spread-Wert und die Einfügungsoption gelten nur für Boxen."
+        ]
+      ],
+      "queries": [
+        "Box-Schattengenerator",
+        "CSS-Textschatten"
+      ]
+    },
+    "cron": {
+      "title": "Cron-Ausdrucksgenerator mit nächsten Laufzeiten",
+      "description": "Erstellen Sie einen Cron-Ausdruck mit fünf Feldern. Prüfen Sie die nächsten fünf Ausführungen in der Zeitzone Ihres Servers.",
+      "h1": "Cron-Generator",
+      "guide": "Geben Sie Minute, Stunde, Tag des Monats, Monat und Wochentag ein. Wählen Sie die von Ihrem Planer verwendete Zeitzone und generieren Sie den Ausdruck.",
+      "example": "Für einen täglichen Lauf um 09:30 Uhr geben Sie 30 9 * * * in die fünf Felder ein. Überprüfen Sie die Daten in der Vorschau.",
+      "faq": [
+        [
+          "Warum gibt es mehr Läufe als erwartet?",
+          "Wenn beide Tagesfelder eingeschränkt sind, löst eine Übereinstimmung in einem der Felder einen Lauf aus. Prüfen Sie, ob einer davon ein Platzhalter sein soll."
+        ]
+      ],
+      "queries": [
+        "Cron-Zeitplan-Builder",
+        "nächster Cron-Lauf"
+      ]
+    },
+    "gitignore": {
+      "title": ".gitignore-Datei aus Projektvorlagen erstellen",
+      "description": "Kombinieren Sie Vorlagen für Systeme, Editoren und Sprachen. Prüfen Sie die Muster und speichern Sie die .gitignore-Datei im Projekt.",
+      "h1": ".gitignore-Generator",
+      "guide": "Wählen Sie die Vorlagen aus, die zum Projekt und Ihrem Editor passen. Überprüfen Sie die generierten Muster, bevor Sie sie dem Repository hinzufügen.",
+      "example": "Die Auswahl von Node und Python umfasst node_modules/ und.venv/. Wiederholte Einträge erscheinen nur einmal.",
+      "faq": [
+        [
+          "Warum ist eine ignorierte Datei immer noch in Git sichtbar?",
+          "Ignorierungsregeln wirken sich auf nicht verfolgte Pfade aus. Bereits verfolgte Dateien bleiben Teil des Repositorys, bis Sie ihren Verfolgungsstatus ändern."
+        ]
+      ],
+      "queries": [
+        "Gitignore-Generator",
+        "Git ignoriert Vorlagen"
+      ]
+    },
+    "robots": {
+      "title": "Robots.txt-Generator für Crawler-Zugriffsregeln",
+      "description": "Erstellen Sie eine robots.txt-Datei mit einem Benutzeragenten, zulässigen und ausgeschlossenen Pfaden und einer Sitemap-URL.",
+      "h1": "robots.txt-Generator",
+      "guide": "Geben Sie den Crawler-Namen oder einen Platzhalter ein, listen Sie Pfade auf, die mit einem Schrägstrich beginnen, und fügen Sie die absolute Adresse der Sitemap hinzu.",
+      "example": "Verwenden Sie für alle Crawler * und platzieren Sie /tmp/ in den ausgeschlossenen Pfaden. Die Regel gilt für dieses Verzeichnis auf demselben Host.",
+      "faq": [
+        [
+          "Schützt eine Crawl-Regel private Daten?",
+          "Nein. Eine Robots-Datei ist öffentlich und freiwillig. Verwenden Sie die Authentifizierung, um den Zugriff auf private Ressourcen einzuschränken."
+        ]
+      ],
+      "queries": [
+        "robots.txt erstellen",
+        "Sitemap-Anweisung für robots.txt"
+      ]
+    },
+    "meta-tags": {
+      "title": "Meta-Tag-Generator für SEO und Open Graph",
+      "description": "Erstellen Sie HTML für Titel, Beschreibung, Canonical und die Vorschau in sozialen Medien. Prüfen Sie die Angaben und kopieren Sie die Tags.",
+      "h1": "Meta-Tag-Generator",
+      "guide": "Geben Sie den Seitentitel, die Beschreibung und die bevorzugte URL ein. Fügen Sie bei Bedarf eine öffentliche Bild-URL hinzu und überprüfen Sie dann die generierten Tags.",
+      "example": "Verwenden Sie für einen übersetzten Artikel die eigene URL dieser Übersetzung. Überprüfen Sie, ob die kanonische und die soziale URL auf dieselbe Seite verweisen.",
+      "faq": [
+        [
+          "Sollte ich ein zweites Canonical-Tag hinzufügen?",
+          "Behalten Sie einen klaren kanonischen Link bei. Wenn Ihre Vorlage bereits eine Vorlage bereitstellt, aktualisieren Sie sie, anstatt ein Duplikat anzuhängen."
+        ]
+      ],
+      "queries": [
+        "Open Graph erstellen",
+        "Kanonischer Tag-Generator"
+      ]
+    },
+    "csp": {
+      "title": "Header-Generator für Inhaltssicherheitsrichtlinien",
+      "description": "Erstellen Sie einen CSP-Header für Skripte, Bilder, Stile und Verbindungen. Überprüfen Sie die Quellliste für jede Anweisung, bevor Sie die Richtlinie bereitstellen.",
+      "h1": "CSP-Generator",
+      "guide": "Listen Sie die Ursprünge auf, die jeder Ressourcentyp benötigt. Generieren Sie den Header und testen Sie ihn im Nur-Bericht-Modus auf der gewünschten Site.",
+      "example": "Eine Seite, die Bilder von der eigenen Domain und einem Medienhost lädt, benötigt beide Quellen in der Bildanweisung.",
+      "faq": [
+        [
+          "Verändert die Generierung des Headers meine Website?",
+          "Das Ergebnis ist ein Entwurf. Ihr Server muss die Richtlinie senden und Sie sollten vor der Durchsetzung Berichte über blockierte Ressourcen überprüfen."
+        ]
+      ],
+      "queries": [
+        "CSP-Generator",
+        "Builder für Inhaltssicherheitsrichtlinien"
+      ]
+    },
+    "htpasswd": {
+      "title": "htpasswd-Eintrag mit bcrypt erstellen",
+      "description": "Erstellen Sie lokal einen htpasswd-Eintrag mit Benutzername und bcrypt-Hash. Wählen Sie den Kostenfaktor und kopieren Sie die fertige Zeile.",
+      "h1": "htpasswd-Generator",
+      "guide": "Geben Sie einen Benutzernamen ohne Doppelpunkt und ein Passwort von bis zu 72 UTF-8 Bytes ein. Wählen Sie einen Preis und generieren Sie die Zeile. Die Eingabe ist sichtbar.",
+      "example": "Geben Sie für ein Staging-Konto seinen Namen und ein eindeutiges Passwort ein. Die Ausgabe enthält den Namen, einen Doppelpunkt und einen bcrypt-Hash.",
+      "faq": [
+        [
+          "Warum ändert sich der Hash bei jedem Lauf?",
+          "Ein neuer Salt ändert die Ausgabe auch für dasselbe Passwort. Halten Sie den generierten Eintrag privat."
+        ]
+      ],
+      "queries": [
+        "bcrypt htpasswd-Generator",
+        "htpasswd-Eintrag erstellen"
+      ]
+    },
+    "nginx-generator": {
+      "title": "Nginx-Konfigurationsgenerator für HTTPS-Sites",
+      "description": "Erstellen Sie eine Nginx-Konfiguration für statische Seiten, Reverse Proxy oder HTTPS-Weiterleitung. Prüfen Sie Pfade und Zertifikate.",
+      "h1": "Nginx-Generator",
+      "guide": "Wählen Sie eine Vorlage, geben Sie die Domäne ein und geben Sie die erforderlichen Pfade oder Upstream-Adressen an. Validieren Sie die gespeicherte Konfiguration mit nginx -t.",
+      "example": "Wählen Sie für eine lokale App auf Port 3000 Reverse Proxy und stellen Sie den Upstream auf http://127.0.0.1:3000 ein. Überprüfen Sie das generierte Proxy-Ziel.",
+      "faq": [
+        [
+          "Lädt das Tool den Webserver neu?",
+          "Es wird nur Konfigurationstext erstellt. Vergleichen Sie es mit vorhandenen Serverblöcken und Listenern, bevor Sie Änderungen vornehmen."
+        ]
+      ],
+      "queries": [
+        "Nginx-Reverse-Proxy-Generator",
+        "HTTPS-Umleitungskonfiguration"
+      ]
+    },
+    "download-time": {
+      "title": "Downloadzeit aus Dateigröße und Tempo berechnen",
+      "description": "Wie lange dauert der Download? Geben Sie die Dateigröße und die Geschwindigkeit ein und vergleichen Sie die Zeiten für GB und GiB.",
+      "h1": "Downloadzeit berechnen",
+      "guide": "Geben Sie die Dateigröße ein und wählen Sie die Einheit aus. Geben Sie eine dauerhafte Übertragungsgeschwindigkeit ein und prüfen Sie, ob diese in Bits oder Bytes pro Sekunde gemessen wird.",
+      "example": "Bei 100 Mbit/s dauert eine 1-GB-Datei unter idealen Bedingungen 80 Sekunden. Eine 1-GiB-Datei dauert etwa 86 Sekunden.",
+      "faq": [
+        [
+          "Warum dauert ein echter Transfer länger?",
+          "Protokoll-Overhead, Überlastung und Serverlimits verringern die nutzbare Datenrate. Verwenden Sie für eine genauere Schätzung eine kürzlich gemessene Geschwindigkeit."
+        ]
+      ],
+      "queries": [
+        "Rechner für die Dateiübertragungszeit",
+        "Downloaddauer nach Geschwindigkeit"
+      ]
+    },
+    "bandwidth": {
+      "title": "Bandbreitenrechner für die Netzwerkdatennutzung",
+      "description": "Schätzen Sie die Datenmenge, die mit einer bestimmten Geschwindigkeit über Sekunden, Minuten oder Stunden übertragen wird.",
+      "h1": "Netzwerkverkehr",
+      "guide": "Wählen Sie die durchschnittliche Bitrate und geben Sie die Dauer ein. Wählen Sie die Zeiteinheit und berechnen Sie das Gesamtvolumen.",
+      "example": "Ein konstanter Stream von 8 Mbit/s für eine Stunde überträgt 3,6 GB. Das sind ungefähr 3,35 GiB.",
+      "faq": [
+        [
+          "Warum unterscheiden sich die GB- und GiB-Werte?",
+          "Ein GB entspricht einer Milliarde Bytes. Ein GiB umfasst 1.073.741.824 Bytes, sodass derselbe Datenverkehr eine geringere Anzahl an GiB aufweist."
+        ]
+      ],
+      "queries": [
+        "Berechnen Sie den Netzwerkverkehr",
+        "Datennutzung pro Stunde"
+      ]
+    },
+    "mtu": {
+      "title": "Effektiver MTU-Rechner für Netzwerktunnel",
+      "description": "Kapselungs-Overhead von einer Link-MTU abziehen. Schätzen Sie die in einem Tunnel verfügbare Paketgröße und vergleichen Sie verschiedene Header-Größen.",
+      "h1": "MTU-Rechner",
+      "guide": "Geben Sie die Link-MTU in Bytes ein. Addieren Sie die von Ihrem Tunnel verwendeten zusätzlichen Header und geben Sie deren Gesamtgröße ein.",
+      "example": "Bei einer Link-MTU von 1500 Byte und 60 Byte zusätzlicher Header kann das innere Paket bis zu 1440 Byte belegen.",
+      "faq": [
+        [
+          "Misst dies die Pfad-MTU?",
+          "Es werden nur die beiden von Ihnen eingegebenen Werte verwendet. Eine andere Verbindung entlang der Route kann zu einer geringeren Begrenzung führen."
+        ]
+      ],
+      "queries": [
+        "Tunnel-MTU-Rechner",
+        "Paket-Overhead-Berechnung"
+      ]
+    },
+    "ports": {
+      "title": "Gemeinsame TCP- und UDP-Portnummern nach Dienst",
+      "description": "Finden Sie allgemeine Portzuweisungen nach Nummer, Protokoll oder Dienstname. Vergleichen Sie TCP- und UDP-Einträge in einer lokalen Referenz, ohne Hosts zu scannen.",
+      "h1": "Portverzeichnis",
+      "guide": "Suchen Sie nach Portnummer oder Dienstname und vergleichen Sie die Protokollspalte auf passende Einträge.",
+      "example": "Suchen Sie nach 443, um HTTPS über TCP und QUIC über UDP zu sehen. Die gleiche Nummer kann unterschiedliche Transporte bedienen.",
+      "faq": [
+        [
+          "Bedeutet ein aufgelisteter Port, dass ein Dienst ausgeführt wird?",
+          "Die Tabelle zeigt häufige Zuordnungen. Es stellt keine Verbindung zu einer Maschine her und prüft nicht, ob ein Port geöffnet ist."
+        ]
+      ],
+      "queries": [
+        "TCP-Portliste",
+        "UDP-Dienstreferenz"
+      ]
+    },
+    "ufw-generator": {
+      "title": "UFW-Regelgenerator für TCP- und UDP-Ports",
+      "description": "Erzeugen Sie eine UFW-Regel für einen Port oder Bereich. Legen Sie Aktion, Protokoll und Quellnetz fest und prüfen Sie den Befehl lokal.",
+      "h1": "UFW-Generator",
+      "guide": "Wählen Sie die gewünschte Aktion und das Protokoll aus, geben Sie den Port an und überprüfen Sie das Quellpräfix. Überprüfen Sie bestehende Zugriffsregeln, bevor Sie Änderungen vornehmen.",
+      "example": "Vergleichen Sie für einen internen Webdienst eine Regel für den auf 192.168.1.0/24 beschränkten TCP-Port 443 mit einer Regel ohne Quellfilter.",
+      "faq": [
+        [
+          "Werden die Firewall-Regeln automatisch angewendet?",
+          "Es wird nur Befehlstext erzeugt. Überprüfen Sie vor der Anwendung einer Regel, dass der Zugriff auf die Remoteverwaltung und -wiederherstellung weiterhin verfügbar ist."
+        ]
+      ],
+      "queries": [
+        "UFW-Firewall-Befehle",
+        "UFW-Portbereichsregel"
+      ]
+    },
+    "spf-generator": {
+      "title": "SPF-Eintragsgenerator für E-Mail-Domänen",
+      "description": "Erstellen Sie einen SPF-Eintrag mit IPv4, IPv6 und Domains Ihrer Mailanbieter. Prüfen Sie die Anzahl der direkten DNS-Abfragen.",
+      "h1": "SPF-Generator",
+      "guide": "Listen Sie die zulässigen Quellen auf, fügen Sie die für Ihren E-Mail-Dienst erforderlichen Anbieterdomänen hinzu und wählen Sie die endgültige Richtlinie aus. Überprüfen Sie den TXT-Wert.",
+      "example": "Fügen Sie für einen E-Mail-Anbieter seine Domäne im Feld „Einschließen“ hinzu. Der generierte Eintrag verweist auf die SPF-Richtlinie dieses Anbieters.",
+      "faq": [
+        [
+          "Enthält der Zähler verschachtelte Suchvorgänge?",
+          "Es zählt direkte Mechanismen in der Form. Eingeschlossene Richtlinien können weitere Suchvorgänge auslösen. Überprüfen Sie daher die gesamte Kette, bevor Sie einen einzelnen SPF-Eintrag veröffentlichen."
+        ]
+      ],
+      "queries": [
+        "SPF-TXT-Eintrag erstellen",
+        "SPF mit include"
+      ]
+    },
+    "dmarc-generator": {
+      "title": "DMARC-Eintragsgenerator für DNS-E-Mail-Richtlinien",
+      "description": "Erstellen Sie einen DMARC TXT-Eintrag mit Domain- und Subdomain-Richtlinien, Ausrichtungseinstellungen und Meldeadressen.",
+      "h1": "DMARC-Generator",
+      "guide": "Geben Sie die sendende Domäne ein, wählen Sie die Richtlinie aus und fügen Sie ein Postfach für aggregierte Berichte hinzu. Überprüfen Sie die Ausrichtungseinstellungen.",
+      "example": "Für example.com wird die Richtlinie unter _dmarc.example.com veröffentlicht. Eine Überwachungsrichtlinie verwendet p=none.",
+      "faq": [
+        [
+          "Warum erhält ein externes Postfach möglicherweise keine Berichte?",
+          "Eine Meldeadresse in einer anderen Domäne kann eine Autorisierung von dieser Domäne erfordern. Überprüfen Sie die DNS-Konfiguration und die Postfacheinstellungen."
+        ]
+      ],
+      "queries": [
+        "DMARC TXT-Eintrag erstellen",
+        "DMARC-Meldeadresse"
+      ]
+    },
+    "email-headers": {
+      "title": "E-Mail-Header-Analysator für Zustellrouten",
+      "description": "Lesen Sie Received-Zeilen, Absender und Prüfergebnisse aus E-Mail-Headern. Schätzen Sie die Verzögerung zwischen den Mailservern.",
+      "h1": "E-Mail-Header analysieren",
+      "guide": "Kopieren Sie die ursprünglichen Nachrichtenkopfzeilen, einschließlich der Zeitstempel. Fügen Sie sie in das Formular ein und vergleichen Sie die Routing-Einträge.",
+      "example": "Wenn aufeinanderfolgende Server die Ankunft um 10:00:00 und 10:00:03 in derselben Zeitzone registrierten, beträgt die geschätzte Verzögerung drei Sekunden.",
+      "faq": [
+        [
+          "Warum kann eine Verzögerung negativ sein?",
+          "Serveruhren können nicht übereinstimmen und Header können gefälscht sein. Behandeln Sie die berechneten Zeiten als Beweismittel, das Sie zusammen mit vertrauenswürdigen E-Mail-Protokollen überprüfen können."
+        ]
+      ],
+      "queries": [
+        "E-Mail-Header analysieren",
+        "Verzögerung bei der Postzustellung"
+      ]
+    },
+    "mx-lookup": {
+      "title": "MX-Einträge und Mailserver einer Domain prüfen",
+      "description": "Ermitteln Sie die Mailserver einer Domain und vergleichen Sie Priorität und TTL. Erkennen Sie den Unterschied zwischen fehlendem MX und Null MX.",
+      "h1": "MX-Einträge prüfen",
+      "guide": "Geben Sie die Domäne nach dem At-Zeichen in der E-Mail-Adresse ein. Führen Sie die DNS-Suche durch und vergleichen Sie die Zahlen neben jedem Mailserver.",
+      "example": "Wenn ein Host die Priorität 10 und ein anderer 20 hat, versucht die E-Mail-Zustellung normalerweise zuerst den Host mit dem Wert 10.",
+      "faq": [
+        [
+          "Bedeutet ein Null-MX, dass eine Suche fehlgeschlagen ist?",
+          "Ein Null-MX gibt ausdrücklich an, dass eine Domain keine E-Mails akzeptiert. Eine leere Antwort ist anders. Bei dieser Prüfung wird weder eine Verbindung zu SMTP hergestellt noch ein Postfach überprüft."
+        ]
+      ],
+      "queries": [
+        "MX-Eintragsprüfer",
+        "Mailserver-Suche"
+      ]
+    },
+    "certificate-decoder": {
+      "title": "Dekodieren Sie ein X.509-Zertifikat von PEM oder DER",
+      "description": "Überprüfen Sie ein Zertifikat lokal. Lesen Sie Betreff, Aussteller, alternative Namen, Gültigkeitsdaten und SHA-256-Fingerabdruck aus einem PEM- oder DER-Zertifikat.",
+      "h1": "Zertifikatsdecoder",
+      "guide": "Fügen Sie das öffentliche Zertifikat im PEM-Format ein oder wählen Sie eine Zertifikatsdatei aus. Überprüfen Sie die Namen und Daten. Halten Sie private Schlüssel von der Eingabe fern.",
+      "example": "Entschlüsseln Sie zwei Zertifikate mit demselben Betreff und vergleichen Sie ihre Fingerabdrücke. Unterschiedliche Fingerabdrücke bedeuten, dass die Zertifikatsdateien unterschiedliche Zertifikate darstellen.",
+      "faq": [
+        [
+          "Bestätigt die Dekodierung das Vertrauen?",
+          "Der Decoder liest Felder, ohne den Server zu kontaktieren oder den Widerruf zu prüfen. Zur Überprüfung des bereitgestellten Zertifikats ist eine Live-TLS-Prüfung erforderlich."
+        ]
+      ],
+      "queries": [
+        "PEM-Zertifikatdecoder",
+        "X.509-Zertifikat anzeigen"
+      ]
+    },
+    "voltage-divider": {
+      "title": "Spannungsteilerrechner für zwei Widerstände",
+      "description": "Berechnen Sie die unbelastete Ausgangsspannung eines Widerstandsteilers oder lösen Sie sie nach einem Widerstand auf.",
+      "h1": "Spannungsteiler",
+      "guide": "Wählen Sie den unbekannten Wert und geben Sie die Versorgungsspannung ein. Geben Sie die bekannten Widerstände in Ohm oder die gewünschte Ausgangsspannung ein.",
+      "example": "Bei 12 V und zwei gleichen 10 kΩ-Widerständen beträgt der ideale Ausgang 6 V. Der Strom durch den Teiler beträgt 0,6 mA.",
+      "faq": [
+        [
+          "Warum sinkt die gemessene Spannung unter Last?",
+          "Die Last liegt parallel zum unteren Widerstand und verringert den effektiven Widerstand. Das Modell geht von einer unbelasteten Ausgabe aus."
+        ]
+      ],
+      "queries": [
+        "Widerstandsteilerformel",
+        "Ausgangsspannung berechnen"
+      ]
+    },
+    "led-resistor": {
+      "title": "LED-Vorwiderstand und Leistungsrechner",
+      "description": "Berechnen Sie Vorwiderstand und Verlustleistung für LEDs in Reihe. Geben Sie Versorgungsspannung, Durchlassspannung und Strom an.",
+      "h1": "LED-Vorwiderstand berechnen",
+      "guide": "Geben Sie die Spannung einer LED, die Anzahl in Reihe und den Strom in Milliampere ein. Überprüfen Sie die verbleibende Spannung am Widerstand.",
+      "example": "Für eine 5-V-Versorgung, eine 2-V-LED und 20 mA beträgt der berechnete Widerstand 150 Ω. Die Verlustleistung beträgt 0,06 W.",
+      "faq": [
+        [
+          "Warum muss die Versorgung die LED-Spannungssumme überschreiten?",
+          "Der Widerstand benötigt einen positiven Spannungsabfall, um den Strom zu begrenzen. Überprüfen Sie die tatsächlichen Toleranzen der Komponenten und die Nennleistung, bevor Sie ein Teil auswählen."
+        ]
+      ],
+      "queries": [
+        "LED-Widerstandswert",
+        "LED-Strombegrenzungswiderstand"
+      ]
+    },
+    "circuit-calculator": {
+      "title": "Rechner für Reihen- und Parallelkomponenten",
+      "description": "Ermitteln Sie den äquivalenten Widerstand oder die äquivalente Kapazität von in Reihe oder parallel geschalteten Komponenten.",
+      "h1": "Schaltungsrechner",
+      "guide": "Wählen Sie Widerstände oder Kondensatoren und die Verbindungsart aus. Geben Sie die Komponentenwerte durch Kommas getrennt ein und berechnen Sie den entsprechenden Wert.",
+      "example": "Zwei 100-Ω-Widerstände ergeben 200 Ω in Reihe und 50 Ω parallel. Vergleichen Sie beide Optionen mit derselben Eingabeliste.",
+      "faq": [
+        [
+          "Werden Kondensatoren wie Widerstände kombiniert?",
+          "Kapazitäten addieren sich parallel. Bei einer Reihenschaltung addieren Sie deren Kehrwerte und bilden den Kehrwert der Summe."
+        ]
+      ],
+      "queries": [
+        "Parallelwiderstandsrechner",
+        "Reihenkapazitätsrechner"
+      ]
+    },
+    "battery-calculator": {
+      "title": "Spannung, Kapazität und Energie des Akkupacks",
+      "description": "Berechnen Sie Spannung, Amperestunden und Wattstunden eines Akkupacks. Vergleichen Sie Reihen- und Parallelschaltung anhand der Zellwerte.",
+      "h1": "Akkukapazität",
+      "guide": "Geben Sie die Spannung und Kapazität einer einzelnen Zelle ein, dann die Zahlen in Reihe und parallel. Berechnen Sie die nominalen Packungswerte.",
+      "example": "Bei 3,7-V- und 3-Ah-Zellen im 3S2P-Layout ergeben sich 11,1 V und 6 Ah, entsprechend 66,6 Wh.",
+      "faq": [
+        [
+          "Warum bleibt Ah bei einer Reihenschaltung unverändert?",
+          "Der gleiche Strom fließt in Reihe durch jede Zelle. Spannungen addieren sich in Reihe, während parallele Zweige die Nennladekapazität erhöhen."
+        ]
+      ],
+      "queries": [
+        "Batteriekapazitätsrechner",
+        "Wattstunden des Akkus"
+      ]
+    },
+    "ups-calculator": {
+      "title": "USV-Laufzeitrechner für Batterie-Backup",
+      "description": "Schätzen Sie die USV-Laufzeit aus Akkukapazität, Spannung und Last. Berücksichtigen Sie den Wirkungsgrad und die nutzbare Energie.",
+      "h1": "USV-Laufzeit berechnen",
+      "guide": "Geben Sie Batteriespannung und Amperestunden, Last in Watt, Effizienz und nutzbaren Prozentsatz ein. Vergleichen Sie die Energie mit der geschätzten Laufzeit.",
+      "example": "Eine 12-V-9-Ah-Batterie mit 85 % Wirkungsgrad und 80 % nutzbarer Kapazität ergibt etwa 73 Wh oder 44 Minuten bei 100 W.",
+      "faq": [
+        [
+          "Warum kann die tatsächliche Backup-Zeit kürzer sein?",
+          "Batteriealter, Temperatur, Entladerate und Geräteabschaltungen wirken sich auf die verfügbare Energie aus. Vergleichen Sie mit den Laufzeitdaten des Herstellers."
+        ]
+      ],
+      "queries": [
+        "Batterie-Backup-Zeit",
+        "USV-Lastrechner"
+      ]
+    },
+    "electricity-cost": {
+      "title": "Stromkostenrechner nach Geräten",
+      "description": "Schätzen Sie den täglichen Energieverbrauch sowie die täglichen, monatlichen und jährlichen Kosten aus Strom, Betriebsstunden und dem Preis pro Kilowattstunde.",
+      "h1": "Stromkosten",
+      "guide": "Geben Sie die durchschnittliche Leistung in Watt, Tagesstunden und Tarif ein. Legen Sie die Anzahl der Tage im Monat fest und wählen Sie die Währung.",
+      "example": "Ein 1000-W-Gerät verbraucht vier Stunden am Tag 4 kWh pro Tag. Bei 0,20 pro kWh kostet ein 30-Tage-Monat 24 Währungseinheiten.",
+      "faq": [
+        [
+          "Warum könnte der Gesetzentwurf anders ausfallen?",
+          "Die Schätzung basiert auf einem einheitlichen Tarif und einer festen täglichen Belastung. Grundgebühren, wechselnde Tarife und variabler Stromverbrauch bleiben außer Betracht."
+        ]
+      ],
+      "queries": [
+        "Berechnen Sie den Stromverbrauch",
+        "Betriebskosten des Geräts"
+      ]
+    },
+    "raid-calculator": {
+      "title": "RAID-Rechner für die nutzbare Kapazität",
+      "description": "Vergleichen Sie RAID 0, 1, 5, 6 und 10. Berechnen Sie nutzbare Kapazität und Ausfallsicherheit auch für unterschiedlich große Festplatten.",
+      "h1": "RAID-Rechner",
+      "guide": "RAID kombiniert Festplatten, um Daten zu verteilen oder redundante Kopien aufzubewahren. Wählen Sie die Ebene und Anzahl der Festplatten aus. Geben Sie eine gemeinsame Größe ein oder listen Sie jede Festplatte separat in derselben Einheit auf.",
+      "example": "Vier 4-TB-Festplatten stellen 16 TB unformatiert zur Verfügung. Bei RAID 5 sind 12 TB nutzbar, bei RAID 6 sind es 8 TB. Das sind 75 % gegenüber 50 % vor der Formatierung.",
+      "faq": [
+        [
+          "Warum erscheinen 12 TB als etwa 10,91 TiB?",
+          "Ein TB entspricht 10¹² Bytes und ein TiB entspricht 2⁴⁰ Bytes. Die gleiche Kapazität hat unterschiedliche Zahlenwerte. Durch Formatierung und Metadaten kann der Speicherplatz weiter reduziert werden."
+        ]
+      ],
+      "queries": [
+        "RAID-Kapazitätsrechner",
+        "RAID 5 vs. RAID 6"
+      ]
+    },
+    "video-storage": {
+      "title": "Rechner für Videodateigröße und Aufnahmezeit",
+      "description": "Schätzen Sie den Platzbedarf eines Videos in GB und GiB aus Laufzeit und Bitraten. Prüfen Sie, wie viele Stunden auf den Datenträger passen.",
+      "h1": "Videospeicherbedarf",
+      "guide": "Geben Sie die Videorate in Mbit/s, die Audiorate in Kbit/s und die Dauer in Minuten ein. Stellen Sie die verfügbare Kapazität in GB ein, um die Aufnahmezeit abzuschätzen.",
+      "example": "Eine Stunde bei 8 Mbit/s mit 128 Kbit/s Audio benötigt etwa 3,66 GB. Durch Erhöhen einer der beiden Bitraten erhöht sich die Größe.",
+      "faq": [
+        [
+          "Bestimmt allein die Auflösung die Dateigröße?",
+          "Die Schätzung verwendet die kombinierte Bitrate. Variable Komprimierung, Container-Overhead und Änderungen in der Szenenkomplexität können sich auf die tatsächliche Größe auswirken."
+        ]
+      ],
+      "queries": [
+        "Videospeicherrechner",
+        "Aufnahmezeit nach Bitrate"
+      ]
+    },
+    "audio-size": {
+      "title": "Audiodateigrößenrechner für PCM und Bitrate",
+      "description": "Schätzen Sie den Audiospeicher in MB und MiB. Vergleichen Sie unkomprimiertes PCM hinsichtlich Abtastrate, Bittiefe und Kanäle mit einer komprimierten Audio-Bitrate.",
+      "h1": "Audiodateigröße",
+      "guide": "Wählen Sie PCM oder komprimiertes Audio. Geben Sie die Dauer in Sekunden und entweder die Sampling-Parameter oder die codierte Bitrate ein.",
+      "example": "Drei Minuten bei 320 kbps ergeben etwa 7,2 MB. Stereo-PCM mit 48 kHz und 16 Bit benötigt für die gleiche Dauer etwa 34,56 MB.",
+      "faq": [
+        [
+          "Warum weicht die Schätzung geringfügig von meiner Datei ab?",
+          "Header, Grafiken und Metadaten fügen Bytes hinzu. Verwenden Sie für eine Aufnahme mit variabler Bitrate die durchschnittliche Bitrate über die gesamte Spur."
+        ]
+      ],
+      "queries": [
+        "PCM-Dateigröße",
+        "Audio-Bitratenrechner"
+      ]
+    },
+    "ppi": {
+      "title": "PPI-Rechner für die Pixeldichte von Displays",
+      "description": "Ermitteln Sie Pixeldichte und Pixelabstand aus Auflösung und Bildschirmdiagonale. Vergleichen Sie Smartphone, Laptop und Monitor.",
+      "h1": "PPI-Rechner für Displays",
+      "guide": "Geben Sie die physische Breite und Höhe in Pixel und die Diagonale in Zoll ein. PPI ist die Anzahl der Pixel pro Zoll entlang des Displays.",
+      "example": "Ein 24-Zoll-Monitor mit 1920 × 1080 hat etwa 92 PPI. Ein 6,1-Zoll-Telefon mit 2532 × 1170 hat etwa 457 PPI. Höhere Dichte bedeutet kleinere Pixel.",
+      "faq": [
+        [
+          "Was ist der Unterschied zwischen PPI und DPI?",
+          "PPI beschreibt Bildschirmpixel pro Zoll. DPI beschreibt die von einem Drucker erzeugten Punkte pro Zoll. Bei einer Änderung der Schnittstellenskalierung bleibt die physische Pixeldichte unverändert."
+        ],
+        [
+          "Wie berechne ich den Pixelabstand?",
+          "Teilen Sie die diagonale Auflösung in Pixel durch die physische Diagonale in Zoll. Der Abstand zwischen benachbarten Pixelzentren in Millimetern beträgt 25,4 geteilt durch den PPI-Wert."
+        ]
+      ],
+      "queries": [
+        "Pixeldichterechner",
+        "PPI-Rechner überwachen"
+      ]
+    }
+  }
+}

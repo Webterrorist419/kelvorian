@@ -24,6 +24,10 @@ server {
     root /opt/kelvorian/current/dist;
     index index.html;
     server_tokens off;
+    gzip on;
+    gzip_min_length 1024;
+    gzip_vary on;
+    gzip_types text/css text/javascript application/javascript application/xml text/xml application/manifest+json;
     access_log off;
     error_log /var/log/nginx/kelvorian-error.log warn;
     client_max_body_size 600k;
@@ -33,6 +37,17 @@ server {
     error_page 404 /$kelvorian_language/404/index.html;
 
     location ~ ^/__DEFAULT_LANGUAGE__/?$ { return 301 /$is_args$args; }
+
+    # Match the original request, never nginx's internal index.html subrequest.
+    location ~ ^/[a-z][a-z]/404/index\.html$ { internal; }
+    location ~ ^/(?:404\.html|[a-z][a-z]/404/?)$ { return 404; }
+    location = /index.html {
+        if ($request_uri ~ "^/index\.html(?:\?|$)") { return 301 /$is_args$args; }
+        ssi on;
+        ssi_silent_errors on;
+        expires -1;
+    }
+    location = /__DEFAULT_LANGUAGE__/index.html { return 301 /$is_args$args; }
 
     location ^~ /api/internal/ { return 404; }
 
@@ -101,6 +116,9 @@ server {
     }
     location ~ /\. { deny all; }
     location / {
+        if ($request_uri ~ "^(/[a-z][a-z]/(?:[a-z0-9-]+/)?)index\.html(?:\?|$)") {
+            return 301 $1$is_args$args;
+        }
         ssi on;
         ssi_silent_errors on;
         expires -1;

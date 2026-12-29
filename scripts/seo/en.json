@@ -1,0 +1,1172 @@
+{
+  "exampleTitle": "Example and result",
+  "aboutProcessing": "Most tools work on your device. Network checks, including IP, DNS, SSL and speed tests, contact servers. You can install the site as an app and use cached local tools offline.",
+  "raid": {
+    "title": "RAID levels and capacity formulas",
+    "intro": "N is the disk count and S is the smallest disk size. Usable capacity divided by total raw capacity gives storage efficiency. Figures exclude formatting and controller overhead.",
+    "minimum": "Minimum disks",
+    "usable": "Usable capacity",
+    "failures": "Disk failures tolerated",
+    "stripe": "Striping",
+    "mirror": "Mirroring",
+    "single": "Single parity",
+    "double": "Double parity",
+    "pairs": "Mirrored pairs",
+    "perPair": "one per pair",
+    "note": "One drive is accepted as a RAID 0 baseline, but striping requires at least two. RAID 1 models a single mirror set. The result shows the minimum tolerance of one failure for mirrored layouts. RAID 10 can survive multiple failures if each affects a different pair.",
+    "question": "Why is RAID not a backup?",
+    "answer": "Deleting a file or overwriting data affects the whole array. Keep an independent backup and test how to restore it.",
+    "level": "RAID level"
+  },
+  "pages": {
+    "home": {
+      "title": "Free online tools for files, code and networks",
+      "description": "Convert images, edit PDFs, format code and check your connection. Choose a tool from the catalogue and get started without an account.",
+      "queries": [
+        "free online tools",
+        "online calculators",
+        "free browser utilities"
+      ]
+    },
+    "about": {
+      "title": "About our online tools and local processing",
+      "description": "Find out which Kelvorian tools run in your browser, when a network check uses a server and how to keep tools available offline.",
+      "queries": [
+        "how Kelvorian works",
+        "offline tools"
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy for online tools and analytics",
+      "description": "Learn how Kelvorian handles files, IP addresses, network requests and visit statistics, and what the browser stores on your device.",
+      "queries": [
+        "Kelvorian privacy policy",
+        "data processing"
+      ]
+    },
+    "terms": {
+      "title": "Terms of use for the online tools",
+      "description": "Read the conditions for using Kelvorian, including limits on network checks, browser compatibility and responsibility for results.",
+      "queries": [
+        "Kelvorian terms of use",
+        "usage limits"
+      ]
+    },
+    "qr": {
+      "title": "QR code generator for links, text and Wi-Fi",
+      "description": "Create a QR code from a web address, text or Wi-Fi settings. Customize the colors and error correction, then export a PNG or SVG file.",
+      "h1": "QR code generator",
+      "guide": "Choose the type of content, fill in its fields and generate the code. Scan it before printing.",
+      "example": "For a café menu, encode the page URL and download SVG. Scaling the vector image keeps the squares sharp.",
+      "faq": [
+        [
+          "Why is the code hard to scan?",
+          "Keep a clear border and use dark squares on a light background. A shorter link also reduces the density of the code."
+        ]
+      ],
+      "queries": [
+        "make a Wi-Fi QR code",
+        "QR code to SVG"
+      ]
+    },
+    "convert": {
+      "title": "Image converter for PNG, JPEG, WebP and more",
+      "description": "Convert a batch of pictures to PNG, JPEG, WebP, BMP, GIF, TIFF or ICO in your browser. Save individual images or download a ZIP archive.",
+      "h1": "Image converter",
+      "guide": "Add pictures, select the output format and set the quality for JPEG or WebP. Process the files and download the results.",
+      "example": "Convert a transparent PNG logo to WebP to keep the empty corners. Compare it against a dark background.",
+      "faq": [
+        [
+          "Why does a JPEG lose transparency?",
+          "JPEG has no alpha channel. Choose PNG or WebP for graphics that need to blend into different backgrounds."
+        ]
+      ],
+      "queries": [
+        "convert PNG to WebP",
+        "batch image converter"
+      ]
+    },
+    "compress": {
+      "title": "Image compressor for JPEG, WebP and PNG",
+      "description": "Reduce picture file sizes with quality and dimension controls. Compare the original with the compressed image before saving it locally.",
+      "h1": "Image compressor",
+      "guide": "Select the files and an output format. Set maximum dimensions if needed, then compare the reported sizes.",
+      "example": "For a 4000 px photo in a 1200 px article, cap the width at 1200 px. Check fine details before reducing quality further.",
+      "faq": [
+        [
+          "Why did the file get larger?",
+          "A source image may already be compressed. Changing formats or saving a photo as lossless PNG can increase the size."
+        ]
+      ],
+      "queries": [
+        "reduce photo size",
+        "compress JPEG online"
+      ]
+    },
+    "password": {
+      "title": "Random password generator with length controls",
+      "description": "Generate one or more passwords locally. Choose the length and character groups, and exclude characters that look alike for easier typing.",
+      "h1": "Password generator",
+      "guide": "Set the length and quantity. Select the characters your service accepts, generate the passwords and save them in a password manager.",
+      "example": "For two accounts, generate two different 20-character passwords. Copy a separate result for each account.",
+      "faq": [
+        [
+          "When should I exclude similar characters?",
+          "This helps when typing a password from paper. It also narrows the character set, so consider increasing the length."
+        ]
+      ],
+      "queries": [
+        "generate strong passwords",
+        "passwords without similar characters"
+      ]
+    },
+    "json": {
+      "title": "JSON formatter, validator and minifier",
+      "description": "Format JSON with indentation, check syntax or compact the data for transfer. Paste a document or open a local file and export the result.",
+      "h1": "JSON formatter",
+      "guide": "Paste the source, choose the indentation and run validation. Format the document for review or minify it before copying.",
+      "example": "Format an API response with two spaces to see which fields belong to each nested object.",
+      "faq": [
+        [
+          "Why does a trailing comma cause an error?",
+          "JSON does not allow a comma after the last array item or object property. Remove it and validate again."
+        ]
+      ],
+      "queries": [
+        "validate JSON online",
+        "minify JSON"
+      ]
+    },
+    "subnet": {
+      "title": "Subnet calculator for IPv4 and IPv6 CIDR",
+      "description": "Find the network address, subnet mask, address count and host range for an IPv4 or IPv6 prefix. Check a CIDR block before allocating addresses.",
+      "h1": "Subnet calculator",
+      "guide": "Enter an address followed by a slash and the prefix length. Compare the network boundary with the host range.",
+      "example": "For 192.168.1.10/24 the network is 192.168.1.0. There are 256 addresses and 254 ordinary host addresses.",
+      "faq": [
+        [
+          "Why are two IPv4 addresses missing?",
+          "In a conventional IPv4 subnet the first address identifies the network and the last is for broadcast. The rules differ for /31 and /32."
+        ]
+      ],
+      "queries": [
+        "calculate subnet mask",
+        "IPv6 address range"
+      ]
+    },
+    "dns": {
+      "title": "DNS lookup for A, AAAA, TXT, MX and PTR records",
+      "description": "Look up public DNS records for a domain or reverse DNS for an IP address. Compare IPv4 and IPv6 answers and copy the results table.",
+      "h1": "DNS lookup",
+      "guide": "Choose a record type and enter a domain. For a reverse lookup select PTR and enter an IP address.",
+      "example": "Check A and AAAA separately for the same host. An A answer alone gives an IPv4 destination but no IPv6 destination.",
+      "faq": [
+        [
+          "Why can two resolvers disagree?",
+          "Cached answers may expire at different times after a DNS update. Compare the record type, host name and remaining cache lifetime."
+        ]
+      ],
+      "queries": [
+        "check DNS records",
+        "reverse DNS lookup"
+      ]
+    },
+    "ssl": {
+      "title": "SSL certificate checker for public HTTPS sites",
+      "description": "Check the TLS certificate served on port 443. Review the validity dates, domain match and trust result from the Kelvorian server.",
+      "h1": "SSL certificate checker",
+      "guide": "Enter a public host name without a path or port. Run the check and review each result separately.",
+      "example": "Check the main domain and its www address separately. They may serve different certificates even on the same host.",
+      "faq": [
+        [
+          "Can a valid certificate fail the name check?",
+          "Yes. A certificate can be within its validity period yet omit the requested host name from its list of covered names."
+        ]
+      ],
+      "queries": [
+        "check SSL expiry",
+        "TLS certificate domain match"
+      ]
+    },
+    "speedtest": {
+      "title": "Internet Speed Test – Download, Upload & Ping",
+      "description": "Check your internet speed to the Kelvorian server. Measure download, upload, ping and jitter, then compare Wi-Fi, wired and VPN connections.",
+      "h1": "Internet speed test",
+      "guide": "Pause other transfers and start the test. Repeat on the same device near the router and over Ethernet. Change only one factor at a time.",
+      "example": "Download measures incoming traffic and upload measures outgoing traffic. Divide Mbps by eight to get MB/s. A download of 80 Mbps corresponds to 10 MB/s before overhead.",
+      "faq": [
+        [
+          "What do ping and jitter mean here?",
+          "Ping is the median of five HTTP response times after a warm-up. Jitter is the average absolute change between consecutive times. High jitter means less consistent delay."
+        ],
+        [
+          "Why does the speed change with Wi-Fi or a VPN?",
+          "Radio interference and distance affect Wi-Fi. A VPN changes the route and adds overhead. This short browser test uses two streams to one server and may underestimate very fast lines. It measures the current route, not every destination."
+        ]
+      ],
+      "queries": [
+        "check internet speed",
+        "Wi-Fi speed test",
+        "internet connection test",
+        "download speed test",
+        "upload speed test",
+        "ping test",
+        "internet latency test",
+        "VPN speed test",
+        "broadband speed test",
+        "free internet speed test"
+      ]
+    },
+    "ip": {
+      "title": "What Is My IP Address? Check IPv4 and IPv6",
+      "description": "Find the public IP address seen by this site. Check IPv4 and IPv6 separately and compare the address before and after connecting to a VPN.",
+      "h1": "What is my IP address?",
+      "guide": "Read the address of the current connection. Use the separate check to query ipify for both versions, then copy the address you need.",
+      "example": "A device may have 192.168.1.20 at home while websites see the public address of the router or VPN exit. Several devices can share it.",
+      "faq": [
+        [
+          "Can an IP reveal my exact location?",
+          "No. A location database may point to a provider or VPN gateway in another city. This tool reports the address and does not determine your physical location."
+        ],
+        [
+          "Why does the check show only one address?",
+          "IPv4 uses 32 bits and IPv6 uses 128. Each version needs a working route to the test service. A VPN may carry only one version. A failed request can also mean the service is unreachable."
+        ]
+      ],
+      "queries": [
+        "my public IP",
+        "check my IP address",
+        "what is my public IP",
+        "IPv4 address",
+        "IPv6 address",
+        "find my IP",
+        "IP checker"
+      ]
+    },
+    "random": {
+      "title": "Random Number Generator with Unique Numbers",
+      "description": "Pick random integers between two inclusive limits. Generate several numbers at once, prevent duplicates and sort the results if needed.",
+      "h1": "Random number generator",
+      "guide": "Enter the minimum, maximum and quantity. Choose whether to allow repeats and generate the list.",
+      "example": "To draw five distinct tickets from 1 to 50, enter those limits, set the count to five and enable unique values.",
+      "faq": [
+        [
+          "Why can I only get eleven unique values from 10 to 20?",
+          "Both ends count. The number of available integers equals the maximum minus the minimum plus one."
+        ]
+      ],
+      "queries": [
+        "random number picker",
+        "unique random numbers",
+        "random integer generator",
+        "random number between two numbers",
+        "random number generator without repeats",
+        "number randomizer"
+      ]
+    },
+    "xray-config": {
+      "h1": "Xray JSON Config Generator",
+      "guide": "Choose server, client or pair mode. Set the protocol, transport and security, then generate or import JSON and review it before export.",
+      "example": "For a VLESS pair, compare the client destination port with the server listening port. Correct any mismatch before testing the files.",
+      "queries": [
+        "Xray JSON editor",
+        "Remnawave configuration profile"
+      ]
+    },
+    "watermark": {
+      "title": "Add a text or logo watermark to a photo",
+      "description": "Place text or a logo over an image. Adjust the position, size and opacity in the browser and export the marked picture as PNG, JPEG or WebP.",
+      "h1": "Watermark",
+      "guide": "Open the photo, select text or an image and set the position and opacity. Check the preview and save a copy.",
+      "example": "Try a logo at 30% opacity in the lower right. Look at both light and dark parts of the picture before saving.",
+      "faq": [
+        [
+          "Can I edit the mark after export?",
+          "The mark becomes part of the output pixels. Keep the original file if you want to move or replace it later."
+        ]
+      ],
+      "queries": [
+        "add logo to photo",
+        "watermark images online"
+      ]
+    },
+    "image-blur": {
+      "title": "Blur part of a picture in the browser",
+      "description": "Select a rectangular area and soften the details with an adjustable blur. Save the edited photo in PNG, JPEG or WebP format.",
+      "h1": "Image blur",
+      "guide": "Choose a photo and mark the region in the preview or enter its position and size as percentages. Set the blur strength.",
+      "example": "On a portrait, select a distracting sign and try a 15 px blur. Only the selected area should lose detail.",
+      "faq": [
+        [
+          "Is blur enough for confidential text?",
+          "Letters may still be recognizable. Remove sensitive information entirely before publishing a document."
+        ]
+      ],
+      "queries": [
+        "blur an area of a photo",
+        "image blur tool"
+      ]
+    },
+    "image-rotate": {
+      "title": "Rotate and flip images horizontally or vertically",
+      "description": "Correct the orientation of a picture or create a mirror image. Choose a rotation angle, flip the picture and save a new file locally.",
+      "h1": "Rotate and flip images",
+      "guide": "Select the image, enter the angle in degrees and enable the desired mirror direction. Review the exported orientation.",
+      "example": "For a sideways photo, try 90°. For a mirrored selfie, apply a horizontal flip and check any lettering.",
+      "faq": [
+        [
+          "How does a flip differ from a rotation?",
+          "A horizontal flip swaps left and right. Rotating by 180° swaps both left and right and top and bottom."
+        ]
+      ],
+      "queries": [
+        "rotate photo online",
+        "mirror an image"
+      ]
+    },
+    "svg-to-png": {
+      "title": "SVG to PNG converter with custom dimensions",
+      "description": "Turn a vector drawing into a transparent PNG. Set the width, optional height and export scale to prepare icons and graphics for screens.",
+      "h1": "SVG to PNG",
+      "guide": "Choose a local SVG, set a width and leave height at zero to use the original proportions. Pick the scale and export.",
+      "example": "With a width of 128 and scale of 2, the PNG is 256 pixels wide. Use it for a high density display.",
+      "faq": [
+        [
+          "Why are some parts of the drawing missing?",
+          "External resources, scripts and embedded HTML are removed. Check that the drawing contains the shapes it needs."
+        ]
+      ],
+      "queries": [
+        "convert SVG to PNG",
+        "transparent PNG from SVG"
+      ]
+    },
+    "collage": {
+      "title": "Photo collage maker with an adjustable grid",
+      "description": "Arrange up to 16 photos in a grid. Set the cell size, number of columns, spacing and background color before exporting one picture.",
+      "h1": "Photo collage",
+      "guide": "Select the images together. Choose how many fit across each row and set a common cell size, background and gap.",
+      "example": "Four photos in two columns with 400 × 300 px cells and zero gaps produce an 800 × 600 px collage.",
+      "faq": [
+        [
+          "Why are there blank strips beside a photo?",
+          "Each picture is scaled to fit without cropping. A different aspect ratio leaves the background visible in the cell."
+        ]
+      ],
+      "queries": [
+        "make a photo grid",
+        "combine photos online"
+      ]
+    },
+    "gradient": {
+      "title": "CSS Gradient Generator – Linear and Radial",
+      "description": "Build a CSS background with custom colors and stops. Preview a linear or radial gradient, adjust its direction or center and copy the CSS.",
+      "h1": "CSS gradient generator",
+      "guide": "Enter one color and position per line. Use a hex value followed by a number from 0 to 100. Choose a mode and check the preview.",
+      "example": "Try #111111 0 and #D5B76A 100 on separate lines at 90°. The background changes from dark gray on the left to gold on the right.",
+      "faq": [
+        [
+          "How do I make a sharp boundary?",
+          "Give two different colors the same position. The transition at that point becomes a hard edge."
+        ]
+      ],
+      "queries": [
+        "linear gradient generator",
+        "radial CSS background",
+        "gradient maker",
+        "color gradient generator",
+        "radial gradient generator",
+        "CSS background generator",
+        "gradient CSS code"
+      ]
+    },
+    "pixelate": {
+      "title": "Pixelate a selected area of a photo",
+      "description": "Apply a mosaic effect to part of a picture. Choose the area, adjust the pixel block size and export a copy without uploading the photo.",
+      "h1": "Pixelate image",
+      "guide": "Mark a rectangle on the picture. Set the block size in pixels and inspect the processed area at full size.",
+      "example": "Try 12 px blocks on a small background detail. Increase the size to replace more detail with a single color.",
+      "faq": [
+        [
+          "Can I rely on pixelation for redaction?",
+          "A mosaic can leave patterns recognizable. Delete private text or crop the image before sharing sensitive material."
+        ]
+      ],
+      "queries": [
+        "mosaic photo effect",
+        "pixelate part of an image"
+      ]
+    },
+    "qr-reader": {
+      "title": "Read a QR code from an image or screenshot",
+      "description": "Decode a QR code from a picture on your device. Inspect and copy the text or URL without automatically opening the destination.",
+      "h1": "QR reader",
+      "guide": "Upload a sharp screenshot or photo containing the whole code. Read the text and check the destination before following any link.",
+      "example": "Read a screenshot of a payment code and compare the displayed destination with the expected one before continuing.",
+      "faq": [
+        [
+          "Why does the reader find no code?",
+          "Cropping the border, heavy compression or reflections can distort the grid. Try a larger image with the entire margin visible."
+        ]
+      ],
+      "queries": [
+        "scan QR from photo",
+        "decode QR code online"
+      ]
+    },
+    "remove-background": {
+      "title": "Remove a photo background with a selected point",
+      "description": "Mark the subject to keep and separate it from the background using a local model. Inspect the edges and save the image with transparency.",
+      "h1": "Remove background",
+      "guide": "Select an image up to two megapixels and click inside the subject. Start processing and wait for the model to load on first use.",
+      "example": "For a product photo, click the center of the product away from its shadow. Try a different point if the shadow is kept.",
+      "faq": [
+        [
+          "Why are the edges uneven?",
+          "Fine hair, reflections and similar colors make separation difficult. A picture with stronger contrast often gives cleaner edges."
+        ]
+      ],
+      "queries": [
+        "transparent photo background",
+        "remove background online"
+      ]
+    },
+    "pdf-watermark": {
+      "title": "Add a text or image watermark to PDF pages",
+      "description": "Mark a PDF with text or a PNG logo. Set the position and opacity, then apply the watermark to the entire document or selected pages.",
+      "h1": "PDF watermark",
+      "guide": "Open a PDF, choose the mark and select its position. Enter a page range or leave it blank to mark every page.",
+      "example": "To mark a draft without touching the cover, use pages 2-5 in a five-page file. The cover remains clear.",
+      "faq": [
+        [
+          "Will an existing digital signature stay valid?",
+          "Editing the document may invalidate a signature. Keep the signed original and use a separate copy for review."
+        ]
+      ],
+      "queries": [
+        "watermark PDF online",
+        "add logo to PDF"
+      ]
+    },
+    "pdf-numbering": {
+      "title": "Add page numbers to a PDF with a custom start",
+      "description": "Number PDF pages in your browser. Choose the first number, page range, position, font size and a pattern for each printed label.",
+      "h1": "PDF page numbering",
+      "guide": "Select a PDF and the pages to number. Put {n} where the number should appear in your pattern, then set the starting value.",
+      "example": "For pages 2-4 and a starting number of 1, the three labels read 1, 2 and 3. The first page has no label.",
+      "faq": [
+        [
+          "Why is the same text repeated?",
+          "The counter only replaces {n}. A pattern without that placeholder prints the same label on each selected page."
+        ]
+      ],
+      "queries": [
+        "number PDF pages",
+        "start numbering after cover"
+      ]
+    },
+    "pdf-reorder": {
+      "title": "Reorder PDF pages and save a new document",
+      "description": "Change the order of PDF pages using thumbnails or a custom sequence. Review the new page order and export a copy on your device.",
+      "h1": "Reorder PDF pages",
+      "guide": "Open the file and move thumbnails up or down. Alternatively enter all page numbers in the desired order, separated by commas.",
+      "example": "In a three-page file, enter 3,1,2 to move the last page to the front while keeping the other two in order.",
+      "faq": [
+        [
+          "Can I leave out a page?",
+          "The list must cover every original page. Use each page number once to describe the full new order."
+        ]
+      ],
+      "queries": [
+        "rearrange PDF pages",
+        "move pages in PDF"
+      ]
+    },
+    "pdf-to-text": {
+      "title": "Extract text from a PDF or selected pages",
+      "description": "Copy the existing text layer of a PDF into plain text. Extract a page range in the browser without sending the document to a server.",
+      "h1": "PDF to text",
+      "guide": "Select a PDF and enter the pages to read. Run extraction and compare the output with the original layout.",
+      "example": "For a report, use 2-4,7 to extract three pages and the appendix on page seven. Check the reading order of columns.",
+      "faq": [
+        [
+          "Why is the result empty for a scan?",
+          "A scanned page can be just a picture. Export that page as an image and use OCR to recognize the characters."
+        ]
+      ],
+      "queries": [
+        "PDF to text converter",
+        "copy text from PDF"
+      ]
+    },
+    "pdf-sign": {
+      "title": "Place a visible signature on a PDF page",
+      "description": "Draw a signature or add a PNG image to a selected PDF page. Adjust its size and position locally and save a visually signed copy.",
+      "h1": "Visual PDF signature",
+      "guide": "Choose the page, draw or select the signature and set the horizontal and vertical offsets. Keep the entire image inside the page.",
+      "example": "For a signature line near the bottom, try X at 60%, Y at 80% and width at 20%. Check the exported page for alignment.",
+      "faq": [
+        [
+          "Does this verify the identity of the signer?",
+          "The result contains a visible image. It has no cryptographic proof of identity or protection against later edits."
+        ]
+      ],
+      "queries": [
+        "draw signature on PDF",
+        "insert PNG signature"
+      ]
+    },
+    "ocr": {
+      "title": "Image to text with OCR in your browser",
+      "description": "Recognize printed text in a photo or screenshot. Choose the recognition language and copy the extracted text after checking it for errors.",
+      "h1": "Image OCR",
+      "guide": "Add a clear image and select the language of the printed material. The first run downloads the recognition engine and language data.",
+      "example": "For a receipt, crop to the printed area and keep lines horizontal. Compare totals and decimal points with the photo.",
+      "faq": [
+        [
+          "Why are letters and numbers confused?",
+          "Small characters, shadows and the wrong language can cause errors. Try a sharper picture with even lighting."
+        ]
+      ],
+      "queries": [
+        "extract text from image",
+        "photo to text converter"
+      ]
+    },
+    "csv-to-json": {
+      "title": "CSV to JSON converter with column headers",
+      "description": "Convert CSV rows into a JSON array in your browser. Choose the separator and decide whether the first row contains property names.",
+      "h1": "CSV to JSON",
+      "guide": "Paste a table or import a CSV file. Match the delimiter to the source and enable headers if the first row names the columns.",
+      "example": "A header city,id followed by Rome,007 produces an object with two string values. The leading zeros are preserved.",
+      "faq": [
+        [
+          "Why must headers be unique?",
+          "Each column becomes a property of the same object. Rename duplicate or empty headers before converting."
+        ]
+      ],
+      "queries": [
+        "convert CSV to JSON array",
+        "CSV file to JSON"
+      ]
+    },
+    "json-to-csv": {
+      "title": "JSON to CSV converter for arrays of objects",
+      "description": "Turn a JSON array into a delimited table. Select columns, flatten nested objects or keep them as JSON values inside spreadsheet cells.",
+      "h1": "JSON to CSV",
+      "guide": "Paste an array of objects. Choose the separator, column names and the treatment of nested data before exporting.",
+      "example": "Flatten a customer record with an address object. The city inside it becomes a column such as address.city.",
+      "faq": [
+        [
+          "Why do some cells start with an apostrophe?",
+          "Formula protection prefixes values that a spreadsheet could interpret as formulas. Check these fields before importing the CSV elsewhere."
+        ]
+      ],
+      "queries": [
+        "convert JSON to CSV",
+        "flatten JSON for a spreadsheet"
+      ]
+    },
+    "csv-editor": {
+      "title": "Edit CSV files online in a spreadsheet",
+      "description": "Open a delimited file in an editable grid. Review rows, change cell values and download a revised CSV with optional formula protection.",
+      "h1": "CSV editor",
+      "guide": "Select the correct delimiter, load the data into the table and edit the cells. Export and review the new file.",
+      "example": "If each line appears in a single cell, try a semicolon instead of a comma. The columns should line up under their headings.",
+      "faq": [
+        [
+          "How large can the editable grid be?",
+          "The editor shows up to 500 rows and 50 columns. Check the size of the original table before using the exported copy."
+        ]
+      ],
+      "queries": [
+        "online CSV editor",
+        "edit CSV cells"
+      ]
+    },
+    "markdown": {
+      "title": "Markdown editor with a local preview",
+      "description": "Write Markdown, open a local document and preview headings, lists and emphasis in the browser. Download the original Markdown source.",
+      "h1": "Markdown editor",
+      "guide": "Enter Markdown and generate the preview. Compare paragraph breaks and heading levels before saving the source.",
+      "example": "Start a line with ## followed by a space and a title. The preview shows a second-level heading.",
+      "faq": [
+        [
+          "Why is an external image missing?",
+          "The preview blocks external resources and scripts. Export preserves the source, so review it before publishing elsewhere."
+        ]
+      ],
+      "queries": [
+        "preview Markdown online",
+        "edit a Markdown file"
+      ]
+    },
+    "sql-formatter": {
+      "title": "SQL formatter for PostgreSQL, MySQL and SQLite",
+      "description": "Make a SQL query easier to read with consistent indentation. Choose a database dialect and format the statement without executing it.",
+      "h1": "SQL formatter",
+      "guide": "Paste the statement and select the dialect used by your database. Set the indentation and compare the formatted clauses.",
+      "example": "Format a query with two joins. Separating the conditions makes it easier to see which table each join refers to.",
+      "faq": [
+        [
+          "Does formatting prove a query will run?",
+          "The formatter has no connection to your database. It cannot verify table names, permissions or the results of a query."
+        ]
+      ],
+      "queries": [
+        "format SQL online",
+        "SQL query beautifier"
+      ]
+    },
+    "css-formatter": {
+      "title": "CSS formatter for readable stylesheets",
+      "description": "Expand compact CSS into indented rules. Format selectors and declarations in your browser, then copy or save the revised stylesheet.",
+      "h1": "CSS formatter",
+      "guide": "Paste CSS or open a stylesheet. Choose the indentation, format the rules and review the result before replacing the original.",
+      "example": "Try a rule with margin, padding and color on one line. The formatted output separates the declarations for comparison.",
+      "faq": [
+        [
+          "Does formatting remove unused styles?",
+          "The formatter only processes the supplied CSS. It does not inspect the pages that use those selectors."
+        ]
+      ],
+      "queries": [
+        "beautify CSS online",
+        "format minified CSS"
+      ]
+    },
+    "js-formatter": {
+      "title": "JavaScript formatter for readable source code",
+      "description": "Reformat JavaScript files and snippets with consistent indentation. The browser parses the source locally without running the script.",
+      "h1": "JavaScript formatter",
+      "guide": "Paste JavaScript, choose the indentation and format the code. Review the result or correct any reported syntax errors.",
+      "example": "Format a compact function with nested conditions. Indentation makes it easier to match each branch with its closing brace.",
+      "faq": [
+        [
+          "Will formatting restore original variable names?",
+          "Minification can replace meaningful names with short ones. Formatting changes the layout but cannot recover the original names."
+        ]
+      ],
+      "queries": [
+        "beautify JavaScript",
+        "format JS online"
+      ]
+    },
+    "yaml-to-json": {
+      "title": "YAML to JSON converter with local parsing",
+      "description": "Convert a YAML document to indented JSON. Check nested mappings, lists and simple values in the browser without uploading the configuration.",
+      "h1": "YAML to JSON",
+      "guide": "Paste a YAML document, check its indentation and convert it. Review the data types in the JSON before copying.",
+      "example": "A YAML entry such as active: true becomes a Boolean property. Quote the value in YAML if your application expects text.",
+      "faq": [
+        [
+          "Why are duplicate keys rejected?",
+          "An object cannot reliably preserve two different values under the same name. Make the keys distinct or use a list."
+        ]
+      ],
+      "queries": [
+        "convert YAML to JSON online",
+        "YAML configuration to JSON"
+      ]
+    },
+    "css-shadow": {
+      "title": "CSS shadow generator for boxes and text",
+      "description": "Preview custom shadows for text and boxes. Set offsets, blur, color and multiple layers, then copy the generated CSS declaration.",
+      "h1": "CSS shadow generator",
+      "guide": "Choose a shadow type. Enter horizontal offset, vertical offset, blur, spread and hex color on each line. Review the preview.",
+      "example": "Try 0 4 12 0 #80611F for a box. The shadow shifts down four pixels with no horizontal offset.",
+      "faq": [
+        [
+          "Why does spread have no effect on text?",
+          "CSS text shadows use offsets, blur and color. The spread value and the inset option apply only to boxes."
+        ]
+      ],
+      "queries": [
+        "box shadow generator",
+        "CSS text shadow"
+      ]
+    },
+    "cron": {
+      "title": "Cron expression generator with next run times",
+      "description": "Build a five-field cron expression and preview the next five runs in a selected time zone. Check daily and weekly schedules before use.",
+      "h1": "Cron generator",
+      "guide": "Fill in minute, hour, day of month, month and weekday. Choose the time zone used by your scheduler and generate the expression.",
+      "example": "For a daily run at 09:30 enter 30 9 * * * across the five fields. Verify the dates in the preview.",
+      "faq": [
+        [
+          "Why are there more runs than expected?",
+          "When both day fields are restricted, a match in either field triggers a run. Check whether one of them should be a wildcard."
+        ]
+      ],
+      "queries": [
+        "cron schedule builder",
+        "next cron run"
+      ]
+    },
+    "gitignore": {
+      "title": "Generate a .gitignore file from project templates",
+      "description": "Combine ignore patterns for operating systems, editors and development tools. Review the rules and save a .gitignore file for your repository.",
+      "h1": "Gitignore generator",
+      "guide": "Select the templates that match the project and your editor. Check the generated patterns before adding them to the repository.",
+      "example": "Selecting Node and Python includes node_modules/ and .venv/. Repeated entries appear only once.",
+      "faq": [
+        [
+          "Why is an ignored file still visible in Git?",
+          "Ignore rules affect untracked paths. Files already tracked remain part of the repository until you change their tracking status."
+        ]
+      ],
+      "queries": [
+        "gitignore generator",
+        "Git ignore templates"
+      ]
+    },
+    "robots": {
+      "title": "Robots.txt generator for crawler access rules",
+      "description": "Create a robots.txt file with a user agent, allowed and excluded paths and a sitemap URL. Review the directives before publishing.",
+      "h1": "Robots.txt generator",
+      "guide": "Enter the crawler name or a wildcard, list paths starting with a slash and add the absolute address of the sitemap.",
+      "example": "For all crawlers, use * and place /tmp/ in the excluded paths. The rule applies to that directory on the same host.",
+      "faq": [
+        [
+          "Does a crawl rule protect private data?",
+          "No. A robots file is public and voluntary. Use authentication to restrict access to private resources."
+        ]
+      ],
+      "queries": [
+        "create robots.txt",
+        "sitemap directive for robots.txt"
+      ]
+    },
+    "meta-tags": {
+      "title": "Meta tag generator for SEO and Open Graph",
+      "description": "Generate HTML for the page title, description, canonical URL and social previews. Check the preview and copy the tags into your page.",
+      "h1": "Meta tag generator",
+      "guide": "Enter the page title, description and preferred URL. Add a public image URL if needed, then review the generated tags.",
+      "example": "For a translated article, use that translation’s own URL. Check that the canonical and social URL point to the same page.",
+      "faq": [
+        [
+          "Should I add a second canonical tag?",
+          "Keep one clear canonical link. If your template already supplies one, update it instead of appending a duplicate."
+        ]
+      ],
+      "queries": [
+        "Open Graph generator",
+        "canonical tag generator"
+      ]
+    },
+    "csp": {
+      "title": "Content Security Policy header generator",
+      "description": "Build a CSP header for scripts, images, styles and connections. Review the source list for each directive before deploying the policy.",
+      "h1": "CSP generator",
+      "guide": "List the origins each resource type needs. Generate the header and test it in report-only mode on the intended site.",
+      "example": "A page that loads pictures from its own domain and a media host needs both sources in the image directive.",
+      "faq": [
+        [
+          "Does generating the header change my site?",
+          "The result is a draft. Your server must send the policy, and you should review reports for blocked resources before enforcement."
+        ]
+      ],
+      "queries": [
+        "CSP generator",
+        "content security policy builder"
+      ]
+    },
+    "htpasswd": {
+      "title": "Generate a bcrypt entry for an htpasswd file",
+      "description": "Create a username and bcrypt hash for HTTP authentication. Set the cost and copy the resulting htpasswd entry from your browser.",
+      "h1": "Htpasswd generator",
+      "guide": "Enter a username without a colon and a password of up to 72 UTF-8 bytes. Choose a cost and generate the line. The input is visible.",
+      "example": "For a staging account, enter its name and a unique password. The output contains the name, a colon and a bcrypt hash.",
+      "faq": [
+        [
+          "Why does the hash change on each run?",
+          "A new salt changes the output even for the same password. Keep the generated entry private."
+        ]
+      ],
+      "queries": [
+        "bcrypt htpasswd generator",
+        "create htpasswd entry"
+      ]
+    },
+    "nginx-generator": {
+      "title": "Nginx configuration generator for HTTPS sites",
+      "description": "Draft an Nginx server block for static files, a reverse proxy or an HTTPS redirect. Review paths and certificate settings before deployment.",
+      "h1": "Nginx generator",
+      "guide": "Choose a template, enter the domain and provide the paths or upstream address it requires. Validate the saved configuration with nginx -t.",
+      "example": "For a local app on port 3000, select reverse proxy and set the upstream to http://127.0.0.1:3000. Review the generated proxy destination.",
+      "faq": [
+        [
+          "Does the tool reload the web server?",
+          "It produces configuration text only. Check it against existing server blocks and listeners before applying any changes."
+        ]
+      ],
+      "queries": [
+        "Nginx reverse proxy generator",
+        "HTTPS redirect configuration"
+      ]
+    },
+    "download-time": {
+      "title": "Download time calculator for files and transfers",
+      "description": "Estimate how long a download takes from the file size and connection speed. Compare decimal and binary units and see seconds, minutes and hours.",
+      "h1": "Download time calculator",
+      "guide": "Enter the file size and select its unit. Enter a sustained transfer speed and check whether it is measured in bits or bytes per second.",
+      "example": "At 100 Mbps, a 1 GB file takes 80 seconds under ideal conditions. A 1 GiB file takes about 86 seconds.",
+      "faq": [
+        [
+          "Why does a real transfer take longer?",
+          "Protocol overhead, congestion and server limits reduce the useful data rate. Use a recent measured speed for a closer estimate."
+        ]
+      ],
+      "queries": [
+        "file transfer time calculator",
+        "download duration by speed"
+      ]
+    },
+    "bandwidth": {
+      "title": "Bandwidth calculator for network data usage",
+      "description": "Estimate the amount of data transferred at a given speed over seconds, minutes or hours. Compare traffic in bytes, GB and GiB.",
+      "h1": "Network traffic",
+      "guide": "Choose the average bit rate and enter the duration. Select the time unit and calculate the total volume.",
+      "example": "A constant stream of 8 Mbps for one hour transfers 3.6 GB. This is roughly 3.35 GiB.",
+      "faq": [
+        [
+          "Why are the GB and GiB values different?",
+          "One GB is a billion bytes. One GiB is 1,073,741,824 bytes, so the same traffic has a smaller number in GiB."
+        ]
+      ],
+      "queries": [
+        "calculate network traffic",
+        "data usage per hour"
+      ]
+    },
+    "mtu": {
+      "title": "Effective MTU calculator for network tunnels",
+      "description": "Subtract encapsulation overhead from a link MTU. Estimate the packet size available inside a tunnel and compare different header sizes.",
+      "h1": "MTU calculator",
+      "guide": "Enter the link MTU in bytes. Add up the extra headers used by your tunnel and enter their combined size.",
+      "example": "With a link MTU of 1500 bytes and 60 bytes of extra headers, the inner packet can occupy up to 1440 bytes.",
+      "faq": [
+        [
+          "Does this measure the path MTU?",
+          "It only uses the two values you enter. Another link along the route may impose a smaller limit."
+        ]
+      ],
+      "queries": [
+        "tunnel MTU calculator",
+        "packet overhead calculation"
+      ]
+    },
+    "ports": {
+      "title": "Common TCP and UDP port numbers by service",
+      "description": "Find common port assignments by number, protocol or service name. Compare TCP and UDP entries in a local reference without scanning hosts.",
+      "h1": "Port reference",
+      "guide": "Search by port number or service name and compare the protocol column for matching entries.",
+      "example": "Look up 443 to see HTTPS over TCP and QUIC over UDP. The same number can serve different transports.",
+      "faq": [
+        [
+          "Does a listed port mean a service is running?",
+          "The table shows common assignments. It does not connect to a machine or check whether a port is open."
+        ]
+      ],
+      "queries": [
+        "TCP port list",
+        "UDP service reference"
+      ]
+    },
+    "ufw-generator": {
+      "title": "UFW rule generator for TCP and UDP ports",
+      "description": "Prepare a UFW command for a port or range. Choose an action, transport protocol and optional source network, then review the command locally.",
+      "h1": "UFW generator",
+      "guide": "Select the intended action and protocol, specify the port and check the source prefix. Review existing access rules before any change.",
+      "example": "For an internal web service, compare a rule for TCP port 443 restricted to 192.168.1.0/24 with one that has no source filter.",
+      "faq": [
+        [
+          "Are the firewall rules applied automatically?",
+          "Only command text is produced. Check that remote administration and recovery access will remain available before applying a rule."
+        ]
+      ],
+      "queries": [
+        "UFW firewall commands",
+        "UFW port range rule"
+      ]
+    },
+    "spf-generator": {
+      "title": "SPF record generator for email domains",
+      "description": "Build a DNS TXT record for authorized email senders. Include IPv4 or IPv6 addresses and provider domains and review the direct DNS lookup count.",
+      "h1": "SPF generator",
+      "guide": "List the permitted sources, add the provider domains required by your mail service and choose the final policy. Review the TXT value.",
+      "example": "For one mail provider, add its domain in the include field. The generated entry references that provider’s SPF policy.",
+      "faq": [
+        [
+          "Does the counter include nested lookups?",
+          "It counts direct mechanisms in the form. Included policies can trigger more lookups, so check the full chain before publishing a single SPF record."
+        ]
+      ],
+      "queries": [
+        "create SPF TXT record",
+        "SPF include generator"
+      ]
+    },
+    "dmarc-generator": {
+      "title": "DMARC record generator for DNS email policies",
+      "description": "Create a DMARC TXT record with domain and subdomain policies, alignment settings and reporting addresses. Review the generated DNS name and value.",
+      "h1": "DMARC generator",
+      "guide": "Enter the sending domain, select the policy and add a mailbox for aggregate reports. Review the alignment settings.",
+      "example": "For example.com, the policy is published at _dmarc.example.com. A monitoring policy uses p=none.",
+      "faq": [
+        [
+          "Why might an external mailbox receive no reports?",
+          "A reporting address on a different domain can require authorization from that domain. Verify its DNS configuration and mailbox settings."
+        ]
+      ],
+      "queries": [
+        "create DMARC TXT record",
+        "DMARC reporting address"
+      ]
+    },
+    "email-headers": {
+      "title": "Email header analyzer for delivery routes",
+      "description": "Inspect Received lines, sender addresses and authentication results in raw email headers. Estimate delays between mail servers locally.",
+      "h1": "Email header analyzer",
+      "guide": "Copy the original message headers, including the timestamps. Paste them into the form and compare the routing entries.",
+      "example": "If consecutive servers recorded arrival at 10:00:00 and 10:00:03 in the same time zone, the estimated delay is three seconds.",
+      "faq": [
+        [
+          "Why can a delay be negative?",
+          "Server clocks can disagree and headers may be forged. Treat the calculated times as evidence to review alongside trusted mail logs."
+        ]
+      ],
+      "queries": [
+        "analyze email headers",
+        "mail delivery delay"
+      ]
+    },
+    "mx-lookup": {
+      "title": "MX Lookup – Check Domain MX Records",
+      "description": "Look up mail servers for a domain and compare MX priorities and DNS cache time. Distinguish missing records from an explicit null MX.",
+      "h1": "MX lookup",
+      "guide": "Enter the domain after the at sign in the email address. Run the DNS lookup and compare the numbers next to each mail server.",
+      "example": "If one host has priority 10 and another 20, mail delivery normally tries the host with value 10 first.",
+      "faq": [
+        [
+          "Does a null MX mean a lookup failed?",
+          "A null MX explicitly states that a domain does not accept mail. An empty answer is different. This check does not connect to SMTP or verify a mailbox."
+        ]
+      ],
+      "queries": [
+        "MX record checker",
+        "mail server lookup",
+        "DNS MX lookup",
+        "check MX records",
+        "domain MX checker",
+        "email DNS records"
+      ]
+    },
+    "certificate-decoder": {
+      "title": "Decode an X.509 certificate from PEM or DER",
+      "description": "Inspect a certificate locally. Read the subject, issuer, alternative names, validity dates and SHA-256 fingerprint from a PEM or DER certificate.",
+      "h1": "Certificate decoder",
+      "guide": "Paste the public certificate in PEM form or choose a certificate file. Review the names and dates. Keep private keys out of the input.",
+      "example": "Decode two certificates with the same subject and compare their fingerprints. Different fingerprints mean the certificate files represent different certificates.",
+      "faq": [
+        [
+          "Does decoding confirm trust?",
+          "The decoder reads fields without contacting the server or checking revocation. A live TLS check is needed to inspect the served certificate."
+        ]
+      ],
+      "queries": [
+        "PEM certificate decoder",
+        "view X.509 certificate"
+      ]
+    },
+    "voltage-divider": {
+      "title": "Voltage divider calculator for two resistors",
+      "description": "Calculate the unloaded output voltage of a resistor divider or solve for one resistance. Check the divider current for the chosen values.",
+      "h1": "Voltage divider",
+      "guide": "Choose the unknown value and enter the supply voltage. Fill in the known resistances in ohms or the desired output voltage.",
+      "example": "With 12 V and two equal 10 kΩ resistors, the ideal output is 6 V. The current through the divider is 0.6 mA.",
+      "faq": [
+        [
+          "Why does the measured voltage drop under load?",
+          "The load sits in parallel with the lower resistor and reduces the effective resistance. The model assumes an unloaded output."
+        ]
+      ],
+      "queries": [
+        "resistor divider formula",
+        "calculate output voltage"
+      ]
+    },
+    "led-resistor": {
+      "title": "LED series resistor and power calculator",
+      "description": "Estimate the current-limiting resistor for a string of LEDs. Enter supply voltage, forward voltage and target current to calculate heat dissipation.",
+      "h1": "LED resistor calculator",
+      "guide": "Enter the voltage of one LED, the number in series and the current in milliamps. Check the remaining voltage across the resistor.",
+      "example": "For a 5 V supply, one 2 V LED and 20 mA, the calculated resistance is 150 Ω. Dissipation is 0.06 W.",
+      "faq": [
+        [
+          "Why must the supply exceed the LED voltage sum?",
+          "The resistor needs a positive voltage drop to limit current. Check real component tolerances and the power rating before choosing a part."
+        ]
+      ],
+      "queries": [
+        "LED resistor value",
+        "LED current limiting resistor"
+      ]
+    },
+    "circuit-calculator": {
+      "title": "Series and parallel component calculator",
+      "description": "Find the equivalent resistance or capacitance of components connected in series or parallel. Enter resistor values in ohms or capacitors in µF.",
+      "h1": "Circuit calculator",
+      "guide": "Select resistors or capacitors and the connection type. Enter the component values separated by commas and calculate the equivalent value.",
+      "example": "Two 100 Ω resistors give 200 Ω in series and 50 Ω in parallel. Compare both options with the same input list.",
+      "faq": [
+        [
+          "Do capacitors combine like resistors?",
+          "Capacitances add in parallel. For a series connection add their reciprocals and take the reciprocal of the sum."
+        ]
+      ],
+      "queries": [
+        "parallel resistance calculator",
+        "series capacitance calculator"
+      ]
+    },
+    "battery-calculator": {
+      "title": "Battery pack voltage, capacity and energy",
+      "description": "Estimate nominal volts, ampere-hours and watt-hours from cell ratings. Compare the effect of series and parallel groups in a battery pack.",
+      "h1": "Battery capacity",
+      "guide": "Enter the voltage and capacity of a single cell, then the numbers in series and parallel. Calculate the nominal pack values.",
+      "example": "With 3.7 V and 3 Ah cells in a 3S2P layout, the result is 11.1 V and 6 Ah, equivalent to 66.6 Wh.",
+      "faq": [
+        [
+          "Why does a series connection leave Ah unchanged?",
+          "The same current passes through each cell in series. Voltages add in series, while parallel branches increase the nominal charge capacity."
+        ]
+      ],
+      "queries": [
+        "battery capacity calculator",
+        "battery pack watt hours"
+      ]
+    },
+    "ups-calculator": {
+      "title": "UPS runtime calculator for battery backup",
+      "description": "Estimate how long a UPS can power a load. Account for battery capacity, voltage, inverter efficiency and the usable fraction of stored energy.",
+      "h1": "UPS runtime calculator",
+      "guide": "Enter battery voltage and ampere-hours, load in watts, efficiency and usable percentage. Compare the energy with the estimated runtime.",
+      "example": "A 12 V, 9 Ah battery with 85% efficiency and 80% usable capacity yields about 73 Wh, or 44 minutes at 100 W.",
+      "faq": [
+        [
+          "Why can actual backup time be shorter?",
+          "Battery age, temperature, discharge rate and equipment cutoffs affect the available energy. Compare with the manufacturer’s runtime data."
+        ]
+      ],
+      "queries": [
+        "battery backup time",
+        "UPS load calculator"
+      ]
+    },
+    "electricity-cost": {
+      "title": "Electricity cost calculator by appliance",
+      "description": "Estimate daily energy use and daily, monthly and yearly costs from power, hours of operation and the price per kilowatt-hour.",
+      "h1": "Electricity cost",
+      "guide": "Enter the average power in watts, daily hours and tariff. Set the number of days in the month and choose the currency.",
+      "example": "A 1000 W appliance used four hours a day consumes 4 kWh per day. At 0.20 per kWh, a 30-day month costs 24 currency units.",
+      "faq": [
+        [
+          "Why might the bill be different?",
+          "The estimate uses a single rate and a fixed daily load. Standing charges, changing tariffs and variable power use are outside the calculation."
+        ]
+      ],
+      "queries": [
+        "calculate electricity consumption",
+        "appliance running cost"
+      ]
+    },
+    "raid-calculator": {
+      "title": "RAID Calculator – Calculate Usable Storage",
+      "description": "Compare RAID 0, 1, 5, 6 and 10. Estimate usable capacity, raw storage and disk failure tolerance for equal or mixed drive sizes.",
+      "h1": "RAID calculator",
+      "guide": "RAID combines disks to distribute data or keep redundant copies. Select the level and number of disks. Enter a common size or list each disk separately in the same unit.",
+      "example": "Four 4 TB disks provide 16 TB raw. RAID 5 leaves 12 TB usable and RAID 6 leaves 8 TB. That is 75% versus 50% before formatting.",
+      "faq": [
+        [
+          "Why does 12 TB appear as about 10.91 TiB?",
+          "One TB is 10¹² bytes and one TiB is 2⁴⁰ bytes. The same capacity has different numerical values. Formatting and metadata may reduce the space further."
+        ]
+      ],
+      "queries": [
+        "RAID capacity calculator",
+        "RAID 5 vs RAID 6",
+        "RAID disk calculator",
+        "RAID size calculator",
+        "RAID storage calculator",
+        "RAID 0 calculator",
+        "RAID 1 calculator",
+        "RAID 5 calculator",
+        "RAID 6 calculator",
+        "RAID 10 calculator",
+        "RAID usable capacity",
+        "RAID storage efficiency",
+        "disk array calculator"
+      ]
+    },
+    "video-storage": {
+      "title": "Video file size and recording time calculator",
+      "description": "Estimate video size in GB and GiB from duration and audio and video bitrates. Find how many hours of footage fit on your storage device.",
+      "h1": "Video storage",
+      "guide": "Enter the video rate in Mbps, audio rate in kbps and duration in minutes. Set the available capacity in GB to estimate recording time.",
+      "example": "One hour at 8 Mbps with 128 kbps audio needs about 3.66 GB. Increasing either bitrate increases the size.",
+      "faq": [
+        [
+          "Does resolution alone determine the file size?",
+          "The estimate uses the combined bitrate. Variable compression, container overhead and changes in scene complexity can affect the actual size."
+        ]
+      ],
+      "queries": [
+        "video storage calculator",
+        "recording time by bitrate"
+      ]
+    },
+    "audio-size": {
+      "title": "Audio file size calculator for PCM and bitrate",
+      "description": "Estimate audio storage in MB and MiB. Compare uncompressed PCM from sample rate, bit depth and channels with a compressed audio bitrate.",
+      "h1": "Audio file size",
+      "guide": "Select PCM or compressed audio. Enter the duration in seconds and either the sampling parameters or the encoded bitrate.",
+      "example": "Three minutes at 320 kbps give about 7.2 MB. Stereo PCM at 48 kHz and 16 bits takes about 34.56 MB for the same duration.",
+      "faq": [
+        [
+          "Why is the estimate slightly different from my file?",
+          "Headers, artwork and metadata add bytes. For a variable bitrate recording use the average bitrate over the entire track."
+        ]
+      ],
+      "queries": [
+        "PCM file size",
+        "audio bitrate calculator"
+      ]
+    },
+    "ppi": {
+      "title": "PPI Calculator – Screen Pixel Density",
+      "description": "Calculate pixels per inch and pixel pitch from the screen resolution and diagonal. Compare the density of a phone, laptop or desktop monitor.",
+      "h1": "PPI calculator",
+      "guide": "Enter the physical width and height in pixels and the diagonal in inches. PPI is the number of pixels per inch along the display.",
+      "example": "A 24-inch 1920 × 1080 monitor has about 92 PPI. A 6.1-inch 2532 × 1170 phone has about 457 PPI. Higher density means smaller pixels.",
+      "faq": [
+        [
+          "What is the difference between PPI and DPI?",
+          "PPI describes screen pixels per inch. DPI describes dots per inch produced by a printer. Changing interface scaling leaves the physical pixel density unchanged."
+        ],
+        [
+          "How do I calculate pixel pitch?",
+          "Divide the diagonal resolution in pixels by the physical diagonal in inches. The distance between adjacent pixel centers in millimeters is 25.4 divided by the PPI value."
+        ]
+      ],
+      "queries": [
+        "pixel density calculator",
+        "monitor PPI calculator",
+        "screen PPI calculator",
+        "pixels per inch calculator",
+        "display pixel density",
+        "monitor pixel density"
+      ]
+    }
+  }
+}

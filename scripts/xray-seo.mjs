@@ -1,4 +1,3 @@
-import {escapeHTML as esc} from '../frontend/lib/json.js';
 
 const rows = {
 en: 'Xray Config Generator for Remnawave & 3x-ui|Free online Xray JSON configuration generator and editor for Xray-core, Remnawave and 3x-ui. Create, edit and export configurations locally in your browser.|Preparing Xray configurations for panels|Export a standalone Xray-core configuration or start from an existing panel template. For a Remnawave Config Profile, use server JSON and review inbound tags, listen addresses, and file paths for the Node.|How to generate an Xray JSON configuration?|Choose server, client, or pair. Set the protocol, transport, and security options, then generate and download the JSON. Validate it with the target version of Xray-core.|How to create a Remnawave Config Profile?|Create a Config Profile in the panel and paste the adapted server JSON into its editor. Assign the profile to a Node, enable the intended inbounds, then configure the corresponding Hosts and Internal Squads.|Can I use generated configurations with 3x-ui?|Use the JSON as a reference. 3x-ui combines its Xray template with inbounds and clients managed by the panel. Transfer supported settings for your version and keep the panel-managed entries. The export is not a panel backup or a direct inbound import.|Is my configuration processed locally?|Is the Xray Config Generator free?',
@@ -19,5 +18,5 @@ export function xraySEO(lang, locale) {
   if (values?.length !== 12 || values.some(value => !value.trim())) throw Error('Incomplete Xray SEO locale: ' + lang);
   const [title, description, heading, intro, generateQ, generateA, profileQ, profileA, panelQ, panelA, localQ, freeQ] = values;
   const faq = [[generateQ,generateA],[profileQ,profileA+' '+locale['xray.panelUsers']],[panelQ,panelA],[localQ,locale.faqLocalA],[freeQ,locale['xray.freeAnswer']]];
-  return {title,description,html:`<div><h2>${esc(heading)}</h2><p>${esc(intro)}</p></div><div><h2>${esc(locale.faq)}</h2>${faq.map(([q,a])=>`<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`};
+  return {title,description,heading,intro,faq};
 }

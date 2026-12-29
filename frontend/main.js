@@ -1,11 +1,6 @@
-import {$,t,pageData,icon} from './lib/ui.js';
+import {$,pageData,icon} from './lib/ui.js';
 import './analytics.js';
 const safeStore=(key,value)=>{try{localStorage.setItem(key,value);}catch{}};
-if(pageData.root){
-  const supported=new Set(pageData.languages);
-  let preferred;try{preferred=localStorage.getItem('kelvorian-language');}catch{}
-  if(supported.has(preferred)&&preferred!==pageData.lang)location.replace('/'+preferred+'/'+location.search+location.hash);
-}else safeStore('kelvorian-language',pageData.lang);
 const themeSelect=$('#theme-select');let stored='system';try{stored=localStorage.getItem('kelvorian-theme')||'system';}catch{}
 if(themeSelect)themeSelect.value=stored;
 function applyTheme(value){const dark=value==='dark'||value==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';const symbol=$('#theme-icon');if(symbol)symbol.innerHTML=icon(dark?'moon':'sun');document.querySelector('meta[name=theme-color]').content=dark?'#0b0b0b':'#fffaf0';}
@@ -14,8 +9,12 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>stored=
 $('#language-select')?.addEventListener('change',e=>{
   const lang=e.target.value;
   const alternate=document.querySelector(`link[hreflang="${lang}"]`);
-  if(!alternate)return;
   safeStore('kelvorian-language',lang);
+  if(pageData.page==='404'){
+    location.href=lang===pageData.defaultLanguage?'/':'/'+lang+'/';
+    return;
+  }
+  if(!alternate)return;
   location.href=new URL(alternate.href).pathname;
 });
 const search=$('#tool-search'),categoryButtons=[...document.querySelectorAll('[data-category-filter]')],cards=[...document.querySelectorAll('.catalog [data-tool]')];let category='all';
@@ -25,7 +24,8 @@ document.addEventListener('keydown',e=>{if((e.key==='/'||e.ctrlKey&&e.key==='k')
 function connectivity(){const banner=$('#offline-banner');if(banner)banner.hidden=navigator.onLine;}
 addEventListener('online',connectivity);addEventListener('offline',connectivity);connectivity();
 let installPrompt;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.querySelectorAll('[data-install]').forEach(b=>b.hidden=false);});document.querySelectorAll('[data-install]').forEach(btn=>btn.addEventListener('click',async()=>{if(!installPrompt)return;await installPrompt.prompt();installPrompt=null;document.querySelectorAll('[data-install]').forEach(b=>b.hidden=true);}));
-if('serviceWorker'in navigator){
+// Avoid competing with a measurement by filling an offline cache on this page.
+if('serviceWorker'in navigator && pageData.page!=='speedtest'){
  let registration;
  const cacheLanguage=()=>{const worker=navigator.serviceWorker.controller||registration?.active;if(worker){document.documentElement.dataset.pwa='caching';worker.postMessage({type:'CACHE_LANGUAGE',lang:pageData.lang});}};
  navigator.serviceWorker.addEventListener('message',event=>{if(event.data?.type==='LANGUAGE_CACHED'&&event.data.lang===pageData.lang){document.documentElement.dataset.pwa=event.data.success?'ready':'cache-failed';document.documentElement.dataset.pwaVersion=event.data.version;}});

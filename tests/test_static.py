@@ -28,8 +28,10 @@ def test_every_page_has_static_content_metadata_and_existing_local_links():
             title=re.search(r'<title>(.*?)</title>',source).group(1)
             assert title not in titles,(file,title)
             titles.add(title)
-            assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('rel')=='canonical'])==1
-            assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('hreflang')])==len(LANGS)+1
+            error = file.parent.name == '404'
+            assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('rel')=='canonical'])==(0 if error else 1)
+            assert len([attrs for tag,attrs in page.tags if tag=='link' and attrs.get('hreflang')])==(0 if error else len(LANGS)+1)
+            assert ('noindex' in source.split('</head>')[0]) == error
             assert any(attrs.get('name')=='description' and attrs.get('content') for tag,attrs in page.tags if tag=='meta')
             for tag,attrs in page.tags:
                 for key in ('href','src'):

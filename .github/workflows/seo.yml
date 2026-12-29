@@ -1,0 +1,36 @@
+name: Build and SEO
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ONNXRUNTIME_NODE_INSTALL: skip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: .asset-cache
+          key: runtime-${{ hashFiles('scripts/assets.lock.json') }}
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install -r requirements-dev.txt
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          SEO_CHECK_KEYWORDS: "1"
+      - name: Check HTTP routes with the official nginx image
+        run: |
+          docker run --rm -v "$PWD:/project:ro" -w /project --entrypoint sh nginx:stable-alpine \
+            -ec "apk add --no-cache python3 openssl && python3 scripts/seo_nginx.py"
+      - run: npm test
+      - run: npm run test:api

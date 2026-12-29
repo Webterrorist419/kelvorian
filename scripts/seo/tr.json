@@ -1,0 +1,1134 @@
+{
+  "exampleTitle": "Örnek ve sonuç",
+  "aboutProcessing": "Çoğu araç cihazınızda çalışır. IP, DNS, SSL ve hız testleri dahil olmak üzere ağ kontrolleri, sunucularla iletişim kurun. Siteyi bir uygulama olarak yükleyebilir ve önbelleğe alınmış yerel araçları çevrimdışı olarak kullanabilirsiniz.",
+  "raid": {
+    "title": "RAID düzeyleri ve kapasite formülleri",
+    "intro": "N, disk sayısıdır ve S, en küçük disk boyutudur. Kullanılabilir kapasitenin toplam ham kapasiteye bölünmesi depolama verimliliğini verir. Şekillere biçimlendirme ve denetleyici yükü dahil değildir.",
+    "minimum": "Minimum disk sayısı",
+    "usable": "Kullanılabilir kapasite",
+    "failures": "Disk hataları tolere edilir",
+    "stripe": "Şeritleme",
+    "mirror": "Aynalama",
+    "single": "Tek parite",
+    "double": "Çift parite",
+    "pairs": "Aynalanmış çiftler",
+    "perPair": "çift başına bir tane",
+    "note": "RAID 0 için tek disk karşılaştırma amacıyla kabul edilir. Şeritleme için en az iki disk gerekir. RAID 1 tek bir ayna kümesi kullanır. Aynalama için gösterilen değer, en az bir disk arızasına dayanılabileceğini belirtir. RAID 10 her çiftten bir disk kaybını kaldırabilir.",
+    "question": "RAID neden bir yedek değil?",
+    "answer": "Bir dosyayı silmek veya verilerin üzerine yazmak tüm diziyi etkiler. Bağımsız bir yedekleme tutun ve nasıl geri yükleneceğini test edin.",
+    "level": "RAID düzeyi"
+  },
+  "pages": {
+    "home": {
+      "title": "Dosya, kod ve ağ için ücretsiz araçlar",
+      "description": "Görüntüleri dönüştürün, PDF'leri düzenleyin, kodu biçimlendirin ve bağlantınızı kontrol edin. Katalogdan bir araç seçin ve hesap olmadan başlayın.",
+      "queries": [
+        "ücretsiz çevrimiçi araçlar",
+        "çevrimiçi hesap makineleri",
+        "ücretsiz tarayıcı yardımcı programları"
+      ]
+    },
+    "about": {
+      "title": "Çevrimiçi araçlarımız ve yerel işlememiz hakkında",
+      "description": "Kelvorian araçlarının hangileri tarayıcıda çalışır? Hangi testlerin sunucuya bağlandığını ve çevrimdışı araçları nasıl kullanacağınızı öğrenin.",
+      "queries": [
+        "Kelvorian'ın çalışma şekli",
+        "çevrimdışı araçlar"
+      ]
+    },
+    "privacy": {
+      "title": "Gizlilik politikası ve ziyaret istatistikleri",
+      "description": "Kelvorian'ın dosyaları, IP adreslerini, ağ isteklerini ve ziyaret istatistiklerini nasıl işlediğini ve tarayıcının cihazınızda neler sakladığını öğrenin.",
+      "queries": [
+        "Kelvorian'ın gizlilik politikası",
+        "veri işleme"
+      ]
+    },
+    "terms": {
+      "title": "Çevrimiçi araçların kullanım koşulları",
+      "description": "Ağ kontrolleri, tarayıcı uyumluluğu ve sonuçlara ilişkin sorumluluk sınırlamaları da dahil olmak üzere Kelvorian'ı kullanma koşullarını okuyun.",
+      "queries": [
+        "Kelvorian kullanım koşulları",
+        "kullanım sınırları"
+      ]
+    },
+    "qr": {
+      "title": "Bağlantılar, metin ve Wi-Fi için QR kod oluşturucu",
+      "description": "Bir web adresinden, metinden veya Wi-Fi ayarlarından bir QR kodu oluşturun. Renkleri ve hata düzeltmeyi özelleştirin, ardından PNG veya SVG dosyasını dışa aktarın.",
+      "h1": "QR kod oluşturucu",
+      "guide": "İçerik türünü seçin, alanlarını doldurun ve kodu oluşturun. Yazdırmadan önce tarayın.",
+      "example": "Kafe menüsü için sayfa URL'sini kodlayın ve SVG'yi indirin. Vektör görüntüsünün ölçeklendirilmesi karelerin keskin kalmasını sağlar.",
+      "faq": [
+        [
+          "Kodun taranması neden zor?",
+          "Kenarlığı net tutun ve açık renkli bir arka plan üzerinde koyu kareler kullanın. Daha kısa bir bağlantı aynı zamanda kodun yoğunluğunu da azaltır."
+        ]
+      ],
+      "queries": [
+        "Wi-Fi QR kodu oluştur",
+        "SVG'ye QR kodu"
+      ]
+    },
+    "convert": {
+      "title": "Görsel dönüştürücü – PNG, JPEG, WebP ve ICO",
+      "description": "Tarayıcınızda bir grup resmi PNG, JPEG, WebP, BMP, GIF, TIFF veya ICO'ya dönüştürün. Tek tek görüntüleri kaydedin veya bir ZIP arşivi indirin.",
+      "h1": "Görsel dönüştürücü",
+      "guide": "Resim ekleyin, çıktı formatını seçin ve JPEG veya WebP kalitesini ayarlayın. Dosyaları işleyin ve sonuçları indirin.",
+      "example": "Boş köşeleri korumak için şeffaf bir PNG logosunu WebP'ye dönüştürün. Karanlık bir arka planla karşılaştırın.",
+      "faq": [
+        [
+          "JPEG neden şeffaflığını kaybediyor?",
+          "JPEG'in alfa kanalı yoktur. Farklı arka planlarla harmanlanması gereken grafikler için PNG veya WebP'yi seçin."
+        ]
+      ],
+      "queries": [
+        "PNG'yi WebP'ye dönüştür",
+        "toplu görüntü dönüştürücü",
+        "PNG ve JPEG dönüştürme"
+      ]
+    },
+    "compress": {
+      "title": "JPEG, WebP ve PNG için görüntü sıkıştırıcı",
+      "description": "Kalite ve boyut kontrolleriyle resim dosyası boyutlarını azaltın. Yerel olarak kaydetmeden önce orijinali sıkıştırılmış görüntüyle karşılaştırın.",
+      "h1": "Görsel sıkıştırıcı",
+      "guide": "Dosyaları ve çıktı formatını seçin. Gerekirse maksimum boyutları ayarlayın ve ardından bildirilen boyutları karşılaştırın.",
+      "example": "1200 piksellik bir makalede 4000 piksellik bir fotoğraf için genişliği 1200 pikselle sınırlandırın. Kaliteyi daha da düşürmeden önce ince ayrıntıları kontrol edin.",
+      "faq": [
+        [
+          "Dosya neden büyüdü?",
+          "Kaynak görüntü zaten sıkıştırılmış olabilir. Formatları değiştirmek veya bir fotoğrafı kayıpsız PNG olarak kaydetmek, boyutu artırabilir."
+        ]
+      ],
+      "queries": [
+        "fotoğraf boyutunu küçült",
+        "JPEG'i çevrimiçi sıkıştır"
+      ]
+    },
+    "password": {
+      "title": "Uzunluk kontrollerine sahip rastgele şifre oluşturucu",
+      "description": "Yerel olarak bir veya daha fazla şifre oluşturun. Uzunluğu ve karakter gruplarını seçin ve yazmayı kolaylaştırmak için birbirine benzeyen karakterleri hariç tutun.",
+      "h1": "Parola oluşturucu",
+      "guide": "Uzunluğu ve miktarı ayarlayın. Hizmetinizin kabul ettiği karakterleri seçin, şifreleri oluşturun ve bunları bir şifre yöneticisine kaydedin.",
+      "example": "İki hesap için, 20 karakterlik iki farklı şifre oluşturun. Her hesap için ayrı bir sonuç kopyalayın.",
+      "faq": [
+        [
+          "Benzer karakterleri ne zaman hariç tutmalıyım?",
+          "Bu, kağıttan parola yazarken yardımcı olur. Bu aynı zamanda karakter setini de daraltır, dolayısıyla uzunluğu artırmayı düşünün."
+        ]
+      ],
+      "queries": [
+        "güçlü şifreler oluştur",
+        "benzer karakter içermeyen şifreler"
+      ]
+    },
+    "json": {
+      "title": "JSON biçimlendirici, doğrulayıcı ve küçültücü",
+      "description": "JSON verisini girintilerle düzenleyin, söz dizimini denetleyin veya boşlukları kaldırın. Metni yapıştırın ya da dosya açıp sonucu kaydedin.",
+      "h1": "JSON biçimlendirici",
+      "guide": "Kaynağı yapıştırın, girintiyi seçin ve doğrulamayı çalıştırın. Belgeyi gözden geçirmek üzere biçimlendirin veya kopyalamadan önce küçültün.",
+      "example": "Hangi alanların iç içe geçmiş her nesneye ait olduğunu görmek için bir API yanıtını iki boşlukla biçimlendirin.",
+      "faq": [
+        [
+          "Sondaki virgül neden hataya neden oluyor?",
+          "JSON, son dizi öğesinden veya nesne özelliğinden sonra virgül konulmasına izin vermez. Kaldırıp tekrar doğrulayın."
+        ]
+      ],
+      "queries": [
+        "JSON'u çevrimiçi doğrula",
+        "JSON'u küçült"
+      ]
+    },
+    "subnet": {
+      "title": "IPv4 ve IPv6 CIDR için alt ağ hesaplayıcısı",
+      "description": "IPv4 veya IPv6 adresi ve CIDR ön ekiyle ağ adresini, maskeyi, kullanılabilir adres aralığını ve toplam adres sayısını hesaplayın.",
+      "h1": "Alt ağ hesaplayıcı",
+      "guide": "Bir adres, ardından eğik çizgi ve önek uzunluğunu girin. Ağ sınırını ana bilgisayar aralığıyla karşılaştırın.",
+      "example": "192.168.1.10/24 için ağ 192.168.1.0'dir. 256 adres ve 254 sıradan ana bilgisayar adresi vardır.",
+      "faq": [
+        [
+          "Neden iki IPv4 adresi eksik?",
+          "IPv4 ağlarında ilk adres ağı tanımlar, son adres yayın için ayrılır. /31 ve /32 için özel kurallar geçerlidir."
+        ]
+      ],
+      "queries": [
+        "alt ağ maskesini hesapla",
+        "IPv6 adres aralığı"
+      ]
+    },
+    "dns": {
+      "title": "A, AAAA, TXT, MX ve PTR kayıtları için DNS araması",
+      "description": "Bir alan adı için genel DNS kayıtlarını veya bir IP adresi için ters DNS kayıtlarını arayın. IPv4 ve IPv6 yanıtlarını karşılaştırın ve sonuçlar tablosunu kopyalayın.",
+      "h1": "DNS sorgusu",
+      "guide": "Bir kayıt türü seçin ve bir etki alanı girin. Geriye doğru arama için PTR'yi seçin ve bir IP adresi girin.",
+      "example": "Aynı ana bilgisayar için A ve AAAA'yı ayrı ayrı işaretleyin. Yalnızca A yanıtı bir IPv4 hedefi verir ancak IPv6 hedefi vermez.",
+      "faq": [
+        [
+          "Neden iki çözümleyici aynı fikirde olmayabilir?",
+          "Önbelleğe alınan yanıtların süresi, DNS güncellemesinden sonra farklı zamanlarda dolabilir. Kayıt türünü, ana bilgisayar adını ve kalan önbellek ömrünü karşılaştırın."
+        ]
+      ],
+      "queries": [
+        "DNS kayıtlarını kontrol et",
+        "ters DNS araması"
+      ]
+    },
+    "ssl": {
+      "title": "Genel HTTPS siteleri için SSL sertifika denetleyicisi",
+      "description": "Bir sitenin 443 numaralı portta sunduğu TLS sertifikasını inceleyin. Geçerlilik tarihlerini, alan adı eşleşmesini ve güven durumunu kontrol edin.",
+      "h1": "SSL sertifika kontrolü",
+      "guide": "Yol veya bağlantı noktası olmadan genel bir ana bilgisayar adı girin. Kontrolü çalıştırın ve her sonucu ayrı ayrı inceleyin.",
+      "example": "Ana etki alanını ve www adresini ayrı ayrı kontrol edin. Aynı ana bilgisayarda bile farklı sertifikalar sunabilirler.",
+      "faq": [
+        [
+          "Geçerli bir sertifika ad kontrolünde başarısız olabilir mi?",
+          "Evet. Bir sertifikanın geçerlilik süresi içinde olmasına rağmen talep edilen ana bilgisayar adını kapsanan adlar listesinden çıkarabilir."
+        ]
+      ],
+      "queries": [
+        "SSL'nin geçerlilik süresini kontrol et",
+        "TLS sertifikası alan adı eşleşmesi"
+      ]
+    },
+    "speedtest": {
+      "title": "İnternet hız testi – İndirme, yükleme ve ping",
+      "description": "Kelvorian sunucusuna bağlanarak indirme ve yükleme hızınızı, ping ve jitter değerlerini ölçün. Wi-Fi, kablo ve VPN sonuçlarını karşılaştırın.",
+      "h1": "İnternet hız testi",
+      "guide": "Diğer aktarımları duraklatın ve testi başlatın. Yönlendiricinin yakınındaki aynı cihazda ve Ethernet üzerinden tekrarlayın. Bir seferde yalnızca bir faktörü değiştirin.",
+      "example": "İndirme, gelen trafiği ölçer ve yükleme, giden trafiği ölçer. MB/s değerini bulmak için Mbps'yi sekize bölün. 80 Mbps'lik bir indirme, ek yükten önce 10 MB/s'ye karşılık gelir.",
+      "faq": [
+        [
+          "Ping ve jitter ne anlama gelir?",
+          "Ping, ısınma isteğinden sonraki beş HTTP yanıt süresinin ortanca değeridir. Jitter, ardışık süreler arasındaki mutlak farkların ortalamasıdır."
+        ],
+        [
+          "Wi-Fi veya VPN ile hız neden değişiyor?",
+          "Radyo paraziti ve mesafe Wi-Fi'yi etkiler. Bir VPN rotayı değiştirir ve ek yük ekler. Bu kısa tarayıcı testi, bir sunucuya iki akış kullanır ve çok hızlı hatları hafife alabilir. Her varış noktasını değil, mevcut rotayı ölçer."
+        ]
+      ],
+      "queries": [
+        "hız testi",
+        "ping testi",
+        "internet hızımı ölç"
+      ]
+    },
+    "ip": {
+      "title": "IP adresim nedir? IPv4 ve IPv6 sorgulama",
+      "description": "Bu sitenin gördüğü genel IP adresini bulun. IPv4 ve IPv6'yı ayrı ayrı kontrol edin ve bir VPN'ye bağlanmadan önceki ve sonraki adresi karşılaştırın.",
+      "h1": "IP adresim nedir?",
+      "guide": "Sayfada geçerli IP adresiniz görünür. İki IP sürümünü de ipify üzerinden kontrol etmek için düğmeye basın ve istediğiniz adresi kopyalayın.",
+      "example": "Web siteleri yönlendiricinin genel adresini veya VPN çıkışını görürken bir cihazın evinde 192.168.1.20 bulunabilir. Birkaç cihaz bunu paylaşabilir.",
+      "faq": [
+        [
+          "Bir IP tam konumumu ortaya çıkarabilir mi?",
+          "Hayır. Bir konum veritabanı, başka bir şehirdeki bir sağlayıcıya veya VPN ağ geçidine işaret edebilir. Bu araç adresi bildirir ve fiziksel konumunuzu belirlemez."
+        ],
+        [
+          "Çek neden yalnızca tek bir adres gösteriyor?",
+          "IPv4 32 bit, IPv6 ise 128 bit kullanır. Her sürümün test hizmetine giden bir çalışma rotasına ihtiyacı vardır. Bir VPN yalnızca bir sürüm taşıyabilir. Başarısız bir istek aynı zamanda hizmetin erişilemez olduğu anlamına da gelebilir."
+        ]
+      ],
+      "queries": [
+        "IP adresim",
+        "IP sorgulama",
+        "IPv6 adresim"
+      ]
+    },
+    "random": {
+      "title": "Rastgele sayı üretici – Tekrarsız sayı seçimi",
+      "description": "Alt ve üst sınırları dahil ederek rastgele tam sayılar seçin. Tek seferde birden çok sayı üretin, tekrarları engelleyin veya sonuçları sıralayın.",
+      "h1": "Rastgele sayı üretici",
+      "guide": "Minimum, maksimum ve miktarı girin. Tekrarlara izin verilip verilmeyeceğini seçin ve listeyi oluşturun.",
+      "example": "1'den 50'ye kadar beş farklı bilet çekmek için bu limitleri girin, sayıyı beşe ayarlayın ve benzersiz değerleri etkinleştirin.",
+      "faq": [
+        [
+          "Neden 10'dan 20'ye kadar yalnızca on bir benzersiz değer alabiliyorum?",
+          "Her iki uç da sayılır. Mevcut tam sayıların sayısı maksimum eksi minimum artı bire eşittir."
+        ]
+      ],
+      "queries": [
+        "rastgele sayı oluşturucu",
+        "tekrarsız sayı çekilişi"
+      ]
+    },
+    "xray-config": {
+      "h1": "Xray JSON yapılandırma oluşturucu",
+      "guide": "Sunucu, istemci veya çift modunu seçin. Protokolü, aktarımı ve güvenliği ayarlayın, ardından JSON'u oluşturun veya içe aktarın ve dışa aktarmadan önce gözden geçirin.",
+      "example": "Bir VLESS çifti için istemci hedef bağlantı noktasını sunucu dinleme bağlantı noktasıyla karşılaştırın. Dosyaları test etmeden önce uyumsuzlukları düzeltin.",
+      "queries": [
+        "Xray JSON düzenleyicisi",
+        "Remnawave konfigürasyon profili"
+      ]
+    },
+    "watermark": {
+      "title": "Fotoğrafa metin veya logo filigranı ekleme",
+      "description": "Bir resmin üzerine metin veya logo yerleştirin. Tarayıcıda konumu, boyutu ve opaklığı ayarlayın ve işaretlenen resmi PNG, JPEG veya WebP olarak dışa aktarın.",
+      "h1": "Filigran",
+      "guide": "Fotoğrafı açın, metni veya resmi seçin ve konumu ve opaklığı ayarlayın. Önizlemeyi kontrol edin ve bir kopyasını kaydedin.",
+      "example": "Sağ altta %30 opaklıkta bir logo deneyin. Kaydetmeden önce resmin hem açık hem de karanlık kısımlarına bakın.",
+      "faq": [
+        [
+          "Dışa aktarma sonrasında işareti düzenleyebilir miyim?",
+          "İşaret, çıkış piksellerinin bir parçası haline gelir. Daha sonra taşımak veya değiştirmek isterseniz orijinal dosyayı saklayın."
+        ]
+      ],
+      "queries": [
+        "fotoğrafa logo ekleme",
+        "filigran görüntüleri çevrimiçi"
+      ]
+    },
+    "image-blur": {
+      "title": "Tarayıcıda resmin bir kısmını bulanıklaştırın",
+      "description": "Dikdörtgen bir alan seçin ve ayrıntıları ayarlanabilir bulanıklıkla yumuşatın. Düzenlenen fotoğrafı PNG, JPEG veya WebP formatında kaydedin.",
+      "h1": "Görüntü bulanıklaştırma",
+      "guide": "Bir fotoğraf seçin ve önizlemede bölgeyi işaretleyin veya konumunu ve boyutunu yüzde olarak girin. Bulanıklaştırma gücünü ayarlayın.",
+      "example": "Bir portre üzerinde dikkat dağıtıcı bir işaret seçin ve 15 piksellik bulanıklaştırmayı deneyin. Yalnızca seçilen alanın ayrıntıları kaybolmalı.",
+      "faq": [
+        [
+          "Gizli metin için bulanıklık yeterli mi?",
+          "Harfler hâlâ tanınabilir. Bir belgeyi yayınlamadan önce hassas bilgileri tamamen kaldırın."
+        ]
+      ],
+      "queries": [
+        "fotoğrafın bir alanını bulanıklaştırma",
+        "görüntü bulanıklaştırma aracı"
+      ]
+    },
+    "image-rotate": {
+      "title": "Fotoğraf döndürme ve aynalama aracı",
+      "description": "Bir resmin yönünü düzeltin veya ayna görüntüsü oluşturun. Bir döndürme açısı seçin, resmi çevirin ve yeni bir dosyayı yerel olarak kaydedin.",
+      "h1": "Görüntü döndürme ve çevirme",
+      "guide": "Görüntüyü seçin, açıyı derece cinsinden girin ve istediğiniz ayna yönünü etkinleştirin. Dışa aktarılan yönlendirmeyi inceleyin.",
+      "example": "Yan fotoğraf için 90°'yi deneyin. Aynalı bir selfie için yatay çevirme uygulayın ve harfleri kontrol edin.",
+      "faq": [
+        [
+          "Çevirmenin dönüşten farkı nedir?",
+          "Yatay bir çevirme sola ve sağa değişir. 180° döndürülerek hem sol hem sağ hem de üst ve alt yer değiştirilir."
+        ]
+      ],
+      "queries": [
+        "fotoğrafı çevrimiçi döndür",
+        "bir görüntüyü yansıt"
+      ]
+    },
+    "svg-to-png": {
+      "title": "Özel boyutlara sahip SVG'den PNG'ye dönüştürücü",
+      "description": "SVG çizimini şeffaf PNG dosyasına dönüştürün. Simge ve grafikler için genişliği, yüksekliği ve çıktı ölçeğini tarayıcınızda ayarlayın.",
+      "h1": "SVG → PNG",
+      "guide": "Yerel bir SVG seçin, genişliği ayarlayın ve orijinal oranları kullanmak için yüksekliği sıfırda bırakın. Ölçeği seçin ve dışa aktarın.",
+      "example": "Genişliği 128 ve ölçeği 2 olan PNG, 256 piksel genişliğindedir. Yüksek yoğunluklu bir ekran için kullanın.",
+      "faq": [
+        [
+          "Çizimin bazı kısımları neden eksik?",
+          "Dış kaynaklar, komut dosyaları ve gömülü HTML kaldırıldı. Çizimin ihtiyaç duyduğu şekilleri içerip içermediğini kontrol edin."
+        ]
+      ],
+      "queries": [
+        "SVG'yi PNG'ye dönüştür",
+        "SVG'den şeffaf PNG"
+      ]
+    },
+    "collage": {
+      "title": "Ayarlanabilir ızgaralı fotoğraf kolajı oluşturucu",
+      "description": "16'ya kadar fotoğrafı bir ızgarada düzenleyin. Bir resmi dışa aktarmadan önce hücre boyutunu, sütun sayısını, aralığı ve arka plan rengini ayarlayın.",
+      "h1": "Fotoğraf kolajı",
+      "guide": "Görüntüleri birlikte seçin. Her satıra kaç tane sığacağını seçin ve ortak bir hücre boyutu, arka plan ve boşluk ayarlayın.",
+      "example": "İki sütun halinde 400 × 300 piksel hücreli ve sıfır boşluklu dört fotoğraf, 800 × 600 piksel boyutunda bir kolaj oluşturur.",
+      "faq": [
+        [
+          "Fotoğrafın yanında neden boş şeritler var?",
+          "Her resim kırpılmadan sığacak şekilde ölçeklendirilir. Farklı bir en boy oranı, arka planın hücrede görünür olmasını sağlar."
+        ]
+      ],
+      "queries": [
+        "fotoğraf ızgarası oluştur",
+        "fotoğrafları çevrimiçi birleştirin"
+      ]
+    },
+    "gradient": {
+      "title": "CSS gradyan oluşturucu – Doğrusal ve radyal",
+      "description": "Özel renkler ve duraklarla bir CSS arka planı oluşturun. Doğrusal veya radyal bir degradeyi önizleyin, yönünü veya merkezini ayarlayın ve CSS'yi kopyalayın.",
+      "h1": "CSS gradyan oluşturucu",
+      "guide": "Her satıra bir renk ve konum girin. Onaltılı bir değer ve ardından 0'dan 100'e kadar bir sayı kullanın. Bir mod seçin ve önizlemeyi kontrol edin.",
+      "example": "#111111 0 ve #D5B76A 100'yi ayrı hatlarda 90° açıyla deneyin. Arka plan soldaki koyu griden sağdaki altın rengine dönüşür.",
+      "faq": [
+        [
+          "Keskin bir sınırı nasıl yaparım?",
+          "İki farklı renge aynı konumu verin. Bu noktada geçiş sert bir hal alır."
+        ]
+      ],
+      "queries": [
+        "CSS renk geçişi",
+        "doğrusal gradyan"
+      ]
+    },
+    "pixelate": {
+      "title": "Fotoğrafın seçilen bir alanını pikselleştirme",
+      "description": "Resmin bir kısmına mozaik efekti uygulayın. Alanı seçin, piksel blok boyutunu ayarlayın ve fotoğrafı yüklemeden bir kopyasını dışa aktarın.",
+      "h1": "Görüntü pikselleştirme",
+      "guide": "Resim üzerinde bir dikdörtgen işaretleyin. Blok boyutunu piksel cinsinden ayarlayın ve işlenen alanı tam boyutta inceleyin.",
+      "example": "Küçük bir arka plan detayında 12 piksellik blokları deneyin. Daha fazla ayrıntıyı tek bir renkle değiştirmek için boyutu artırın.",
+      "faq": [
+        [
+          "Redaksiyon için pikselleştirmeye güvenebilir miyim?",
+          "Bir mozaik tanınabilir desenler bırakabilir. Hassas materyali paylaşmadan önce özel metni silin veya resmi kırpın."
+        ]
+      ],
+      "queries": [
+        "mozaik fotoğraf efekti",
+        "görüntünün pikselli kısmı"
+      ]
+    },
+    "qr-reader": {
+      "title": "Bir resimden veya ekran görüntüsünden QR kodunu okuyun",
+      "description": "Cihazınızdaki bir resimdeki QR kodunu çözün. Hedefi otomatik olarak açmadan metni veya URL'yi inceleyin ve kopyalayın.",
+      "h1": "QR okuyucu",
+      "guide": "Kodun tamamını içeren net bir ekran görüntüsü veya fotoğraf yükleyin. Herhangi bir bağlantıyı takip etmeden önce metni okuyun ve hedefi kontrol edin.",
+      "example": "Ödeme kodunun ekran görüntüsünü okuyun ve devam etmeden önce görüntülenen hedefi beklenen hedefle karşılaştırın.",
+      "faq": [
+        [
+          "Okuyucu neden kod bulamıyor?",
+          "Kenarlığın kırpılması, yoğun sıkıştırma veya yansımalar ızgarayı bozabilir. Kenar boşluğunun tamamının görülebileceği daha büyük bir resim deneyin."
+        ]
+      ],
+      "queries": [
+        "fotoğraftan QR tarayın",
+        "QR kodunu çevrimiçi olarak çöz"
+      ]
+    },
+    "remove-background": {
+      "title": "Seçilen bir noktayla fotoğraf arka planını kaldırın",
+      "description": "Saklanacak nesneyi işaretleyin ve yerel bir model kullanarak arka plandan ayırın. Kenarları inceleyin ve görüntüyü şeffaflıkla kaydedin.",
+      "h1": "Arka planı kaldır",
+      "guide": "İki megapiksele kadar bir görüntü seçin ve konunun içine tıklayın. İşlemeyi başlatın ve ilk kullanımda modelin yüklenmesini bekleyin.",
+      "example": "Bir ürün fotoğrafı için ürünün gölgesinden uzaktaki ortasını tıklayın. Gölge korunuyorsa farklı bir nokta deneyin.",
+      "faq": [
+        [
+          "Kenarlar neden eşit değil?",
+          "İnce saçlar, yansımalar ve benzer renkler ayırmayı zorlaştırır. Kontrastı yüksek bir fotoğraf deneyin."
+        ]
+      ],
+      "queries": [
+        "şeffaf fotoğraf arka planı",
+        "çevrimiçi arka planı kaldır"
+      ]
+    },
+    "pdf-watermark": {
+      "title": "PDF sayfalarına metin veya resim filigranı ekleme",
+      "description": "PDF'yi metin veya PNG logosuyla işaretleyin. Konumu ve opaklığı ayarlayın, ardından filigranı belgenin tamamına veya seçilen sayfalara uygulayın.",
+      "h1": "PDF filigranı",
+      "guide": "Bir PDF açın, işareti seçin ve konumunu seçin. Bir sayfa aralığı girin veya her sayfayı işaretlemek için boş bırakın.",
+      "example": "Kapağa dokunmadan bir taslağı işaretlemek için beş sayfalık bir dosyanın 2-5. sayfalarını kullanın. Kapak temiz kalıyor.",
+      "faq": [
+        [
+          "Mevcut bir dijital imza geçerli kalacak mı?",
+          "Belgeyi düzenlemek imzayı geçersiz kılabilir. İmzalı orijinali saklayın ve inceleme için ayrı bir kopya kullanın."
+        ]
+      ],
+      "queries": [
+        "filigran PDF çevrimiçi",
+        "PDF'ye logo ekleme"
+      ]
+    },
+    "pdf-numbering": {
+      "title": "Özel başlangıçla PDF'ye sayfa numaraları ekleme",
+      "description": "Tarayıcınızdaki PDF sayfalarını numaralandırın. Yazdırılan her etiket için ilk numarayı, sayfa aralığını, konumu, yazı tipi boyutunu ve deseni seçin.",
+      "h1": "PDF sayfa numaralandırma",
+      "guide": "Bir PDF ve numaralandırılacak sayfaları seçin. Deseninizde sayının görünmesi gereken yere {n}'yi koyun ve ardından başlangıç ​​değerini ayarlayın.",
+      "example": "2-4. sayfalar ve başlangıç ​​numarası 1 için üç etiket 1, 2 ve 3'ü okur. İlk sayfada etiket yoktur.",
+      "faq": [
+        [
+          "Aynı metin neden tekrarlanıyor?",
+          "Sayaç yalnızca {n}'nin yerine geçer. Bu yer tutucuya sahip olmayan bir desen, seçilen her sayfaya aynı etiketi yazdırır."
+        ]
+      ],
+      "queries": [
+        "sayıda PDF sayfası",
+        "kapaktan sonra numaralandırmaya başla"
+      ]
+    },
+    "pdf-reorder": {
+      "title": "PDF sayfalarını yeniden sıralama aracı",
+      "description": "Küçük resimler veya özel bir sıra kullanarak PDF sayfalarının sırasını değiştirin. Yeni sayfa sırasını inceleyin ve bir kopyasını cihazınıza aktarın.",
+      "h1": "PDF sayfalarını yeniden sırala",
+      "guide": "Dosyayı açın ve küçük resimleri yukarı veya aşağı taşıyın. Alternatif olarak tüm sayfa numaralarını virgülle ayırarak istediğiniz sırayla girin.",
+      "example": "Üç sayfalık bir dosyada, diğer ikisini sırayla tutarken son sayfayı öne taşımak için 3,1,2 girin.",
+      "faq": [
+        [
+          "Bir sayfayı atlayabilir miyim?",
+          "Liste her orijinal sayfayı kapsamalıdır. Yeni sıranın tamamını tanımlamak için her sayfa numarasını bir kez kullanın."
+        ]
+      ],
+      "queries": [
+        "PDF sayfalarını yeniden düzenleme",
+        "PDF'deki sayfaları taşı"
+      ]
+    },
+    "pdf-to-text": {
+      "title": "PDF'den veya seçili sayfalardan metin çıkarma",
+      "description": "PDF'nin mevcut metin katmanını düz metne kopyalayın. Belgeyi bir sunucuya göndermeden tarayıcıda bir sayfa aralığını çıkarın.",
+      "h1": "PDF → metin",
+      "guide": "Bir PDF seçin ve okunacak sayfaları girin. Çıkartmayı çalıştırın ve çıktıyı orijinal düzenle karşılaştırın.",
+      "example": "Bir rapor için, üç sayfayı ve yedinci sayfadaki eki çıkarmak için 2-4,7'yi kullanın. Sütunların okuma sırasını kontrol edin.",
+      "faq": [
+        [
+          "Tarama için sonuç neden boş?",
+          "Taranan bir sayfa yalnızca bir resim olabilir. Bu sayfayı bir resim olarak dışa aktarın ve karakterleri tanımak için OCR'yi kullanın."
+        ]
+      ],
+      "queries": [
+        "PDF'den metne dönüştürücü",
+        "PDF'den metin kopyala"
+      ]
+    },
+    "pdf-sign": {
+      "title": "PDF sayfasına görünür bir imza yerleştirme",
+      "description": "Seçilen bir PDF sayfasına imza çizin veya PNG görüntüsü ekleyin. Boyutunu ve konumunu yerel olarak ayarlayın ve görsel olarak imzalanmış bir kopyasını kaydedin.",
+      "h1": "Görsel PDF imzası",
+      "guide": "Sayfayı seçin, imzayı çizin veya seçin ve yatay ve dikey uzaklıkları ayarlayın. Resmin tamamını sayfanın içinde tutun.",
+      "example": "Dibe yakın bir imza çizgisi için X'i %60'ta, Y'yi %80'de ve genişliği %20'de deneyin. Hizalama için dışa aktarılan sayfayı kontrol edin.",
+      "faq": [
+        [
+          "Bu, imzalayanın kimliğini doğruluyor mu?",
+          "Sonuç görünür bir görüntü içeriyor. Daha sonraki düzenlemelere karşı kriptografik kimlik kanıtı veya koruması yoktur."
+        ]
+      ],
+      "queries": [
+        "PDF'ye imza çiz",
+        "PNG imzasını ekle"
+      ]
+    },
+    "ocr": {
+      "title": "Tarayıcınızda OCR ile resimden metne dönüştürme",
+      "description": "Bir fotoğraf veya ekran görüntüsündeki basılı metni tanıyın. Tanıma dilini seçin ve çıkarılan metni hatalara karşı kontrol ettikten sonra kopyalayın.",
+      "h1": "Görüntü OCR",
+      "guide": "Net bir görüntü ekleyin ve basılı materyalin dilini seçin. İlk çalıştırmada tanıma motoru ve dil verileri indirilir.",
+      "example": "Makbuz için yazdırılan alanı kırpın ve çizgileri yatay tutun. Toplamları ve ondalık sayıları fotoğrafla karşılaştırın.",
+      "faq": [
+        [
+          "Harflerle sayılar neden karışıyor?",
+          "Küçük karakterler, gölgeler ve yanlış dil hatalara neden olabilir. Eşit aydınlatmayla daha keskin bir resim deneyin."
+        ]
+      ],
+      "queries": [
+        "resimden metin çıkar",
+        "fotoğraftan metne dönüştürücü"
+      ]
+    },
+    "csv-to-json": {
+      "title": "Sütun başlıkları ile CSV'den JSON'a dönüştürücü",
+      "description": "CSV satırlarını tarayıcınızda bir JSON dizisine dönüştürün. Ayırıcıyı seçin ve ilk satırın özellik adlarını içerip içermediğine karar verin.",
+      "h1": "CSV → JSON",
+      "guide": "Bir tablo yapıştırın veya bir CSV dosyasını içe aktarın. Sınırlayıcıyı kaynakla eşleştirin ve ilk satır sütunları adlandırıyorsa başlıkları etkinleştirin.",
+      "example": "Bir city,id başlığı ve ardından Rome,007, iki dize değerine sahip bir nesne üretir. Baştaki sıfırlar korunur.",
+      "faq": [
+        [
+          "Başlıklar neden benzersiz olmalı?",
+          "Her sütun aynı nesnenin özelliği haline gelir. Dönüştürmeden önce yinelenen veya boş başlıkları yeniden adlandırın."
+        ]
+      ],
+      "queries": [
+        "CSV'yi JSON dizisine dönüştür",
+        "JSON'a CSV dosyası"
+      ]
+    },
+    "json-to-csv": {
+      "title": "Nesne dizileri için JSON'dan CSV'ye dönüştürücü",
+      "description": "JSON nesnelerinden CSV tablosu oluşturun. Sütunları ve ayırıcıyı seçin, iç içe alanları ayrı sütunlara bölün veya tek hücrede tutun.",
+      "h1": "JSON → CSV",
+      "guide": "Bir dizi nesneyi yapıştırın. Dışa aktarmadan önce ayırıcıyı, sütun adlarını ve iç içe geçmiş verilerin işlenmesini seçin.",
+      "example": "Müşteri kaydını bir adres nesnesiyle düzleştirin. İçindeki şehir address.city gibi bir sütuna dönüşüyor.",
+      "faq": [
+        [
+          "Neden bazı hücreler kesme işaretiyle başlıyor?",
+          "Formül koruması, bir elektronik tablonun formül olarak yorumlayabileceği değerlerin öneklerini oluşturur. CSV'yi başka bir yere aktarmadan önce bu alanları kontrol edin."
+        ]
+      ],
+      "queries": [
+        "JSON'u CSV'ye dönüştür",
+        "bir e-tablo için JSON'u düzleştirme"
+      ]
+    },
+    "csv-editor": {
+      "title": "CSV dosyalarını çevrimiçi tabloda düzenle",
+      "description": "CSV dosyasını tablo olarak açın, ayırıcıyı seçin ve hücreleri düzenleyin. İsterseniz formül korumasıyla yeni bir kopya kaydedin.",
+      "h1": "CSV düzenleyici",
+      "guide": "Doğru sınırlayıcıyı seçin, verileri tabloya yükleyin ve hücreleri düzenleyin. Yeni dosyayı dışa aktarın ve inceleyin.",
+      "example": "Her satır tek bir hücrede görünüyorsa virgül yerine noktalı virgül kullanmayı deneyin. Sütunlar başlıkları altında sıralanmalıdır.",
+      "faq": [
+        [
+          "Düzenlenebilir ızgara ne kadar büyük olabilir?",
+          "Düzenleyici 500'e kadar satır ve 50 sütun gösterir. Dışa aktarılan kopyayı kullanmadan önce orijinal tablonun boyutunu kontrol edin."
+        ]
+      ],
+      "queries": [
+        "çevrimiçi CSV düzenleyici",
+        "CSV hücrelerini düzenle"
+      ]
+    },
+    "markdown": {
+      "title": "Yerel önizlemeli işaretleme düzenleyicisi",
+      "description": "Markdown yazın, yerel bir belge açın ve başlıkları, listeleri ve vurguları tarayıcıda önizleyin. Orijinal Markdown kaynağını indirin.",
+      "h1": "Markdown düzenleyici",
+      "guide": "Markdown'a girin ve önizlemeyi oluşturun. Kaynağı kaydetmeden önce paragraf sonlarını ve başlık düzeylerini karşılaştırın.",
+      "example": "## ile bir satıra başlayın, ardından bir boşluk ve bir başlık ekleyin. Önizlemede ikinci düzey bir başlık gösterilir.",
+      "faq": [
+        [
+          "Harici görüntü neden eksik?",
+          "Önizleme, harici kaynakları ve komut dosyalarını engeller. Dışa aktarma kaynağı korur, bu nedenle başka bir yerde yayınlamadan önce gözden geçirin."
+        ]
+      ],
+      "queries": [
+        "Markdown'un çevrimiçi önizlemesi",
+        "Markdown dosyasını düzenle"
+      ]
+    },
+    "sql-formatter": {
+      "title": "PostgreSQL, MySQL ve SQLite için SQL biçimlendirici",
+      "description": "Tutarlı girintilemeyle bir SQL sorgusunun okunmasını kolaylaştırın. Bir veritabanı lehçesi seçin ve ifadeyi yürütmeden biçimlendirin.",
+      "h1": "SQL biçimlendirici",
+      "guide": "İfadeyi yapıştırın ve veritabanınız tarafından kullanılan lehçeyi seçin. Girintiyi ayarlayın ve biçimlendirilmiş cümleleri karşılaştırın.",
+      "example": "Bir sorguyu iki birleştirmeyle biçimlendirin. Koşulların ayrılması, her birleşimin hangi tabloya karşılık geldiğini görmeyi kolaylaştırır.",
+      "faq": [
+        [
+          "Biçimlendirme bir sorgunun çalışacağını kanıtlar mı?",
+          "Biçimlendiricinin veritabanınızla bağlantısı yok. Tablo adlarını, izinleri veya bir sorgunun sonuçlarını doğrulayamaz."
+        ]
+      ],
+      "queries": [
+        "SQL'i çevrimiçi biçimlendir",
+        "SQL sorgusu güzelleştirici"
+      ]
+    },
+    "css-formatter": {
+      "title": "Okunabilir stil sayfaları için CSS biçimlendirici",
+      "description": "Sıkıştırılmış CSS kodunu okunaklı kurallara dönüştürün. Girintiyi ayarlayın, seçicileri ve özellikleri inceleyip biçimlendirilmiş kodu kaydedin.",
+      "h1": "CSS biçimlendirici",
+      "guide": "CSS'yi yapıştırın veya bir stil sayfası açın. Orijinali değiştirmeden önce girintiyi seçin, kuralları biçimlendirin ve sonucu inceleyin.",
+      "example": "Tek satırda kenar boşluğu, dolgu ve renk içeren bir kural deneyin. Biçimlendirilmiş çıktı, karşılaştırma amacıyla bildirimleri ayırır.",
+      "faq": [
+        [
+          "Biçimlendirme kullanılmayan stilleri kaldırır mı?",
+          "Biçimlendirici yalnızca sağlanan CSS'yi işler. Bu seçicileri kullanan sayfaları denetlemez."
+        ]
+      ],
+      "queries": [
+        "CSS'yi çevrimiçi güzelleştirin",
+        "küçültülmüş CSS biçimi"
+      ]
+    },
+    "js-formatter": {
+      "title": "Okunabilir kaynak kodu için JavaScript biçimlendirici",
+      "description": "JavaScript dosyalarını ve parçacıklarını tutarlı girintilerle yeniden biçimlendirin. Tarayıcı, betiği çalıştırmadan kaynağı yerel olarak ayrıştırır.",
+      "h1": "JavaScript biçimlendirici",
+      "guide": "JavaScript'i yapıştırın, girintiyi seçin ve kodu biçimlendirin. Sonucu inceleyin veya bildirilen sözdizimi hatalarını düzeltin.",
+      "example": "İç içe geçmiş koşullarla kompakt bir işlevi biçimlendirin. Girinti, her bir dalı kapatma desteğiyle eşleştirmeyi kolaylaştırır.",
+      "faq": [
+        [
+          "Biçimlendirme orijinal değişken adlarını geri yükler mi?",
+          "Küçültme, anlamlı isimlerin yerine kısa isimleri koyabilir. Biçimlendirme düzeni değiştirir ancak orijinal adları kurtaramaz."
+        ]
+      ],
+      "queries": [
+        "JavaScript'i güzelleştir",
+        "çevrimiçi JS formatı"
+      ]
+    },
+    "yaml-to-json": {
+      "title": "Yerel ayrıştırmayla YAML'den JSON'a dönüştürücü",
+      "description": "Bir YAML belgesini girintili JSON'a dönüştürün. Yapılandırmayı yüklemeden tarayıcıdaki iç içe eşlemeleri, listeleri ve basit değerleri kontrol edin.",
+      "h1": "YAML → JSON",
+      "guide": "Bir YAML belgesi yapıştırın, girintisini kontrol edin ve dönüştürün. Kopyalamadan önce JSON'daki veri türlerini gözden geçirin.",
+      "example": "active: true gibi bir YAML girişi bir Boole özelliği haline gelir. Uygulamanız metin bekliyorsa değeri YAML'de belirtin.",
+      "faq": [
+        [
+          "Yinelenen anahtarlar neden reddediliyor?",
+          "Bir nesne aynı ad altında iki farklı değeri güvenilir bir şekilde koruyamaz. Anahtarları farklı yapın veya bir liste kullanın."
+        ]
+      ],
+      "queries": [
+        "YAML'yi çevrimiçi JSON'a dönüştürün",
+        "JSON'a YAML yapılandırması"
+      ]
+    },
+    "css-shadow": {
+      "title": "Kutular ve metin için CSS gölge oluşturucu",
+      "description": "Metin ve kutular için özel gölgeleri önizleyin. Uzaklıkları, bulanıklığı, rengi ve çoklu katmanları ayarlayın, ardından oluşturulan CSS bildirimini kopyalayın.",
+      "h1": "CSS gölge oluşturucu",
+      "guide": "Bir gölge türü seçin. Her satıra yatay ofset, dikey ofset, bulanıklık, yayılma ve onaltılık renk girin. Önizlemeyi inceleyin.",
+      "example": "Bir kutu için 0 4 12 0 #80611F'yi deneyin. Gölge, yatay kayma olmadan dört piksel aşağı kayar.",
+      "faq": [
+        [
+          "Yayılmanın neden metin üzerinde hiçbir etkisi yok?",
+          "CSS metin gölgeleri ofsetleri, bulanıklığı ve rengi kullanır. Yayılma değeri ve iç metin seçeneği yalnızca kutulara uygulanır."
+        ]
+      ],
+      "queries": [
+        "kutu gölge oluşturucu",
+        "CSS metin gölgesi"
+      ]
+    },
+    "cron": {
+      "title": "Sonraki çalışma zamanlarıyla Cron ifadesi oluşturucu",
+      "description": "Beş alanlı bir cron ifadesi oluşturun ve seçilen bir saat dilimindeki sonraki beş çalıştırmanın önizlemesini yapın.",
+      "h1": "Cron oluşturucu",
+      "guide": "Dakikayı, saati, ayın gününü, ayı ve haftanın gününü girin. Zamanlayıcınız tarafından kullanılan saat dilimini seçin ve ifadeyi oluşturun.",
+      "example": "Saat 09:30'daki günlük çalışma için beş alana 30 9 * * * girin. Önizlemedeki tarihleri ​​doğrulayın.",
+      "faq": [
+        [
+          "Neden beklenenden daha fazla yayın var?",
+          "Her iki gün alanı da kısıtlandığında, her iki alandaki eşleşme bir çalıştırmayı tetikler. Bunlardan birinin joker karakter olup olmadığını kontrol edin."
+        ]
+      ],
+      "queries": [
+        "cron zamanlama oluşturucu",
+        "sonraki cron çalıştırması"
+      ]
+    },
+    "gitignore": {
+      "title": "Proje şablonlarından bir .gitignore dosyası oluşturun",
+      "description": "İşletim sisteminize, editörünüze ve projenize uygun Git şablonlarını birleştirin. Kuralları inceleyip .gitignore dosyasını kaydedin.",
+      "h1": "Gitignore oluşturucu",
+      "guide": "Projeye ve editörünüze uygun şablonları seçin. Oluşturulan kalıpları depoya eklemeden önce kontrol edin.",
+      "example": "Düğüm ve Python'un seçilmesi node_modules/ ve.venv/'yi içerir. Tekrarlanan girişler yalnızca bir kez görünür.",
+      "faq": [
+        [
+          "Yok sayılan bir dosya neden Git'te hala görünüyor?",
+          "Kuralların göz ardı edilmesi izlenmeyen yolları etkiler. Halihazırda izlenen dosyalar, siz izleme durumlarını değiştirene kadar havuzun bir parçası olarak kalır."
+        ]
+      ],
+      "queries": [
+        "gitignore oluşturucu",
+        "Git şablonları yoksay"
+      ]
+    },
+    "robots": {
+      "title": "Tarayıcı erişim kuralları için Robots.txt oluşturucu",
+      "description": "Bir kullanıcı aracısı, izin verilen ve hariç tutulan yollar ve bir site haritası URL'si içeren bir robots.txt dosyası oluşturun.",
+      "h1": "Robots.txt oluşturucu",
+      "guide": "Tarayıcı adını veya joker karakteri girin, eğik çizgiyle başlayan yolları listeleyin ve site haritasının mutlak adresini ekleyin.",
+      "example": "Tüm tarayıcılar için * kullanın ve /tmp/'yi hariç tutulan yollara yerleştirin. Kural aynı ana bilgisayardaki o dizine uygulanır.",
+      "faq": [
+        [
+          "Tarama kuralı özel verileri koruyor mu?",
+          "Hayır. Robots dosyası herkese açık ve gönüllüdür. Özel kaynaklara erişimi kısıtlamak için kimlik doğrulamayı kullanın."
+        ]
+      ],
+      "queries": [
+        "robots.txt oluştur",
+        "robots.txt için site haritası yönergesi"
+      ]
+    },
+    "meta-tags": {
+      "title": "SEO ve Open Graph meta etiket oluşturucu",
+      "description": "Sayfa başlığı, açıklama, kanonik URL ve sosyal önizlemeler için HTML oluşturun. Önizlemeyi kontrol edin ve etiketleri sayfanıza kopyalayın.",
+      "h1": "Meta etiket oluşturucu",
+      "guide": "Sayfa başlığını, açıklamasını ve tercih edilen URL'yi girin. Gerekirse herkese açık bir resim URL'si ekleyin ve ardından oluşturulan etiketleri inceleyin.",
+      "example": "Çevrilmiş bir makale için o çevirinin kendi URL’sini kullanın. Kanonik ve sosyal URL'nin aynı sayfayı işaret ettiğini kontrol edin.",
+      "faq": [
+        [
+          "İkinci bir kanonik etiket eklemeli miyim?",
+          "Açık bir kanonik bağlantı bulundurun. Şablonunuz zaten bir tane sağlıyorsa, bir kopya eklemek yerine şablonu güncelleyin."
+        ]
+      ],
+      "queries": [
+        "Open Graph oluşturucu",
+        "kanonik etiket oluşturucu"
+      ]
+    },
+    "csp": {
+      "title": "İçerik Güvenliği Politikası başlık oluşturucu",
+      "description": "Komut dosyaları, görüntüler, stiller ve bağlantılar için bir CSP başlığı oluşturun. İlkeyi dağıtmadan önce her yönergenin kaynak listesini inceleyin.",
+      "h1": "CSP oluşturucu",
+      "guide": "Her kaynak türünün ihtiyaç duyduğu kökenleri listeleyin. Başlığı oluşturun ve amaçlanan sitede salt rapor modunda test edin.",
+      "example": "Kendi etki alanından resim yükleyen bir sayfa ve bir medya ana bilgisayarı, resim direktifindeki her iki kaynağa da ihtiyaç duyar.",
+      "faq": [
+        [
+          "Başlığı oluşturmak sitemi değiştirir mi?",
+          "Sonuç bir taslaktır. Sunucunuz politikayı göndermeli ve uygulanmadan önce engellenen kaynaklara ilişkin raporları incelemelisiniz."
+        ]
+      ],
+      "queries": [
+        "CSP oluşturucu",
+        "içerik güvenliği politikası oluşturucu"
+      ]
+    },
+    "htpasswd": {
+      "title": "Bir htpasswd dosyası için bir bcrypt girişi oluşturun",
+      "description": "HTTP kimlik doğrulaması için bir kullanıcı adı ve bcrypt karması oluşturun. Maliyeti ayarlayın ve ortaya çıkan htpasswd girişini tarayıcınızdan kopyalayın.",
+      "h1": "Htpasswd oluşturucu",
+      "guide": "İki nokta üst üste olmadan bir kullanıcı adı ve 72 UTF-8 bayta kadar bir şifre girin. Bir maliyet seçin ve satırı oluşturun. Giriş görülebilir.",
+      "example": "Bir hazırlama hesabı için adını ve benzersiz bir şifreyi girin. Çıktı adı, iki nokta üst üste ve bir bcrypt karmasını içerir.",
+      "faq": [
+        [
+          "Karma neden her çalıştırmada değişiyor?",
+          "Yeni bir salt, aynı şifre için bile çıkışı değiştirir. Oluşturulan girişi gizli tutun."
+        ]
+      ],
+      "queries": [
+        "bcrypt htpasswd oluşturucu",
+        "htpasswd girişi oluştur"
+      ]
+    },
+    "nginx-generator": {
+      "title": "HTTPS siteleri için Nginx yapılandırma oluşturucu",
+      "description": "Statik dosyalar, ters proxy veya HTTPS yönlendirmesi için bir Nginx sunucu bloğu taslağı oluşturun. Dağıtımdan önce yolları ve sertifika ayarlarını gözden geçirin.",
+      "h1": "Nginx oluşturucu",
+      "guide": "Bir şablon seçin, etki alanını girin ve gerektirdiği yolları veya yukarı akış adresini sağlayın. Kaydedilen konfigürasyonu nginx -t ile doğrulayın.",
+      "example": "Bağlantı noktası 3000'deki yerel bir uygulama için ters proxy'yi seçin ve yukarı akışı http://127.0.0.1:3000 olarak ayarlayın. Oluşturulan proxy hedefini inceleyin.",
+      "faq": [
+        [
+          "Araç web sunucusunu yeniden yüklüyor mu?",
+          "Yalnızca yapılandırma metni üretir. Herhangi bir değişikliği uygulamadan önce mevcut sunucu blokları ve dinleyicilerle karşılaştırarak kontrol edin."
+        ]
+      ],
+      "queries": [
+        "Nginx ters proxy oluşturucu",
+        "HTTPS yönlendirme yapılandırması"
+      ]
+    },
+    "download-time": {
+      "title": "Dosya indirme süresi hesaplama aracı",
+      "description": "Dosya boyutu ve bağlantı hızına göre indirme süresini hesaplayın. GB ve GiB birimlerini karşılaştırın, sonucu saniye, dakika ve saat olarak görün.",
+      "h1": "Dosya indirme süresi hesaplama",
+      "guide": "Dosya boyutunu girin ve birimini seçin. Sürdürülebilir bir aktarım hızı girin ve bunun saniyede bit olarak mı yoksa bayt olarak mı ölçüldüğünü kontrol edin.",
+      "example": "100 Mbps'de 1 GB'lık bir dosya ideal koşullar altında 80 saniye sürer. 1 GiB'lik bir dosya yaklaşık 86 saniye sürer.",
+      "faq": [
+        [
+          "Gerçek bir transfer neden daha uzun sürüyor?",
+          "Protokol yükü, tıkanıklık ve sunucu sınırları yararlı veri hızını azaltır. Daha yakın bir tahmin için yakın zamanda ölçülen bir hızı kullanın."
+        ]
+      ],
+      "queries": [
+        "dosya aktarım süresi hesaplayıcı",
+        "hıza göre indirme süresi"
+      ]
+    },
+    "bandwidth": {
+      "title": "Ağ veri kullanımı için bant genişliği hesaplayıcısı",
+      "description": "Belirli bir hızda saniyeler, dakikalar veya saatler içinde aktarılan veri miktarını tahmin edin. Bayt, GB ve GiB cinsinden trafiği karşılaştırın.",
+      "h1": "Ağ trafiği",
+      "guide": "Ortalama bit hızını seçin ve süreyi girin. Zaman birimini seçin ve toplam hacmi hesaplayın.",
+      "example": "Bir saat boyunca 8 Mbps'lik sabit bir akış 3,6 GB aktarır. Bu yaklaşık 3,35 GiB'dir.",
+      "faq": [
+        [
+          "GB ve GiB değerleri neden farklı?",
+          "Bir GB bir milyar bayta eşittir. Bir GiB 1.073.741.824 bayttır, dolayısıyla aynı trafiğin GiB'deki sayısı daha küçüktür."
+        ]
+      ],
+      "queries": [
+        "ağ trafiğini hesapla",
+        "saat başına veri kullanımı"
+      ]
+    },
+    "mtu": {
+      "title": "Ağ tünelleri için etkili MTU hesaplayıcısı",
+      "description": "Kapsülleme ek yükünü bir bağlantı MTU'dan çıkarın. Bir tünelin içindeki mevcut paket boyutunu tahmin edin ve farklı başlık boyutlarını karşılaştırın.",
+      "h1": "MTU hesaplayıcı",
+      "guide": "Bayt cinsinden MTU bağlantısını girin. Tüneliniz tarafından kullanılan ekstra başlıkları toplayın ve bunların birleşik boyutunu girin.",
+      "example": "1500 baytlık bir bağlantı MTU'su ve 60 baytlık ekstra başlıklarla, iç paket 1440 bayta kadar yer kaplayabilir.",
+      "faq": [
+        [
+          "Bu MTU yolunu ölçüyor mu?",
+          "Yalnızca girdiğiniz iki değeri kullanır. Güzergah üzerindeki başka bir bağlantı daha küçük bir sınır getirebilir."
+        ]
+      ],
+      "queries": [
+        "tünel MTU hesaplayıcısı",
+        "paket ek yükü hesaplaması"
+      ]
+    },
+    "ports": {
+      "title": "Servislere göre TCP ve UDP portları",
+      "description": "Port numarasına veya servis adına göre arama yapın. TCP ve UDP atamalarını cihazınıza bağlantı kurmadan yerel listeden karşılaştırın.",
+      "h1": "Port rehberi",
+      "guide": "Bağlantı noktası numarasına veya hizmet adına göre arama yapın ve eşleşen girişler için protokol sütununu karşılaştırın.",
+      "example": "TCP üzerinden HTTPS'yi ve UDP üzerinden QUIC'yi görmek için 443'e bakın. Aynı numara farklı taşımalara hizmet edebilir.",
+      "faq": [
+        [
+          "Listelenen bağlantı noktası bir hizmetin çalıştığı anlamına mı geliyor?",
+          "Tablo ortak atamaları göstermektedir. Bir makineye bağlanmaz veya bir bağlantı noktasının açık olup olmadığını kontrol etmez."
+        ]
+      ],
+      "queries": [
+        "TCP bağlantı noktası listesi",
+        "UDP hizmet referansı"
+      ]
+    },
+    "ufw-generator": {
+      "title": "TCP ve UDP için UFW kural oluşturucu",
+      "description": "Bir port veya port aralığı için UFW komutu hazırlayın. İşlem, protokol ve kaynak ağı seçin. Komutu uygulamadan önce inceleyin.",
+      "h1": "UFW oluşturucu",
+      "guide": "Amaçlanan eylemi ve protokolü seçin, bağlantı noktasını belirtin ve kaynak önekini kontrol edin. Herhangi bir değişiklik yapmadan önce mevcut erişim kurallarını inceleyin.",
+      "example": "Dahili bir web hizmeti için, 192.168.1.0/24 ile sınırlandırılmış TCP bağlantı noktası 443'e yönelik bir kuralı, kaynak filtresi olmayan bir kuralla karşılaştırın.",
+      "faq": [
+        [
+          "Güvenlik duvarı kuralları otomatik olarak uygulanıyor mu?",
+          "Yalnızca komut metni üretilir. Bir kuralı uygulamadan önce uzaktan yönetim ve kurtarma erişiminin kullanılabilir durumda kalacağını kontrol edin."
+        ]
+      ],
+      "queries": [
+        "UFW güvenlik duvarı komutları",
+        "UFW bağlantı noktası aralığı kuralı"
+      ]
+    },
+    "spf-generator": {
+      "title": "E-posta alanları için SPF kayıt oluşturucu",
+      "description": "Yetkili e-posta gönderenler için bir DNS TXT kaydı oluşturun. IPv4 veya IPv6 adreslerini ve sağlayıcı alan adlarını ekleyin ve doğrudan DNS arama sayısını inceleyin.",
+      "h1": "SPF oluşturucu",
+      "guide": "İzin verilen kaynakları listeleyin, posta hizmetinizin gerektirdiği sağlayıcı alan adlarını ekleyin ve son politikayı seçin. TXT değerini gözden geçirin.",
+      "example": "Bir posta sağlayıcı için etki alanını dahil alanına ekleyin. Oluşturulan giriş, sağlayıcının SPF politikasına atıfta bulunur.",
+      "faq": [
+        [
+          "Sayaç iç içe aramaları içeriyor mu?",
+          "Formdaki doğrudan mekanizmaları sayar. Dahil edilen politikalar daha fazla aramayı tetikleyebilir; bu nedenle tek bir SPF kaydı yayınlamadan önce zincirin tamamını kontrol edin."
+        ]
+      ],
+      "queries": [
+        "SPF TXT kaydı oluştur",
+        "SPF include kaydı"
+      ]
+    },
+    "dmarc-generator": {
+      "title": "DNS e-posta politikaları için DMARC kayıt oluşturucu",
+      "description": "Etki alanı ve alt etki alanı politikaları, hizalama ayarları ve raporlama adresleriyle bir DMARC TXT kaydı oluşturun. Oluşturulan DNS adını ve değerini inceleyin.",
+      "h1": "DMARC oluşturucu",
+      "guide": "Gönderen etki alanını girin, politikayı seçin ve toplu raporlar için bir posta kutusu ekleyin. Hizalama ayarlarını gözden geçirin.",
+      "example": "example.com için politika _dmarc.example.com adresinde yayınlanır. Bir izleme ilkesi p=none'yi kullanır.",
+      "faq": [
+        [
+          "Neden harici bir posta kutusu hiçbir rapor alamıyor?",
+          "Farklı bir etki alanındaki raporlama adresi, o etki alanından yetkilendirme gerektirebilir. DNS yapılandırmasını ve posta kutusu ayarlarını doğrulayın."
+        ]
+      ],
+      "queries": [
+        "DMARC TXT kaydı oluştur",
+        "DMARC raporlama adresi"
+      ]
+    },
+    "email-headers": {
+      "title": "Teslimat yolları için e-posta başlığı analizörü",
+      "description": "E-posta başlıklarından teslimat yolunu inceleyin. Received satırlarını ve kimlik doğrulama sonuçlarını karşılaştırıp gecikmeyi hesaplayın.",
+      "h1": "E-posta başlığı analizcisi",
+      "guide": "Zaman damgaları da dahil olmak üzere orijinal mesaj başlıklarını kopyalayın. Bunları forma yapıştırın ve yönlendirme girişlerini karşılaştırın.",
+      "example": "Ardışık sunucular aynı saat diliminde 10:00:00 ve 10:00:03 varışlarını kaydederse, tahmini gecikme üç saniyedir.",
+      "faq": [
+        [
+          "Bir gecikme neden olumsuz olabilir?",
+          "Sunucu saatleri uyumsuz olabilir ve başlıklar sahte olabilir. Hesaplanan süreleri güvenilir posta günlükleriyle birlikte incelenecek kanıt olarak değerlendirin."
+        ]
+      ],
+      "queries": [
+        "e-posta başlıklarını analiz et",
+        "posta teslimatında gecikme"
+      ]
+    },
+    "mx-lookup": {
+      "title": "MX sorgulama – Alan adı posta sunucuları",
+      "description": "Bir etki alanı için posta sunucularını arayın ve MX önceliklerini ve DNS önbellek süresini karşılaştırın. Eksik kayıtları açık bir boş MX'ten ayırın.",
+      "h1": "MX sorgulama",
+      "guide": "E-posta adresinde oturum açtıktan sonra alan adını girin. DNS aramasını çalıştırın ve her posta sunucusunun yanındaki sayıları karşılaştırın.",
+      "example": "Bir ana bilgisayarın önceliği 10 ve diğerinin 20 önceliği varsa, posta dağıtımı normalde ilk önce 10 değerine sahip ana bilgisayarı dener.",
+      "faq": [
+        [
+          "Boş bir MX, aramanın başarısız olduğu anlamına mı gelir?",
+          "Boş bir MX, bir alanın posta kabul etmediğini açıkça belirtir. Boş bir cevap farklıdır. Bu kontrol SMTP'ye bağlanmaz veya bir posta kutusunu doğrulamaz."
+        ]
+      ],
+      "queries": [
+        "MX kaydı sorgulama",
+        "posta sunucusu sorgula"
+      ]
+    },
+    "certificate-decoder": {
+      "title": "PEM veya DER'den bir X.509 sertifikasının kodunu çözün",
+      "description": "PEM veya DER sertifikasını yerel olarak okuyun. Sertifika sahibini, veren kurumu, alan adlarını, geçerlilik süresini ve SHA-256 parmak izini görün.",
+      "h1": "Sertifika çözücü",
+      "guide": "Genel sertifikayı PEM formuna yapıştırın veya bir sertifika dosyası seçin. İsimleri ve tarihleri ​​inceleyin. Özel anahtarları girişten uzak tutun.",
+      "example": "Aynı konuya sahip iki sertifikanın kodunu çözün ve parmak izlerini karşılaştırın. Farklı parmak izleri, sertifika dosyalarının farklı sertifikaları temsil ettiği anlamına gelir.",
+      "faq": [
+        [
+          "Kod çözme güveni doğruluyor mu?",
+          "Kod çözücü, sunucuyla iletişim kurmadan veya iptali kontrol etmeden alanları okur. Sunulan sertifikayı incelemek için canlı bir TLS kontrolü gereklidir."
+        ]
+      ],
+      "queries": [
+        "PEM sertifikası kod çözücüsü",
+        "X.509 sertifikasını görüntüle"
+      ]
+    },
+    "voltage-divider": {
+      "title": "İki direnç için gerilim bölücü hesaplayıcı",
+      "description": "Bir direnç bölücünün yüksüz çıkış voltajını hesaplayın veya bir direnci çözün. Seçilen değerler için bölücü akımını kontrol edin.",
+      "h1": "Gerilim bölücü",
+      "guide": "Bilinmeyen değeri seçin ve besleme voltajını girin. Bilinen dirençleri ohm veya istenen çıkış voltajı cinsinden girin.",
+      "example": "12 V ve iki eşit 10 kΩ dirençle ideal çıkış 6 V'tur. Bölücüden geçen akım 0,6 mA'dır.",
+      "faq": [
+        [
+          "Yük altında ölçülen voltaj neden düşüyor?",
+          "Yük, alt dirençle paralel olarak oturur ve etkin direnci azaltır. Model, yüksüz bir çıktı varsaymaktadır."
+        ]
+      ],
+      "queries": [
+        "direnç bölücü formülü",
+        "çıkış voltajını hesapla"
+      ]
+    },
+    "led-resistor": {
+      "title": "LED serisi direnç ve güç hesaplayıcı",
+      "description": "Bir LED dizisi için akım sınırlama direncini tahmin edin. Isı dağılımını hesaplamak için besleme voltajını, ileri voltajı ve hedef akımı girin.",
+      "h1": "LED direnç hesaplama",
+      "guide": "Bir LED'in voltajını, seri sayısını ve miliamper cinsinden akımı girin. Dirençte kalan voltajı kontrol edin.",
+      "example": "5 V'luk bir besleme, bir adet 2 V LED ve 20 mA için hesaplanan direnç 150 Ω'dur. Dağılım 0,06 W'tır.",
+      "faq": [
+        [
+          "Besleme neden LED voltaj toplamını aşmalı?",
+          "Direnç, akımı sınırlamak için pozitif bir voltaj düşüşüne ihtiyaç duyar. Bir parçayı seçmeden önce gerçek bileşen toleranslarını ve güç değerini kontrol edin."
+        ]
+      ],
+      "queries": [
+        "LED direnç değeri",
+        "LED akım sınırlama direnci"
+      ]
+    },
+    "circuit-calculator": {
+      "title": "Seri ve paralel bileşen hesaplayıcısı",
+      "description": "Seri veya paralel bağlanan bileşenlerin eşdeğer direncini veya kapasitansını bulun. Direnç değerlerini ohm veya kapasitör değerlerini µF cinsinden girin.",
+      "h1": "Devre hesaplayıcı",
+      "guide": "Dirençleri veya kapasitörleri ve bağlantı türünü seçin. Bileşen değerlerini virgülle ayırarak girin ve eşdeğer değeri hesaplayın.",
+      "example": "İki adet 100 Ω direnç seri olarak 200 Ω ve paralel olarak 50 Ω verir. Her iki seçeneği de aynı giriş listesiyle karşılaştırın.",
+      "faq": [
+        [
+          "Kapasitörler dirençler gibi birleşir mi?",
+          "Kapasiteler paralel olarak eklenir. Seri bağlantı için karşılıklılarını ekleyin ve toplamın tersini alın."
+        ]
+      ],
+      "queries": [
+        "paralel direnç hesaplayıcı",
+        "serisi kapasitans hesaplayıcı"
+      ]
+    },
+    "battery-calculator": {
+      "title": "Pil takımı voltajı, kapasitesi ve enerjisi",
+      "description": "Hücre değerlerinden nominal volt, ampersaat ve wattsaati tahmin edin. Bir pil takımındaki seri ve paralel grupların etkisini karşılaştırın.",
+      "h1": "Pil kapasitesi",
+      "guide": "Tek bir hücrenin voltajını ve kapasitesini, ardından seri ve paralel sayıları girin. Nominal paket değerlerini hesaplayın.",
+      "example": "3S2P düzeninde 3,7 V ve 3 Ah hücrelerle sonuç 11,1 V ve 6 Ah olup, 66,6 Wh'ye eşdeğerdir.",
+      "faq": [
+        [
+          "Bir seri bağlantı Ah'ı neden değiştirmeden bırakıyor?",
+          "Her hücreden seri olarak aynı akım geçer. Gerilimler seri olarak eklenirken paralel dallar nominal şarj kapasitesini artırır."
+        ]
+      ],
+      "queries": [
+        "pil kapasitesi hesaplayıcısı",
+        "pil paketi watt saat"
+      ]
+    },
+    "ups-calculator": {
+      "title": "Akü yedeklemesi için UPS çalışma süresi hesaplayıcısı",
+      "description": "Akü gerilimi, kapasitesi ve yük gücünden UPS çalışma süresini hesaplayın. Verimi ve kullanılabilir enerji oranını değiştirerek sonucu karşılaştırın.",
+      "h1": "UPS çalışma süresi hesaplama",
+      "guide": "Akü voltajını ve amper-saati, watt cinsinden yükü, verimliliği ve kullanılabilir yüzdeyi girin. Enerjiyi tahmini çalışma süresiyle karşılaştırın.",
+      "example": "%85 verimliliğe ve %80 kullanılabilir kapasiteye sahip 12 V, 9 Ah bir pil, yaklaşık 73 Wh veya 100 W'ta 44 dakika üretir.",
+      "faq": [
+        [
+          "Gerçek yedekleme süresi neden daha kısa olabilir?",
+          "Pilin yaşı, sıcaklığı, deşarj oranı ve ekipman kesintileri mevcut enerjiyi etkiler. Üreticinin çalışma zamanı verileriyle karşılaştırın."
+        ]
+      ],
+      "queries": [
+        "pil yedekleme süresi",
+        "UPS yük hesaplayıcı"
+      ]
+    },
+    "electricity-cost": {
+      "title": "Cihaza göre elektrik maliyeti hesaplayıcısı",
+      "description": "Günlük enerji kullanımını ve elektrikten kaynaklanan günlük, aylık ve yıllık maliyetleri, çalışma saatlerini ve kilovat saat başına fiyatı tahmin edin.",
+      "h1": "Elektrik maliyeti",
+      "guide": "Ortalama gücü watt, günlük saat ve tarife cinsinden girin. Aydaki gün sayısını ayarlayın ve para birimini seçin.",
+      "example": "Günde 4 saat çalışan 1000 W gücünde bir cihaz 4 kWh tüketir. Birim fiyat 0,20 TL ise 30 günlük maliyet 24 TL olur.",
+      "faq": [
+        [
+          "Tasarı neden farklı olabilir?",
+          "Tahmin, tek bir oran ve sabit bir günlük yük kullanır. Sabit ücretler, değişen tarifeler ve değişken güç kullanımı hesaplamanın dışındadır."
+        ]
+      ],
+      "queries": [
+        "elektrik tüketimini hesaplamak",
+        "cihaz çalıştırma maliyeti"
+      ]
+    },
+    "raid-calculator": {
+      "title": "RAID hesaplama – Kullanılabilir disk kapasitesi",
+      "description": "RAID 0, 1, 5, 6 ve 10'u karşılaştırın. Eşit veya karışık sürücü boyutları için kullanılabilir kapasiteyi, ham depolamayı ve disk hatası toleransını tahmin edin.",
+      "h1": "RAID hesaplama",
+      "guide": "RAID, verileri dağıtmak veya yedek kopyaları saklamak için diskleri birleştirir. Disklerin düzeyini ve sayısını seçin. Ortak bir boyut girin veya her diski ayrı ayrı aynı birimde listeleyin.",
+      "example": "Dört adet 4 TB disk, 16 TB ham veri sağlar. RAID 5, 12 TB'yi kullanılabilir durumda bırakırken, RAID 6, 8 TB'yi kullanılabilir durumda bırakır. Bu, biçimlendirmeden önce %75'e karşılık %50'dir.",
+      "faq": [
+        [
+          "Neden 12 TB yaklaşık 10,91 TiB olarak görünüyor?",
+          "Bir TB 10¹² bayttır ve bir TiB ise 2⁴⁰ bayttır. Aynı kapasitenin farklı sayısal değerleri vardır. Biçimlendirme ve meta veriler alanı daha da azaltabilir."
+        ]
+      ],
+      "queries": [
+        "RAID kapasite hesaplama",
+        "RAID 5 disk alanı"
+      ]
+    },
+    "video-storage": {
+      "title": "Video dosyası boyutu ve kayıt süresi hesaplayıcı",
+      "description": "Süre ile ses ve video bit hızlarından video boyutunu GB ve GiB cinsinden tahmin edin. Depolama cihazınıza kaç saatlik çekimin sığdığını öğrenin.",
+      "h1": "Video depolama",
+      "guide": "Video hızını Mbps cinsinden, ses hızını kbps cinsinden ve süreyi dakika cinsinden girin. Kayıt süresini tahmin etmek için mevcut kapasiteyi GB cinsinden ayarlayın.",
+      "example": "128 kbps ses ile 8 Mbps'de bir saat için yaklaşık 3,66 GB gerekir. Bit hızının artırılması boyutu artırır.",
+      "faq": [
+        [
+          "Dosya boyutunu tek başına çözünürlük belirler mi?",
+          "Tahmin, birleştirilmiş bit hızını kullanır. Değişken sıkıştırma, konteyner yükü ve sahne karmaşıklığındaki değişiklikler gerçek boyutu etkileyebilir."
+        ]
+      ],
+      "queries": [
+        "video depolama hesaplayıcısı",
+        "bit hızına göre kayıt süresi"
+      ]
+    },
+    "audio-size": {
+      "title": "PCM ve bit hızı için ses dosyası boyutu hesaplayıcı",
+      "description": "MB ve MiB cinsinden ses depolamayı tahmin edin. Örnek hızı, bit derinliği ve kanallardan sıkıştırılmamış PCM'yi sıkıştırılmış ses bit hızıyla karşılaştırın.",
+      "h1": "Ses dosyası boyutu",
+      "guide": "PCM'yi veya sıkıştırılmış sesi seçin. Süreyi saniye cinsinden ve örnekleme parametrelerini veya kodlanmış bit hızını girin.",
+      "example": "320 kbps'de üç dakika yaklaşık 7,2 MB verir. 48 kHz ve 16 bitlik stereo PCM aynı süre boyunca yaklaşık 34,56 MB yer kaplar.",
+      "faq": [
+        [
+          "Tahmin neden dosyamdan biraz farklı?",
+          "Başlıklar, resimler ve meta veriler bayt ekler. Değişken bit hızlı kayıt için tüm parçanın ortalama bit hızını kullanın."
+        ]
+      ],
+      "queries": [
+        "PCM dosya boyutu",
+        "ses bit hızı hesaplayıcısı"
+      ]
+    },
+    "ppi": {
+      "title": "PPI hesaplama – Ekran piksel yoğunluğu",
+      "description": "Çözünürlük ve ekran boyutuna göre inç başına piksel sayısını ve piksel aralığını hesaplayın. Telefon ve monitör ekranlarını karşılaştırın.",
+      "h1": "Piksel yoğunluğu hesaplama (PPI)",
+      "guide": "Fiziksel genişliği ve yüksekliği piksel cinsinden, köşegeni ise inç cinsinden girin. PPI, ekran boyunca inç başına düşen piksel sayısıdır.",
+      "example": "24 inçlik 1920 × 1080 monitörde yaklaşık 92 PPI bulunur. 6,1 inçlik 2532 × 1170 telefonun yaklaşık 457 PPI'si vardır. Daha yüksek yoğunluk, daha küçük pikseller anlamına gelir.",
+      "faq": [
+        [
+          "PPI ile DPI arasındaki fark nedir?",
+          "PPI, inç başına ekran piksel sayısını tanımlar. DPI, bir yazıcının inç başına ürettiği noktaları tanımlar. Arayüz ölçeklendirmesinin değiştirilmesi, fiziksel piksel yoğunluğunu değiştirmeden bırakır."
+        ],
+        [
+          "Piksel aralığını nasıl hesaplarım?",
+          "Piksel cinsinden diyagonal çözünürlüğü inç cinsinden fiziksel diyagonale bölün. Milimetre cinsinden bitişik piksel merkezleri arasındaki mesafe 25,4'ün PPI değerine bölünmesiyle elde edilir."
+        ]
+      ],
+      "queries": [
+        "monitör PPI hesaplama",
+        "piksel yoğunluğu"
+      ]
+    }
+  }
+}

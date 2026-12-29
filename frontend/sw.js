@@ -6,7 +6,9 @@ self.addEventListener('message',event=>{
  if(event.data?.type!=='CACHE_LANGUAGE'||!LANGUAGES.includes(event.data.lang))return;
  const lang=event.data.lang,urls=[homePath(lang),...LOCAL_TOOLS.map(id=>`/${lang}/${id}/`)];
  event.waitUntil(caches.open(CACHE).then(async cache=>{
-  const results=await Promise.allSettled(urls.map(url=>cache.add(url)));
+  const results=await Promise.allSettled(urls.map(async url=>{
+   if(!await caches.match(url,{cacheName:CACHE}))await cache.add(url);
+  }));
   event.source?.postMessage({type:'LANGUAGE_CACHED',lang,success:results.every(result=>result.status==='fulfilled'),version:CACHE});
  }));
 });

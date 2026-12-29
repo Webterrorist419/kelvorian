@@ -25,6 +25,8 @@ from backend.services import speedtest
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
+BUILD_INFO = DIST / 'build-info.json'
+DEFAULT_LANGUAGE = json.loads(BUILD_INFO.read_text('utf-8'))['defaultLanguage'] if BUILD_INFO.exists() else 'en'
 TRUSTED_PROXIES = parse_networks(os.getenv('TRUSTED_PROXIES', ''))
 limiter = RateLimiter(limit=int(os.getenv('API_RATE_LIMIT', '30')))
 slots = asyncio.Semaphore(int(os.getenv('API_CONCURRENCY', '8')))
@@ -66,7 +68,7 @@ async def security(request: Request, call_next):
     response.headers['X-Content-Type-Options'] = 'nosniff'
     response.headers['Referrer-Policy'] = 'no-referrer'
     response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
-    if is_admin:
+    if is_admin or is_api or response.status_code == 404:
         response.headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive'
     if is_api or is_admin or request.url.path.startswith('/_ads/'):
         response.headers['Cache-Control'] = 'no-store, private' + (', no-transform' if is_speedtest else '')
@@ -310,6 +312,17 @@ SSI = re.compile(r'<!--# include virtual="/_ads/([a-z]{2})/(header|categories|re
 
 class LocalizedStatic(StaticFiles):
     async def get_response(self, path: str, scope):
+        requested = scope['path']
+        query = scope.get('query_string', b'').decode('latin-1')
+        suffix = '?' + query if query else ''
+        if re.fullmatch(r'/(?:404\.html|[a-z]{2}/404(?:/index\.html|/)?)', requested):
+            return self.not_found(path)
+        if re.fullmatch(r'/(?:[a-z]{2}/(?:[a-z0-9-]+/)?)?index\.html', requested):
+            requested = requested.removesuffix('index.html')
+        if requested in (f'/{DEFAULT_LANGUAGE}', f'/{DEFAULT_LANGUAGE}/'):
+            requested = '/'
+        if requested != scope['path']:
+            return RedirectResponse(requested + suffix, status_code=301)
         try:
             response = await super().get_response(path, scope)
             if response.status_code != 404:
@@ -321,6 +334,9 @@ class LocalizedStatic(StaticFiles):
         except StarletteHTTPException as exc:
             if exc.status_code != 404:
                 raise
+        return self.not_found(path)
+
+    def not_found(self, path):
         lang = path.replace('\\', '/').lstrip('/').split('/')[0]
         if lang not in ('en', 'ru', 'de', 'es', 'fr', 'pt', 'tr', 'pl', 'id', 'hi', 'it'):
             lang = 'en'

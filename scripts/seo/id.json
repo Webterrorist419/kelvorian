@@ -1,0 +1,1132 @@
+{
+  "exampleTitle": "Contoh dan hasil",
+  "aboutProcessing": "Sebagian besar alat berfungsi di perangkat Anda. Pemeriksaan jaringan, termasuk IP, DNS, SSL dan tes kecepatan, server kontak. Anda dapat menginstal situs ini sebagai aplikasi dan menggunakan alat lokal yang di-cache secara offline.",
+  "raid": {
+    "title": "Tingkat RAID dan rumus kapasitas",
+    "intro": "N adalah jumlah disk dan S adalah ukuran disk terkecil. Kapasitas yang dapat digunakan dibagi dengan total kapasitas mentah memberikan efisiensi penyimpanan. Angka tidak termasuk pemformatan dan overhead pengontrol.",
+    "minimum": "Disk minimum",
+    "usable": "Kapasitas yang dapat digunakan",
+    "failures": "Kegagalan disk dapat ditoleransi",
+    "stripe": "Penyebaran data",
+    "mirror": "Pencerminan",
+    "single": "Paritas tunggal",
+    "double": "Paritas ganda",
+    "pairs": "Pasangan cermin",
+    "perPair": "satu per pasang",
+    "note": "Satu disk pada RAID 0 hanya untuk perbandingan. Pembagian data memerlukan minimal dua disk. RAID 1 memakai satu kelompok cermin. Angka satu menunjukkan jumlah minimum kegagalan disk yang dapat ditoleransi. Pada RAID 10 satu disk di setiap pasangan dapat gagal.",
+    "question": "Mengapa RAID bukan cadangan?",
+    "answer": "Menghapus file atau menimpa data mempengaruhi keseluruhan array. Simpan cadangan independen dan uji cara memulihkannya.",
+    "level": "tingkat serangan"
+  },
+  "pages": {
+    "home": {
+      "title": "Alat online gratis untuk file, kode, dan jaringan",
+      "description": "Konversi gambar, edit PDF, format kode, dan periksa koneksi Anda. Pilih alat dari katalog dan mulai tanpa akun.",
+      "queries": [
+        "alat online gratis",
+        "kalkulator online",
+        "utilitas browser gratis"
+      ]
+    },
+    "about": {
+      "title": "Tentang alat online dan pemrosesan lokal kami",
+      "description": "Cari tahu alat Kelvorian mana yang berjalan di browser Anda, kapan pemeriksaan jaringan menggunakan server dan cara menjaga alat tetap tersedia secara offline.",
+      "queries": [
+        "cara kerja Kelvorian",
+        "alat offline"
+      ]
+    },
+    "privacy": {
+      "title": "Kebijakan privasi untuk alat dan analisis online",
+      "description": "Pelajari bagaimana Kelvorian menangani file, alamat IP, permintaan jaringan dan statistik kunjungan, serta apa yang disimpan browser di perangkat Anda.",
+      "queries": [
+        "Kebijakan privasi Kelvorian",
+        "pengolahan data"
+      ]
+    },
+    "terms": {
+      "title": "Ketentuan penggunaan alat online",
+      "description": "Baca ketentuan penggunaan Kelvorian, termasuk batasan pemeriksaan jaringan, kompatibilitas browser, dan tanggung jawab atas hasil.",
+      "queries": [
+        "Ketentuan penggunaan Kelvorian",
+        "batas penggunaan"
+      ]
+    },
+    "qr": {
+      "title": "Generator kode QR untuk tautan, teks, dan Wi-Fi",
+      "description": "Buat kode QR dari alamat web, teks, atau pengaturan Wi-Fi. Sesuaikan warna dan koreksi kesalahan, lalu ekspor file PNG atau SVG.",
+      "h1": "Generator kode QR",
+      "guide": "Pilih jenis konten, isi kolomnya dan buat kodenya. Pindai sebelum mencetak.",
+      "example": "Untuk menu kafe, kodekan URL halaman dan unduh SVG. Penskalaan gambar vektor membuat kotak tetap tajam.",
+      "faq": [
+        [
+          "Mengapa kodenya sulit dipindai?",
+          "Pertahankan batas yang jelas dan gunakan kotak gelap dengan latar belakang terang. Tautan yang lebih pendek juga mengurangi kepadatan kode."
+        ]
+      ],
+      "queries": [
+        "buat kode QR Wi-Fi",
+        "Kode QR ke SVG"
+      ]
+    },
+    "convert": {
+      "title": "Konverter gambar untuk PNG, JPEG, WebP, dan lainnya",
+      "description": "Konversikan sekumpulan gambar ke PNG, JPEG, WebP, BMP, GIF, TIFF atau ICO di browser Anda. Simpan gambar satu per satu atau unduh arsip ZIP.",
+      "h1": "Konverter gambar",
+      "guide": "Tambahkan gambar, pilih format keluaran dan atur kualitas untuk JPEG atau WebP. Proses file dan unduh hasilnya.",
+      "example": "Ubah logo PNG transparan menjadi WebP untuk menjaga sudut kosong. Bandingkan dengan latar belakang gelap.",
+      "faq": [
+        [
+          "Mengapa JPEG kehilangan transparansi?",
+          "JPEG tidak memiliki saluran alfa. Pilih PNG atau WebP untuk grafik yang perlu dipadukan dengan latar belakang berbeda."
+        ]
+      ],
+      "queries": [
+        "mengonversi PNG ke WebP",
+        "konverter gambar batch",
+        "konversi PNG dan JPEG"
+      ]
+    },
+    "compress": {
+      "title": "Kompresor gambar untuk JPEG, WebP dan PNG",
+      "description": "Kurangi ukuran file gambar dengan kontrol kualitas dan dimensi. Bandingkan gambar asli dengan gambar terkompresi sebelum menyimpannya secara lokal.",
+      "h1": "Kompresor gambar",
+      "guide": "Pilih file dan format output. Tetapkan dimensi maksimum jika diperlukan, lalu bandingkan ukuran yang dilaporkan.",
+      "example": "Untuk foto berukuran 4000 px dalam artikel berukuran 1200 px, batasi lebarnya menjadi 1200 px. Periksa detail halus sebelum mengurangi kualitas lebih jauh.",
+      "faq": [
+        [
+          "Mengapa filenya menjadi lebih besar?",
+          "Gambar sumber mungkin sudah dikompresi. Mengubah format atau menyimpan foto sebagai PNG lossless dapat memperbesar ukurannya."
+        ]
+      ],
+      "queries": [
+        "memperkecil ukuran foto",
+        "kompres JPEG online"
+      ]
+    },
+    "password": {
+      "title": "Pembuat kata sandi acak dengan kontrol panjang",
+      "description": "Hasilkan satu atau lebih kata sandi secara lokal. Pilih panjang dan grup karakter, dan kecualikan karakter yang mirip agar lebih mudah mengetik.",
+      "h1": "Generator kata sandi",
+      "guide": "Atur panjang dan jumlahnya. Pilih karakter yang diterima layanan Anda, buat kata sandi dan simpan di pengelola kata sandi.",
+      "example": "Untuk dua akun, buat dua kata sandi 20 karakter yang berbeda. Salin hasil terpisah untuk setiap akun.",
+      "faq": [
+        [
+          "Kapan saya harus mengecualikan karakter serupa?",
+          "Ini membantu ketika mengetik kata sandi dari kertas. Ini juga mempersempit kumpulan karakter, jadi pertimbangkan untuk menambah panjangnya."
+        ]
+      ],
+      "queries": [
+        "menghasilkan kata sandi yang kuat",
+        "kata sandi tanpa karakter serupa"
+      ]
+    },
+    "json": {
+      "title": "Pemformat, validator, dan minifier JSON",
+      "description": "Format JSON dengan lekukan, periksa sintaksis, atau padatkan data untuk transfer. Tempel dokumen atau buka file lokal dan ekspor hasilnya.",
+      "h1": "Pemformat JSON",
+      "guide": "Tempelkan sumbernya, pilih indentasinya dan jalankan validasi. Format dokumen untuk ditinjau atau diperkecil sebelum disalin.",
+      "example": "Format respons API dengan dua spasi untuk melihat bidang mana yang dimiliki setiap objek bersarang.",
+      "faq": [
+        [
+          "Mengapa tanda koma menyebabkan kesalahan?",
+          "JSON tidak mengizinkan koma setelah item array atau properti objek terakhir. Hapus dan validasi lagi."
+        ]
+      ],
+      "queries": [
+        "memvalidasi JSON secara online",
+        "memperkecil JSON"
+      ]
+    },
+    "subnet": {
+      "title": "Kalkulator subnet untuk CIDR IPv4 dan IPv6",
+      "description": "Temukan alamat jaringan, subnet mask, jumlah alamat, dan rentang host untuk awalan IPv4 atau IPv6. Periksa blok CIDR sebelum mengalokasikan alamat.",
+      "h1": "Kalkulator subnet",
+      "guide": "Masukkan alamat diikuti dengan garis miring dan panjang awalan. Bandingkan batas jaringan dengan jangkauan host.",
+      "example": "Untuk 192.168.1.10/24 jaringannya adalah 192.168.1.0. Ada 256 alamat dan 254 alamat host biasa.",
+      "faq": [
+        [
+          "Mengapa dua alamat IPv4 hilang?",
+          "Dalam subnet IPv4 konvensional, alamat pertama mengidentifikasi jaringan dan alamat terakhir untuk siaran. Aturannya berbeda untuk /31 dan /32."
+        ]
+      ],
+      "queries": [
+        "menghitung subnet mask",
+        "Rentang alamat IPv6"
+      ]
+    },
+    "dns": {
+      "title": "Pencarian DNS untuk data A, AAAA, TXT, MX dan PTR",
+      "description": "Cari catatan DNS publik untuk suatu domain atau balikkan DNS untuk alamat IP. Bandingkan jawaban IPv4 dan IPv6 dan salin tabel hasil.",
+      "h1": "Pencarian DNS",
+      "guide": "Pilih jenis rekaman dan masukkan domain. Untuk pencarian terbalik pilih PTR dan masukkan alamat IP.",
+      "example": "Centang A dan AAAA secara terpisah untuk host yang sama. Jawaban A saja memberikan tujuan IPv4 tetapi tidak ada tujuan IPv6.",
+      "faq": [
+        [
+          "Mengapa dua pihak yang berselisih bisa berselisih paham?",
+          "Jawaban yang disimpan dalam cache mungkin kedaluwarsa pada waktu yang berbeda setelah pembaruan DNS. Bandingkan jenis catatan, nama host, dan sisa masa pakai cache."
+        ]
+      ],
+      "queries": [
+        "periksa catatan DNS",
+        "membalikkan pencarian DNS"
+      ]
+    },
+    "ssl": {
+      "title": "Pemeriksa sertifikat SSL untuk situs HTTPS publik",
+      "description": "Periksa sertifikat TLS yang disajikan pada port 443. Tinjau tanggal validitas, kecocokan domain, dan hasil kepercayaan dari server Kelvorian.",
+      "h1": "Pemeriksa SSL",
+      "guide": "Masukkan nama host publik tanpa jalur atau port. Jalankan pemeriksaan dan tinjau setiap hasil secara terpisah.",
+      "example": "Periksa domain utama dan alamat www-nya secara terpisah. Mereka mungkin menyajikan sertifikat yang berbeda bahkan pada host yang sama.",
+      "faq": [
+        [
+          "Bisakah sertifikat yang valid gagal dalam pemeriksaan nama?",
+          "Ya. Suatu sertifikat mungkin masih dalam masa berlakunya namun menghilangkan nama host yang diminta dari daftar nama yang tercakup."
+        ]
+      ],
+      "queries": [
+        "periksa masa berlaku SSL",
+        "Pencocokan domain sertifikat TLS"
+      ]
+    },
+    "speedtest": {
+      "title": "Cek kecepatan internet, unduh, unggah dan ping",
+      "description": "Ukur kecepatan unduh dan unggah, ping, serta jitter ke server Kelvorian. Bandingkan hasil tes lewat Wi-Fi, kabel jaringan, dan VPN.",
+      "h1": "Cek kecepatan internet",
+      "guide": "Jeda transfer lainnya dan mulai pengujian. Ulangi pada perangkat yang sama di dekat router dan melalui Ethernet. Ubah hanya satu faktor pada satu waktu.",
+      "example": "Unduh mengukur lalu lintas masuk dan unggah mengukur lalu lintas keluar. Bagi Mbps dengan delapan untuk mendapatkan MB/s. Pengunduhan 80 Mbps sama dengan 10 MB/s sebelum overhead.",
+      "faq": [
+        [
+          "Apa yang dimaksud dengan ping dan jitter di sini?",
+          "Ping adalah median dari lima waktu respons HTTP setelah pemanasan. Jitter adalah perubahan absolut rata-rata antara waktu yang berurutan. Jitter yang tinggi berarti penundaan yang kurang konsisten."
+        ],
+        [
+          "Mengapa kecepatannya berubah dengan Wi-Fi atau VPN?",
+          "Gangguan radio dan jarak memengaruhi Wi-Fi. VPN mengubah rute dan menambah overhead. Tes browser singkat ini menggunakan dua aliran ke satu server dan mungkin meremehkan jalur yang sangat cepat. Ini mengukur rute saat ini, bukan semua tujuan."
+        ]
+      ],
+      "queries": [
+        "tes kecepatan internet",
+        "cek ping Wi-Fi"
+      ]
+    },
+    "ip": {
+      "title": "Cek IP saya – Alamat IPv4 dan IPv6 publik",
+      "description": "Cek alamat IP publik yang terlihat oleh situs ini. Periksa IPv4 dan IPv6 secara terpisah, lalu bandingkan hasil sebelum dan sesudah memakai VPN.",
+      "h1": "Cek IP saya",
+      "guide": "Baca alamat koneksi saat ini. Gunakan pemeriksaan terpisah untuk menanyakan ipify untuk kedua versi, lalu salin alamat yang Anda perlukan.",
+      "example": "Perangkat mungkin memiliki 192.168.1.20 di rumah sementara situs web melihat alamat publik router atau pintu keluar VPN. Beberapa perangkat dapat membagikannya.",
+      "faq": [
+        [
+          "Bisakah IP mengungkapkan lokasi sebenarnya saya?",
+          "Tidak. Basis data lokasi mungkin mengarah ke penyedia atau gateway VPN di kota lain. Alat ini melaporkan alamat dan tidak menentukan lokasi fisik Anda."
+        ],
+        [
+          "Mengapa cek hanya menunjukkan satu alamat?",
+          "IPv4 menggunakan 32 bit dan IPv6 menggunakan 128. Setiap versi memerlukan rute kerja ke layanan pengujian. VPN hanya dapat membawa satu versi. Permintaan yang gagal juga dapat berarti layanan tidak dapat dijangkau."
+        ]
+      ],
+      "queries": [
+        "cek IP publik",
+        "alamat IPv6 saya"
+      ]
+    },
+    "random": {
+      "title": "Generator angka acak tanpa pengulangan",
+      "description": "Acak angka dalam rentang yang Anda tentukan, termasuk batas awal dan akhir. Pilih beberapa angka tanpa pengulangan dan urutkan hasilnya.",
+      "h1": "Generator angka acak",
+      "guide": "Masukkan minimum, maksimum dan kuantitas. Pilih apakah akan mengizinkan pengulangan dan membuat daftar.",
+      "example": "Untuk menarik lima tiket berbeda dari 1 hingga 50, masukkan batas tersebut, atur hitungan menjadi lima dan aktifkan nilai unik.",
+      "faq": [
+        [
+          "Mengapa saya hanya mendapatkan sebelas nilai unik dari 10 hingga 20?",
+          "Kedua ujungnya dihitung. Jumlah bilangan bulat yang tersedia sama dengan jumlah maksimum dikurangi jumlah minimum ditambah satu."
+        ]
+      ],
+      "queries": [
+        "acak angka online",
+        "undian angka tanpa pengulangan"
+      ]
+    },
+    "xray-config": {
+      "h1": "Generator konfigurasi Xray JSON",
+      "guide": "Pilih mode server, klien, atau berpasangan. Tetapkan protokol, transportasi, dan keamanan, lalu buat atau impor JSON dan tinjau sebelum mengekspor.",
+      "example": "Untuk pasangan VLESS, bandingkan port tujuan klien dengan port mendengarkan server. Perbaiki ketidakcocokan apa pun sebelum menguji file.",
+      "queries": [
+        "Editor X-ray JSON",
+        "Profil konfigurasi Remnawave"
+      ]
+    },
+    "watermark": {
+      "title": "Tambahkan tanda air teks atau logo ke foto",
+      "description": "Tempatkan teks atau logo di atas gambar. Sesuaikan posisi, ukuran dan opacity di browser dan ekspor gambar yang ditandai sebagai PNG, JPEG atau WebP.",
+      "h1": "Tanda air",
+      "guide": "Buka foto, pilih teks atau gambar dan atur posisi dan opacity. Periksa pratinjau dan simpan salinannya.",
+      "example": "Coba logo dengan opacity 30% di kanan bawah. Lihatlah bagian terang dan gelap pada gambar sebelum menyimpannya.",
+      "faq": [
+        [
+          "Bisakah saya mengedit tanda setelah mengekspor?",
+          "Tanda tersebut menjadi bagian dari piksel keluaran. Simpan file aslinya jika ingin dipindahkan atau diganti nanti."
+        ]
+      ],
+      "queries": [
+        "tambahkan logo ke foto",
+        "gambar tanda air online"
+      ]
+    },
+    "image-blur": {
+      "title": "Mengaburkan sebagian gambar di browser",
+      "description": "Pilih area persegi panjang dan haluskan detailnya dengan keburaman yang dapat disesuaikan. Simpan foto yang diedit dalam format PNG, JPEG atau WebP.",
+      "h1": "Buramkan gambar",
+      "guide": "Pilih foto dan tandai wilayahnya di pratinjau atau masukkan posisi dan ukurannya sebagai persentase. Atur kekuatan blur.",
+      "example": "Pada potret, pilih tanda yang mengganggu dan coba blur 15 px. Hanya area yang dipilih yang harus kehilangan detailnya.",
+      "faq": [
+        [
+          "Apakah keburaman cukup untuk teks rahasia?",
+          "Surat mungkin masih dapat dikenali. Hapus seluruh informasi sensitif sebelum menerbitkan dokumen."
+        ]
+      ],
+      "queries": [
+        "mengaburkan area foto",
+        "alat pengaburan gambar"
+      ]
+    },
+    "image-rotate": {
+      "title": "Putar dan balik gambar secara horizontal atau vertikal",
+      "description": "Memperbaiki orientasi gambar atau membuat bayangan cermin. Pilih sudut rotasi, balikkan gambar dan simpan file baru secara lokal.",
+      "h1": "Putar dan balik gambar",
+      "guide": "Pilih gambar, masukkan sudut dalam derajat dan aktifkan arah cermin yang diinginkan. Tinjau orientasi yang diekspor.",
+      "example": "Untuk foto menyamping, cobalah 90°. Untuk selfie cermin, terapkan flip horizontal dan periksa huruf apa pun.",
+      "faq": [
+        [
+          "Apa perbedaan membalik dengan rotasi?",
+          "Flip horizontal bertukar ke kiri dan kanan. Berputar 180° menukar kiri dan kanan, atas dan bawah."
+        ]
+      ],
+      "queries": [
+        "putar foto secara online",
+        "mencerminkan gambar"
+      ]
+    },
+    "svg-to-png": {
+      "title": "Konverter SVG ke PNG dengan dimensi khusus",
+      "description": "Ubah gambar vektor menjadi PNG transparan. Atur lebar, tinggi opsional, dan skala ekspor untuk menyiapkan ikon dan grafik untuk layar.",
+      "h1": "SVG ke PNG",
+      "guide": "Pilih SVG lokal, atur lebar dan biarkan tinggi nol untuk menggunakan proporsi aslinya. Pilih skala dan ekspor.",
+      "example": "Dengan lebar 128 dan skala 2, PNG memiliki lebar 256 piksel. Gunakan untuk tampilan kepadatan tinggi.",
+      "faq": [
+        [
+          "Mengapa beberapa bagian gambar hilang?",
+          "Sumber daya eksternal, skrip, dan HTML yang tertanam akan dihapus. Periksa apakah gambar tersebut berisi bentuk yang diperlukan."
+        ]
+      ],
+      "queries": [
+        "mengonversi SVG ke PNG",
+        "PNG transparan dari SVG"
+      ]
+    },
+    "collage": {
+      "title": "Pembuat kolase foto dengan kisi yang dapat disesuaikan",
+      "description": "Susun hingga 16 foto dalam satu kotak. Atur ukuran sel, jumlah kolom, spasi dan warna latar belakang sebelum mengekspor satu gambar.",
+      "h1": "Kolase foto",
+      "guide": "Pilih gambar bersama-sama. Pilih berapa banyak yang muat di setiap baris dan tetapkan ukuran sel, latar belakang, dan celah yang umum.",
+      "example": "Empat foto dalam dua kolom dengan sel 400 × 300 px dan tanpa celah menghasilkan kolase 800 × 600 px.",
+      "faq": [
+        [
+          "Mengapa ada strip kosong di samping foto?",
+          "Setiap gambar diskalakan agar pas tanpa dipotong. Rasio aspek yang berbeda membuat latar belakang terlihat di dalam sel."
+        ]
+      ],
+      "queries": [
+        "membuat kisi-kisi foto",
+        "menggabungkan foto secara online"
+      ]
+    },
+    "gradient": {
+      "title": "Generator gradien CSS linear dan radial",
+      "description": "Bangun latar belakang CSS dengan warna dan penghentian khusus. Pratinjau gradien linier atau radial, sesuaikan arah atau pusatnya dan salin CSS.",
+      "h1": "Generator gradien CSS",
+      "guide": "Masukkan satu warna dan posisi per baris. Gunakan nilai hex diikuti dengan angka dari 0 hingga 100. Pilih mode dan periksa pratinjau.",
+      "example": "Coba #111111 0 dan #D5B76A 100 pada jalur terpisah pada 90°. Latar belakang berubah dari abu-abu tua di kiri menjadi emas di kanan.",
+      "faq": [
+        [
+          "Bagaimana cara membuat batas yang tajam?",
+          "Berikan dua warna berbeda pada posisi yang sama. Transisi pada titik itu menjadi sulit."
+        ]
+      ],
+      "queries": [
+        "buat gradasi warna CSS",
+        "latar gradien CSS"
+      ]
+    },
+    "pixelate": {
+      "title": "Membuat piksel pada area foto yang dipilih",
+      "description": "Menerapkan efek mosaik ke bagian gambar. Pilih area, sesuaikan ukuran blok piksel, dan ekspor salinan tanpa mengunggah foto.",
+      "h1": "Pikselasi gambar",
+      "guide": "Tandai persegi panjang pada gambar. Atur ukuran blok dalam piksel dan periksa area yang diproses dalam ukuran penuh.",
+      "example": "Cobalah blok 12 px pada detail latar belakang kecil. Tingkatkan ukuran untuk mengganti lebih banyak detail dengan satu warna.",
+      "faq": [
+        [
+          "Dapatkah saya mengandalkan pikselasi untuk redaksi?",
+          "Sebuah mosaik dapat membuat polanya dapat dikenali. Hapus teks pribadi atau potong gambar sebelum membagikan materi sensitif."
+        ]
+      ],
+      "queries": [
+        "efek foto mosaik",
+        "membuat piksel bagian gambar"
+      ]
+    },
+    "qr-reader": {
+      "title": "Membaca kode QR dari gambar atau tangkapan layar",
+      "description": "Decode kode QR dari gambar di perangkat Anda. Periksa dan salin teks atau URL tanpa membuka tujuan secara otomatis.",
+      "h1": "Pembaca QR",
+      "guide": "Unggah tangkapan layar atau foto tajam yang berisi seluruh kode. Baca teksnya dan periksa tujuannya sebelum mengikuti tautan apa pun.",
+      "example": "Baca tangkapan layar kode pembayaran dan bandingkan tujuan yang ditampilkan dengan tujuan yang diharapkan sebelum melanjutkan.",
+      "faq": [
+        [
+          "Mengapa pembaca tidak menemukan kode?",
+          "Memotong batas, kompresi atau pantulan yang berat dapat merusak grid. Coba gambar yang lebih besar dengan seluruh margin terlihat."
+        ]
+      ],
+      "queries": [
+        "pindai QR dari foto",
+        "mendekode kode QR secara online"
+      ]
+    },
+    "remove-background": {
+      "title": "Hapus latar belakang foto di browser",
+      "description": "Tandai subjek yang akan disimpan dan pisahkan dari latar belakang menggunakan model lokal. Periksa bagian tepinya dan simpan gambar dengan transparansi.",
+      "h1": "Hapus latar belakang",
+      "guide": "Pilih gambar hingga dua megapiksel dan klik di dalam subjek. Mulai memproses dan tunggu model dimuat saat pertama kali digunakan.",
+      "example": "Untuk foto produk, klik bagian tengah produk menjauhi bayangannya. Coba titik lain jika bayangannya tetap ada.",
+      "faq": [
+        [
+          "Mengapa pinggirannya tidak rata?",
+          "Rambut halus, pantulan, dan warna serupa membuat pemisahan menjadi sulit. Gambar dengan kontras yang lebih kuat sering kali memberikan tepian yang lebih bersih."
+        ]
+      ],
+      "queries": [
+        "latar belakang foto transparan",
+        "hapus latar belakang online"
+      ]
+    },
+    "pdf-watermark": {
+      "title": "Tambahkan tanda air teks atau gambar ke halaman PDF",
+      "description": "Tandai PDF dengan teks atau logo PNG. Atur posisi dan opacity, lalu terapkan watermark ke seluruh dokumen atau halaman yang dipilih.",
+      "h1": "Tanda air PDF",
+      "guide": "Buka PDF, pilih tanda dan pilih posisinya. Masukkan rentang halaman atau biarkan kosong untuk menandai setiap halaman.",
+      "example": "Untuk menandai draf tanpa menyentuh sampulnya, gunakan halaman 2-5 dalam file lima halaman. Sampulnya tetap jelas.",
+      "faq": [
+        [
+          "Apakah tanda tangan digital yang ada akan tetap valid?",
+          "Mengedit dokumen dapat membatalkan tanda tangan. Simpan dokumen asli yang telah ditandatangani dan gunakan salinan terpisah untuk ditinjau."
+        ]
+      ],
+      "queries": [
+        "tanda air PDF online",
+        "tambahkan logo ke PDF"
+      ]
+    },
+    "pdf-numbering": {
+      "title": "Tambahkan nomor halaman ke PDF dengan awalan khusus",
+      "description": "Nomor halaman PDF di browser Anda. Pilih nomor pertama, rentang halaman, posisi, ukuran font dan pola untuk setiap label yang dicetak.",
+      "h1": "Penomoran halaman PDF",
+      "guide": "Pilih PDF dan halaman yang akan diberi nomor. Letakkan {n} di tempat angka tersebut akan muncul di pola Anda, lalu atur nilai awalnya.",
+      "example": "Untuk halaman 2-4 dan nomor awal 1, ketiga labelnya berbunyi 1, 2 dan 3. Halaman pertama tidak memiliki label.",
+      "faq": [
+        [
+          "Mengapa teks yang sama diulang?",
+          "Penghitung hanya menggantikan {n}. Pola tanpa placeholder tersebut akan mencetak label yang sama pada setiap halaman yang dipilih."
+        ]
+      ],
+      "queries": [
+        "nomor halaman PDF",
+        "mulai penomoran setelah sampul"
+      ]
+    },
+    "pdf-reorder": {
+      "title": "Susun ulang halaman PDF dan simpan dokumen baru",
+      "description": "Ubah urutan halaman PDF menggunakan thumbnail atau urutan khusus. Tinjau urutan halaman baru dan ekspor salinannya ke perangkat Anda.",
+      "h1": "Urutkan halaman PDF",
+      "guide": "Buka file dan gerakkan thumbnail ke atas atau ke bawah. Cara lainnya, masukkan semua nomor halaman sesuai urutan yang diinginkan, dipisahkan dengan koma.",
+      "example": "Dalam file tiga halaman, masukkan 3,1,2 untuk memindahkan halaman terakhir ke depan sambil menjaga dua halaman lainnya tetap berurutan.",
+      "faq": [
+        [
+          "Bisakah saya meninggalkan satu halaman?",
+          "Daftar ini harus mencakup setiap halaman asli. Gunakan setiap nomor halaman satu kali untuk menjelaskan pesanan baru secara lengkap."
+        ]
+      ],
+      "queries": [
+        "mengatur ulang halaman PDF",
+        "memindahkan halaman dalam PDF"
+      ]
+    },
+    "pdf-to-text": {
+      "title": "Ekstrak teks dari PDF atau halaman yang dipilih",
+      "description": "Salin lapisan teks PDF yang ada ke dalam teks biasa. Ekstrak rentang halaman di browser tanpa mengirim dokumen ke server.",
+      "h1": "PDF ke teks",
+      "guide": "Pilih PDF dan masukkan halaman yang akan dibaca. Jalankan ekstraksi dan bandingkan hasilnya dengan tata letak aslinya.",
+      "example": "Untuk laporan, gunakan 2-4,7 untuk mengekstrak tiga halaman dan lampiran di halaman tujuh. Periksa urutan pembacaan kolom.",
+      "faq": [
+        [
+          "Mengapa hasilnya kosong untuk pemindaian?",
+          "Halaman yang dipindai bisa saja berupa gambar. Ekspor halaman itu sebagai gambar dan gunakan OCR untuk mengenali karakternya."
+        ]
+      ],
+      "queries": [
+        "Konverter PDF ke teks",
+        "salin teks dari PDF"
+      ]
+    },
+    "pdf-sign": {
+      "title": "Tempatkan tanda tangan yang terlihat pada halaman PDF",
+      "description": "Gambar tanda tangan atau pilih file PNG untuk ditempelkan ke halaman PDF. Atur posisi dan ukurannya lalu simpan salinan di perangkat Anda.",
+      "h1": "Tanda tangan visual PDF",
+      "guide": "Pilih halaman, gambar atau pilih tanda tangan dan atur offset horizontal dan vertikal. Simpan seluruh gambar di dalam halaman.",
+      "example": "Untuk garis tanda tangan di dekat bagian bawah, coba X pada 60%, Y pada 80% dan lebar pada 20%. Periksa halaman yang diekspor untuk penyelarasan.",
+      "faq": [
+        [
+          "Apakah ini memverifikasi identitas penandatangan?",
+          "Hasilnya berisi gambar yang terlihat. Ia tidak memiliki bukti kriptografi identitas atau perlindungan terhadap pengeditan selanjutnya."
+        ]
+      ],
+      "queries": [
+        "menggambar tanda tangan di PDF",
+        "masukkan tanda tangan PNG"
+      ]
+    },
+    "ocr": {
+      "title": "Gambar ke teks dengan OCR di browser Anda",
+      "description": "Kenali teks tercetak di foto atau tangkapan layar. Pilih bahasa pengenalan dan salin teks yang diekstraksi setelah memeriksa kesalahannya.",
+      "h1": "OCR gambar",
+      "guide": "Tambahkan gambar yang jelas dan pilih bahasa bahan cetakan. Proses pertama mengunduh mesin pengenalan dan data bahasa.",
+      "example": "Untuk tanda terima, pangkas area yang dicetak dan pertahankan garis horizontal. Bandingkan total dan koma desimal dengan foto.",
+      "faq": [
+        [
+          "Mengapa huruf dan angka tertukar?",
+          "Karakter kecil, bayangan, dan bahasa yang salah dapat menyebabkan kesalahan. Cobalah gambar yang lebih tajam dengan pencahayaan merata."
+        ]
+      ],
+      "queries": [
+        "mengekstrak teks dari gambar",
+        "konverter foto ke teks"
+      ]
+    },
+    "csv-to-json": {
+      "title": "Konverter CSV ke JSON dengan header kolom",
+      "description": "Ubah baris CSV menjadi array JSON di browser Anda. Pilih pemisah dan putuskan apakah baris pertama berisi nama properti.",
+      "h1": "CSV ke JSON",
+      "guide": "Tempel tabel atau impor file CSV. Cocokkan pembatas dengan sumber dan aktifkan header jika baris pertama memberi nama kolom.",
+      "example": "Header city,id diikuti oleh Rome,007 menghasilkan objek dengan dua nilai string. Angka nol di depan dipertahankan.",
+      "faq": [
+        [
+          "Mengapa header harus unik?",
+          "Setiap kolom menjadi properti dari objek yang sama. Ganti nama header duplikat atau kosong sebelum mengonversi."
+        ]
+      ],
+      "queries": [
+        "mengonversi array CSV ke JSON",
+        "File CSV ke JSON"
+      ]
+    },
+    "json-to-csv": {
+      "title": "Konverter JSON ke CSV untuk array objek",
+      "description": "Ubah array JSON menjadi tabel yang dibatasi. Pilih kolom, ratakan objek bertumpuk, atau simpan sebagai nilai JSON di dalam sel spreadsheet.",
+      "h1": "JSON ke CSV",
+      "guide": "Tempelkan array objek. Pilih pemisah, nama kolom, dan perlakuan data bertumpuk sebelum mengekspor.",
+      "example": "Ratakan catatan pelanggan dengan objek alamat. Kota di dalamnya menjadi kolom seperti address.city.",
+      "faq": [
+        [
+          "Mengapa beberapa sel dimulai dengan tanda kutip?",
+          "Nilai awalan perlindungan rumus yang dapat ditafsirkan oleh spreadsheet sebagai rumus. Periksa bidang ini sebelum mengimpor CSV ke tempat lain."
+        ]
+      ],
+      "queries": [
+        "mengonversi JSON ke CSV",
+        "meratakan JSON untuk spreadsheet"
+      ]
+    },
+    "csv-editor": {
+      "title": "Edit file CSV dalam tabel di browser",
+      "description": "Buka file yang dibatasi dalam kotak yang dapat diedit. Tinjau baris, ubah nilai sel, dan unduh CSV yang direvisi dengan perlindungan formula opsional.",
+      "h1": "Editor CSV",
+      "guide": "Pilih pembatas yang benar, muat data ke dalam tabel dan edit sel. Ekspor dan tinjau file baru.",
+      "example": "Jika setiap baris muncul dalam satu sel, coba gunakan titik koma, bukan koma. Kolom-kolom tersebut harus sejajar di bawah judulnya.",
+      "faq": [
+        [
+          "Seberapa besar grid yang dapat diedit?",
+          "Editor menampilkan hingga 500 baris dan 50 kolom. Periksa ukuran tabel asli sebelum menggunakan salinan yang diekspor."
+        ]
+      ],
+      "queries": [
+        "editor CSV daring",
+        "edit sel CSV"
+      ]
+    },
+    "markdown": {
+      "title": "Editor penurunan harga dengan pratinjau lokal",
+      "description": "Tulis Markdown, buka dokumen lokal dan pratinjau judul, daftar, dan penekanan di browser. Unduh sumber penurunan harga asli.",
+      "h1": "Editor Markdown",
+      "guide": "Masuk ke Markdown dan buat pratinjau. Bandingkan jeda paragraf dan tingkat judul sebelum menyimpan sumbernya.",
+      "example": "Mulailah baris dengan ## diikuti dengan spasi dan judul. Pratinjau memperlihatkan judul tingkat kedua.",
+      "faq": [
+        [
+          "Mengapa gambar eksternal hilang?",
+          "Pratinjau memblokir sumber daya dan skrip eksternal. Ekspor mempertahankan sumbernya, jadi tinjau sebelum menerbitkannya di tempat lain."
+        ]
+      ],
+      "queries": [
+        "pratinjau Penurunan harga online",
+        "mengedit file penurunan harga"
+      ]
+    },
+    "sql-formatter": {
+      "title": "Pemformat SQL untuk PostgreSQL, MySQL dan SQLite",
+      "description": "Jadikan kueri SQL lebih mudah dibaca dengan lekukan yang konsisten. Pilih dialek database dan format pernyataan tanpa menjalankannya.",
+      "h1": "Pemformat SQL",
+      "guide": "Tempel pernyataan tersebut dan pilih dialek yang digunakan oleh database Anda. Atur indentasi dan bandingkan klausa yang diformat.",
+      "example": "Format kueri dengan dua gabungan. Memisahkan kondisi memudahkan untuk melihat tabel mana yang dirujuk oleh setiap gabungan.",
+      "faq": [
+        [
+          "Apakah pemformatan membuktikan bahwa kueri akan berjalan?",
+          "Pemformat tidak memiliki koneksi ke database Anda. Itu tidak dapat memverifikasi nama tabel, izin atau hasil kueri."
+        ]
+      ],
+      "queries": [
+        "memformat SQL online",
+        "Penghias kueri SQL"
+      ]
+    },
+    "css-formatter": {
+      "title": "Pemformat CSS untuk stylesheet yang dapat dibaca",
+      "description": "Perluas CSS ringkas menjadi aturan yang menjorok ke dalam. Format pemilih dan deklarasi di browser Anda, lalu salin atau simpan stylesheet yang telah direvisi.",
+      "h1": "Pemformat CSS",
+      "guide": "Tempel CSS atau buka stylesheet. Pilih lekukan, format aturan, dan tinjau hasilnya sebelum mengganti yang asli.",
+      "example": "Cobalah aturan dengan margin, padding dan warna pada satu baris. Output yang diformat memisahkan deklarasi untuk perbandingan.",
+      "faq": [
+        [
+          "Apakah pemformatan menghapus gaya yang tidak digunakan?",
+          "Pemformat hanya memproses CSS yang disediakan. Itu tidak memeriksa halaman yang menggunakan pemilih tersebut."
+        ]
+      ],
+      "queries": [
+        "mempercantik CSS online",
+        "memformat CSS yang diperkecil"
+      ]
+    },
+    "js-formatter": {
+      "title": "Rapikan kode JavaScript dengan indentasi",
+      "description": "Format ulang file dan cuplikan JavaScript dengan lekukan yang konsisten. Browser mem-parsing sumber secara lokal tanpa menjalankan skrip.",
+      "h1": "Pemformat JavaScript",
+      "guide": "Tempelkan JavaScript, pilih indentasi dan format kodenya. Tinjau hasilnya atau perbaiki kesalahan sintaksis yang dilaporkan.",
+      "example": "Format fungsi ringkas dengan kondisi bersarang. Indentasi memudahkan untuk mencocokkan setiap cabang dengan kurung kurawal penutupnya.",
+      "faq": [
+        [
+          "Apakah pemformatan akan mengembalikan nama variabel asli?",
+          "Minifikasi dapat menggantikan nama yang bermakna dengan nama yang pendek. Pemformatan mengubah tata letak tetapi tidak dapat memulihkan nama aslinya."
+        ]
+      ],
+      "queries": [
+        "mempercantik JavaScript",
+        "memformat JS online"
+      ]
+    },
+    "yaml-to-json": {
+      "title": "Konverter YAML ke JSON dengan penguraian lokal",
+      "description": "Ubah dokumen YAML menjadi JSON yang menjorok ke dalam. Periksa pemetaan bersarang, daftar, dan nilai sederhana di browser tanpa mengunggah konfigurasi.",
+      "h1": "YAML ke JSON",
+      "guide": "Tempelkan dokumen YAML, periksa lekukannya dan konversikan. Tinjau tipe data di JSON sebelum menyalin.",
+      "example": "Entri YAML seperti active: true menjadi properti Boolean. Kutip nilai dalam YAML jika aplikasi Anda mengharapkan teks.",
+      "faq": [
+        [
+          "Mengapa kunci duplikat ditolak?",
+          "Sebuah objek tidak dapat mempertahankan dua nilai berbeda dengan nama yang sama dengan andal. Buat kuncinya berbeda atau gunakan daftar."
+        ]
+      ],
+      "queries": [
+        "mengonversi YAML ke JSON online",
+        "Konfigurasi YAML ke JSON"
+      ]
+    },
+    "css-shadow": {
+      "title": "Generator bayangan CSS untuk kotak dan teks",
+      "description": "Pratinjau bayangan khusus untuk teks dan kotak. Atur offset, blur, warna dan beberapa lapisan, lalu salin deklarasi CSS yang dihasilkan.",
+      "h1": "Pembuat bayangan CSS",
+      "guide": "Pilih jenis bayangan. Masukkan offset horizontal, offset vertikal, blur, spread, dan warna hex pada setiap baris. Tinjau pratinjaunya.",
+      "example": "Coba 0 4 12 0 #80611F untuk sebuah kotak. Bayangannya bergeser ke bawah empat piksel tanpa offset horizontal.",
+      "faq": [
+        [
+          "Mengapa penyebaran tidak berpengaruh pada teks?",
+          "Bayangan teks CSS menggunakan offset, blur, dan warna. Nilai spread dan opsi sisipan hanya berlaku untuk kotak."
+        ]
+      ],
+      "queries": [
+        "generator bayangan kotak",
+        "Bayangan teks CSS"
+      ]
+    },
+    "cron": {
+      "title": "Generator jadwal cron dan waktu eksekusi",
+      "description": "Buat ekspresi cron lima bidang dan pratinjau lima proses berikutnya dalam zona waktu yang dipilih. Periksa jadwal harian dan mingguan sebelum digunakan.",
+      "h1": "Pembuat Cron",
+      "guide": "Isikan menit, jam, hari dalam sebulan, bulan dan hari kerja. Pilih zona waktu yang digunakan oleh penjadwal Anda dan buat ekspresi.",
+      "example": "Untuk pengoperasian harian pada pukul 09:30, masukkan 30 9 * * * di lima bidang. Verifikasi tanggal di pratinjau.",
+      "faq": [
+        [
+          "Mengapa jumlah lari lebih banyak dari yang diperkirakan?",
+          "Jika kedua kolom hari dibatasi, kecocokan di salah satu kolom akan memicu proses. Periksa apakah salah satunya harus berupa wildcard."
+        ]
+      ],
+      "queries": [
+        "pembuat jadwal cron",
+        "menjalankan cron berikutnya"
+      ]
+    },
+    "gitignore": {
+      "title": "Hasilkan file .gitignore dari templat proyek",
+      "description": "Gabungkan pola pengabaian untuk sistem operasi, editor, dan alat pengembangan. Tinjau aturannya dan simpan file .gitignore untuk repositori Anda.",
+      "h1": "Pembuat .gitignore",
+      "guide": "Pilih templat yang cocok dengan proyek dan editor Anda. Periksa pola yang dihasilkan sebelum menambahkannya ke repositori.",
+      "example": "Memilih Node dan Python mencakup node_modules/ dan.venv/. Entri berulang hanya muncul sekali.",
+      "faq": [
+        [
+          "Mengapa file yang diabaikan masih terlihat di Git?",
+          "Mengabaikan aturan mempengaruhi jalur yang tidak terlacak. File yang sudah dilacak tetap menjadi bagian dari repositori sampai Anda mengubah status pelacakannya."
+        ]
+      ],
+      "queries": [
+        "generator abaikan git",
+        "Git mengabaikan templat"
+      ]
+    },
+    "robots": {
+      "title": "Generator robots.txt untuk aturan akses perayap",
+      "description": "Buat file robots.txt dengan agen pengguna, jalur yang diizinkan dan dikecualikan, serta URL peta situs. Tinjau arahan sebelum dipublikasikan.",
+      "h1": "Pembuat robots.txt",
+      "guide": "Masukkan nama crawler atau wildcard, daftar jalur yang dimulai dengan garis miring dan tambahkan alamat absolut peta situs.",
+      "example": "Untuk semua crawler, gunakan * dan tempatkan /tmp/ di jalur yang dikecualikan. Aturan ini berlaku untuk direktori tersebut di host yang sama.",
+      "faq": [
+        [
+          "Apakah aturan perayapan melindungi data pribadi?",
+          "Tidak. File robot bersifat publik dan sukarela. Gunakan autentikasi untuk membatasi akses ke sumber daya pribadi."
+        ]
+      ],
+      "queries": [
+        "buat robots.txt",
+        "arahan peta situs untuk robots.txt"
+      ]
+    },
+    "meta-tags": {
+      "title": "Generator meta tag SEO dan Open Graph",
+      "description": "Hasilkan HTML untuk judul halaman, deskripsi, URL kanonik, dan pratinjau sosial. Periksa pratinjau dan salin tag ke halaman Anda.",
+      "h1": "Pembuat tag meta",
+      "guide": "Masukkan judul halaman, deskripsi dan URL pilihan. Tambahkan URL gambar publik jika diperlukan, lalu tinjau tag yang dihasilkan.",
+      "example": "Untuk artikel yang diterjemahkan, gunakan URL terjemahan itu sendiri. Periksa apakah URL kanonis dan sosial mengarah ke halaman yang sama.",
+      "faq": [
+        [
+          "Haruskah saya menambahkan tag kanonik kedua?",
+          "Pertahankan satu tautan kanonik yang jelas. Jika templat Anda sudah menyediakannya, perbarui templat tersebut alih-alih menambahkan duplikat."
+        ]
+      ],
+      "queries": [
+        "generator Open Graph",
+        "generator tag kanonik"
+      ]
+    },
+    "csp": {
+      "title": "Generator header Kebijakan Keamanan Konten",
+      "description": "Buat header CSP untuk skrip, gambar, gaya, dan koneksi. Tinjau daftar sumber untuk setiap arahan sebelum menerapkan kebijakan.",
+      "h1": "Pembuat CSP",
+      "guide": "Buat daftar asal-usul yang dibutuhkan setiap jenis sumber daya. Hasilkan header dan uji dalam mode hanya laporan di situs yang dituju.",
+      "example": "Halaman yang memuat gambar dari domainnya sendiri dan host media memerlukan kedua sumber dalam arahan gambar.",
+      "faq": [
+        [
+          "Apakah pembuatan header mengubah situs saya?",
+          "Hasilnya adalah draf. Server Anda harus mengirimkan kebijakan tersebut, dan Anda harus meninjau laporan untuk sumber daya yang diblokir sebelum penerapannya."
+        ]
+      ],
+      "queries": [
+        "pembangkit CSP",
+        "pembuat kebijakan keamanan konten"
+      ]
+    },
+    "htpasswd": {
+      "title": "Hasilkan entri bcrypt untuk file htpasswd",
+      "description": "Buat nama pengguna dan hash bcrypt untuk otentikasi HTTP. Tetapkan biaya dan salin entri htpasswd yang dihasilkan dari browser Anda.",
+      "h1": "Pembuat htpasswd",
+      "guide": "Masukkan nama pengguna tanpa titik dua dan kata sandi hingga 72 UTF-8 byte. Pilih biaya dan buat garisnya. Masukannya terlihat.",
+      "example": "Untuk akun pementasan, masukkan nama dan kata sandi uniknya. Outputnya berisi nama, titik dua, dan hash bcrypt.",
+      "faq": [
+        [
+          "Mengapa hash berubah setiap kali dijalankan?",
+          "Garam baru mengubah keluaran bahkan untuk kata sandi yang sama. Jaga kerahasiaan entri yang dihasilkan."
+        ]
+      ],
+      "queries": [
+        "generator bcrypt htpasswd",
+        "buat entri htpasswd"
+      ]
+    },
+    "nginx-generator": {
+      "title": "Generator konfigurasi Nginx untuk situs HTTPS",
+      "description": "Draf blok server Nginx untuk file statis, proxy terbalik, atau pengalihan HTTPS. Tinjau jalur dan pengaturan sertifikat sebelum penerapan.",
+      "h1": "Pembuat Nginx",
+      "guide": "Pilih template, masukkan domain dan berikan jalur atau alamat upstream yang diperlukan. Validasi konfigurasi yang disimpan dengan nginx -t.",
+      "example": "Untuk aplikasi lokal pada port 3000, pilih proksi terbalik dan atur upstream ke http://127.0.0.1:3000. Tinjau tujuan proxy yang dihasilkan.",
+      "faq": [
+        [
+          "Apakah alat ini memuat ulang server web?",
+          "Ini hanya menghasilkan teks konfigurasi. Periksa terhadap blok server dan pendengar yang ada sebelum menerapkan perubahan apa pun."
+        ]
+      ],
+      "queries": [
+        "Generator proksi terbalik Nginx",
+        "Konfigurasi pengalihan HTTPS"
+      ]
+    },
+    "download-time": {
+      "title": "Kalkulator waktu unduh berdasarkan ukuran file",
+      "description": "Hitung perkiraan waktu unduh berdasarkan ukuran file dan kecepatan koneksi. Bandingkan satuan GB dan GiB dalam detik, menit, atau jam.",
+      "h1": "Kalkulator waktu unduh",
+      "guide": "Masukkan ukuran file dan pilih satuannya. Masukkan kecepatan transfer berkelanjutan dan periksa apakah diukur dalam bit atau byte per detik.",
+      "example": "Pada 100 Mbps, file 1 GB membutuhkan waktu 80 detik dalam kondisi ideal. File 1 GiB membutuhkan waktu sekitar 86 detik.",
+      "faq": [
+        [
+          "Mengapa transfer sebenarnya membutuhkan waktu lebih lama?",
+          "Overhead protokol, kemacetan, dan batas server mengurangi kecepatan data yang berguna. Gunakan kecepatan terukur terkini untuk perkiraan yang lebih dekat."
+        ]
+      ],
+      "queries": [
+        "kalkulator waktu transfer file",
+        "durasi pengunduhan berdasarkan kecepatan"
+      ]
+    },
+    "bandwidth": {
+      "title": "Kalkulator bandwidth untuk penggunaan data jaringan",
+      "description": "Perkirakan jumlah data yang ditransfer pada kecepatan tertentu dalam hitungan detik, menit, atau jam. Bandingkan lalu lintas dalam byte, GB, dan GiB.",
+      "h1": "Lalu lintas jaringan",
+      "guide": "Pilih kecepatan bit rata-rata dan masukkan durasinya. Pilih satuan waktu dan hitung volume total.",
+      "example": "Aliran konstan 8 Mbps selama satu jam mentransfer 3,6 GB. Ini kira-kira 3,35 GiB.",
+      "faq": [
+        [
+          "Mengapa nilai GB dan GiB berbeda?",
+          "Satu GB sama dengan satu miliar byte. Satu GiB adalah 1.073.741.824 byte, jadi lalu lintas yang sama memiliki jumlah GiB yang lebih kecil."
+        ]
+      ],
+      "queries": [
+        "menghitung lalu lintas jaringan",
+        "penggunaan data per jam"
+      ]
+    },
+    "mtu": {
+      "title": "Kalkulator MTU yang efektif untuk terowongan jaringan",
+      "description": "Kurangi overhead enkapsulasi dari MTU tautan. Perkirakan ukuran paket yang tersedia di dalam terowongan dan bandingkan ukuran header yang berbeda.",
+      "h1": "Kalkulator MTU",
+      "guide": "Masukkan tautan MTU dalam byte. Tambahkan header tambahan yang digunakan oleh terowongan Anda dan masukkan ukuran gabungannya.",
+      "example": "Dengan MTU tautan 1500 byte dan header tambahan 60 byte, paket dalam dapat menempati hingga 1440 byte.",
+      "faq": [
+        [
+          "Apakah ini mengukur jalur MTU?",
+          "Ini hanya menggunakan dua nilai yang Anda masukkan. Tautan lain di sepanjang rute mungkin menerapkan batasan yang lebih kecil."
+        ]
+      ],
+      "queries": [
+        "kalkulator MTU terowongan",
+        "perhitungan overhead paket"
+      ]
+    },
+    "ports": {
+      "title": "Nomor port TCP dan UDP umum berdasarkan layanan",
+      "description": "Temukan penetapan port umum berdasarkan nomor, protokol, atau nama layanan. Bandingkan entri TCP dan UDP dalam referensi lokal tanpa memindai host.",
+      "h1": "Referensi port",
+      "guide": "Cari berdasarkan nomor port atau nama layanan dan bandingkan kolom protokol untuk entri yang cocok.",
+      "example": "Cari 443 untuk melihat HTTPS melalui TCP dan QUIC melalui UDP. Nomor yang sama dapat melayani angkutan yang berbeda.",
+      "faq": [
+        [
+          "Apakah port yang terdaftar berarti layanan sedang berjalan?",
+          "Tabel ini menunjukkan tugas-tugas umum. Itu tidak terhubung ke mesin atau memeriksa apakah port terbuka."
+        ]
+      ],
+      "queries": [
+        "Daftar port TCP",
+        "Referensi layanan UDP"
+      ]
+    },
+    "ufw-generator": {
+      "title": "Generator aturan UFW untuk port TCP dan UDP",
+      "description": "Siapkan perintah UFW untuk port atau jangkauan. Pilih tindakan, protokol transport, dan jaringan sumber opsional, lalu tinjau perintah secara lokal.",
+      "h1": "Pembuat UFW",
+      "guide": "Pilih tindakan dan protokol yang diinginkan, tentukan port dan periksa awalan sumber. Tinjau aturan akses yang ada sebelum perubahan apa pun.",
+      "example": "Untuk layanan web internal, bandingkan aturan untuk port TCP 443 yang dibatasi pada 192.168.1.0/24 dengan aturan yang tidak memiliki filter sumber.",
+      "faq": [
+        [
+          "Apakah aturan firewall diterapkan secara otomatis?",
+          "Hanya teks perintah yang dihasilkan. Periksa apakah administrasi jarak jauh dan akses pemulihan akan tetap tersedia sebelum menerapkan aturan."
+        ]
+      ],
+      "queries": [
+        "Perintah firewall UFW",
+        "Aturan jangkauan port UFW"
+      ]
+    },
+    "spf-generator": {
+      "title": "Generator data SPF untuk domain email",
+      "description": "Buat data TXT DNS untuk pengirim email resmi. Sertakan alamat IPv4 atau IPv6 dan domain penyedia dan tinjau jumlah pencarian DNS langsung.",
+      "h1": "Pembuat SPF",
+      "guide": "Cantumkan sumber yang diizinkan, tambahkan domain penyedia yang diperlukan oleh layanan email Anda dan pilih kebijakan akhir. Tinjau nilai TXT.",
+      "example": "Untuk satu penyedia email, tambahkan domainnya di kolom penyertaan. Entri yang dihasilkan merujuk pada kebijakan SPF penyedia tersebut.",
+      "faq": [
+        [
+          "Apakah penghitung menyertakan pencarian bertingkat?",
+          "Ini menghitung mekanisme langsung dalam bentuk. Kebijakan yang disertakan dapat memicu lebih banyak pencarian, jadi periksa seluruh rantai sebelum memublikasikan satu data SPF."
+        ]
+      ],
+      "queries": [
+        "membuat data SPF TXT",
+        "SPF dengan include"
+      ]
+    },
+    "dmarc-generator": {
+      "title": "Generator data DMARC untuk kebijakan email DNS",
+      "description": "Buat data TXT DMARC dengan kebijakan domain dan subdomain, pengaturan penyelarasan, dan alamat pelaporan. Tinjau nama dan nilai DNS yang dihasilkan.",
+      "h1": "Pembuat DMARC",
+      "guide": "Masukkan domain pengirim, pilih kebijakan dan tambahkan kotak surat untuk laporan agregat. Tinjau pengaturan perataan.",
+      "example": "Untuk example.com, kebijakan dipublikasikan di _dmarc.example.com. Kebijakan pemantauan menggunakan p=none.",
+      "faq": [
+        [
+          "Mengapa kotak surat eksternal tidak menerima laporan?",
+          "Alamat pelaporan pada domain berbeda mungkin memerlukan otorisasi dari domain tersebut. Verifikasi konfigurasi DNS dan pengaturan kotak suratnya."
+        ]
+      ],
+      "queries": [
+        "membuat data DMARC TXT",
+        "Alamat pelaporan DMARC"
+      ]
+    },
+    "email-headers": {
+      "title": "Penganalisis header email untuk rute pengiriman",
+      "description": "Periksa baris yang Diterima, alamat pengirim, dan hasil otentikasi di header email mentah. Perkirakan penundaan antar server email secara lokal.",
+      "h1": "Penganalisis header email",
+      "guide": "Salin header pesan asli, termasuk stempel waktunya. Tempelkan ke dalam formulir dan bandingkan entri perutean.",
+      "example": "Jika server berturut-turut mencatat kedatangan pada pukul 10:00:00 dan 10:00:03 di zona waktu yang sama, perkiraan penundaan adalah tiga detik.",
+      "faq": [
+        [
+          "Mengapa penundaan bisa berdampak negatif?",
+          "Jam server bisa berbeda dan header mungkin dipalsukan. Perlakukan waktu yang dihitung sebagai bukti untuk ditinjau bersama dengan log email tepercaya."
+        ]
+      ],
+      "queries": [
+        "menganalisis header email",
+        "keterlambatan pengiriman surat"
+      ]
+    },
+    "mx-lookup": {
+      "title": "Cek MX domain dan prioritas server email",
+      "description": "Cari server email untuk suatu domain dan bandingkan prioritas MX dan waktu cache DNS. Bedakan catatan yang hilang dari MX nol eksplisit.",
+      "h1": "Cek MX domain",
+      "guide": "Masukkan domain setelah tanda at di alamat email. Jalankan pencarian DNS dan bandingkan angka di samping setiap server email.",
+      "example": "Jika satu host memiliki prioritas 10 dan 20 lainnya, pengiriman email biasanya mencoba host dengan nilai 10 terlebih dahulu.",
+      "faq": [
+        [
+          "Apakah MX nol berarti pencarian gagal?",
+          "Null MX secara eksplisit menyatakan bahwa domain tidak menerima email. Jawaban kosong berbeda. Pemeriksaan ini tidak menyambung ke SMTP atau memverifikasi kotak surat."
+        ]
+      ],
+      "queries": [
+        "cek MX record",
+        "cek server email domain"
+      ]
+    },
+    "certificate-decoder": {
+      "title": "Dekode sertifikat X.509 dari PEM atau DER",
+      "description": "Periksa sertifikat secara lokal. Baca subjek, penerbit, nama alternatif, tanggal validitas, dan sidik jari SHA-256 dari sertifikat PEM atau DER.",
+      "h1": "Dekoder sertifikat",
+      "guide": "Tempelkan sertifikat publik dalam formulir PEM atau pilih file sertifikat. Tinjau nama dan tanggalnya. Jauhkan kunci pribadi dari input.",
+      "example": "Dekode dua sertifikat dengan subjek yang sama dan bandingkan sidik jarinya. Sidik jari yang berbeda berarti file sertifikat mewakili sertifikat yang berbeda.",
+      "faq": [
+        [
+          "Apakah penguraian kode menegaskan kepercayaan?",
+          "Dekoder membaca kolom tanpa menghubungi server atau memeriksa pencabutan. Pemeriksaan TLS langsung diperlukan untuk memeriksa sertifikat yang disajikan."
+        ]
+      ],
+      "queries": [
+        "Dekoder sertifikat PEM",
+        "lihat sertifikat X.509"
+      ]
+    },
+    "voltage-divider": {
+      "title": "Kalkulator pembagi tegangan untuk dua resistor",
+      "description": "Hitung tegangan keluaran tanpa beban dari pembagi resistor atau selesaikan satu resistansi. Periksa arus pembagi untuk nilai yang dipilih.",
+      "h1": "Pembagi tegangan",
+      "guide": "Pilih nilai yang tidak diketahui dan masukkan tegangan suplai. Isikan resistansi yang diketahui dalam ohm atau tegangan keluaran yang diinginkan.",
+      "example": "Dengan 12 V dan dua resistor yang sama besarnya 10 kΩ, output ideal adalah 6 V. Arus yang melalui pembagi adalah 0,6 mA.",
+      "faq": [
+        [
+          "Mengapa tegangan yang diukur turun saat ada beban?",
+          "Beban ditempatkan secara paralel dengan resistor yang lebih rendah dan mengurangi resistansi efektif. Model ini mengasumsikan keluaran tanpa beban."
+        ]
+      ],
+      "queries": [
+        "rumus pembagi resistor",
+        "menghitung tegangan keluaran"
+      ]
+    },
+    "led-resistor": {
+      "title": "Kalkulator resistansi dan daya resistor LED",
+      "description": "Perkirakan resistor pembatas arus untuk rangkaian LED. Masukkan tegangan suplai, tegangan maju, dan arus target untuk menghitung pembuangan panas.",
+      "h1": "Kalkulator resistor LED",
+      "guide": "Masukkan tegangan satu LED, nomor seri, dan arus dalam miliampere. Periksa sisa tegangan pada resistor.",
+      "example": "Untuk suplai 5 V, satu LED 2 V dan 20 mA, resistansi yang dihitung adalah 150 Ω. Disipasinya adalah 0,06 W.",
+      "faq": [
+        [
+          "Mengapa suplai harus melebihi jumlah tegangan LED?",
+          "Resistor memerlukan penurunan tegangan positif untuk membatasi arus. Periksa toleransi komponen sebenarnya dan peringkat daya sebelum memilih komponen."
+        ]
+      ],
+      "queries": [
+        "Nilai resistor LED",
+        "Resistor pembatas arus LED"
+      ]
+    },
+    "circuit-calculator": {
+      "title": "Kalkulator komponen seri dan paralel",
+      "description": "Temukan resistansi atau kapasitansi ekivalen dari komponen yang dihubungkan secara seri atau paralel. Masukkan nilai resistor dalam ohm atau kapasitor dalam µF.",
+      "h1": "Kalkulator rangkaian",
+      "guide": "Pilih resistor atau kapasitor dan jenis koneksi. Masukkan nilai komponen yang dipisahkan dengan koma dan hitung nilai ekuivalennya.",
+      "example": "Dua resistor 100 Ω menghasilkan 200 Ω secara seri dan 50 Ω secara paralel. Bandingkan kedua opsi dengan daftar masukan yang sama.",
+      "faq": [
+        [
+          "Apakah kapasitor digabungkan seperti resistor?",
+          "Kapasitansi ditambahkan secara paralel. Untuk sambungan seri tambahkan kebalikannya dan ambil kebalikan jumlahnya."
+        ]
+      ],
+      "queries": [
+        "kalkulator resistansi paralel",
+        "kalkulator kapasitansi seri"
+      ]
+    },
+    "battery-calculator": {
+      "title": "Tegangan, kapasitas, dan energi paket baterai",
+      "description": "Perkirakan voltase nominal, ampere-jam, dan watt-jam dari peringkat sel. Bandingkan efek grup seri dan paralel dalam paket baterai.",
+      "h1": "Kapasitas baterai",
+      "guide": "Masukkan tegangan dan kapasitas satu sel, lalu angkanya secara seri dan paralel. Hitung nilai paket nominal.",
+      "example": "Dengan sel 3,7 V dan 3 Ah dalam tata letak 3S2P, hasilnya adalah 11,1 V dan 6 Ah, setara dengan 66,6 Wh.",
+      "faq": [
+        [
+          "Mengapa koneksi seri membuat Ah tidak berubah?",
+          "Arus yang sama melewati setiap sel secara seri. Tegangan bertambah secara seri, sedangkan cabang paralel meningkatkan kapasitas muatan nominal."
+        ]
+      ],
+      "queries": [
+        "kalkulator kapasitas baterai",
+        "baterai watt jam"
+      ]
+    },
+    "ups-calculator": {
+      "title": "Kalkulator runtime UPS untuk cadangan baterai",
+      "description": "Perkirakan lama UPS memasok daya berdasarkan kapasitas baterai, tegangan, dan beban. Atur efisiensi inverter dan persentase energi yang tersedia.",
+      "h1": "Kalkulator daya tahan UPS",
+      "guide": "Masukkan voltase baterai dan ampere-jam, beban dalam watt, efisiensi, dan persentase penggunaan. Bandingkan energi dengan perkiraan waktu kerja.",
+      "example": "Baterai 12 V, 9 Ah dengan efisiensi 85% dan kapasitas yang dapat digunakan 80% menghasilkan sekitar 73 Wh, atau 44 menit pada 100 W.",
+      "faq": [
+        [
+          "Mengapa waktu pencadangan sebenarnya bisa lebih singkat?",
+          "Usia baterai, suhu, laju pengosongan, dan penghentian peralatan memengaruhi energi yang tersedia. Bandingkan dengan data runtime pabrikan."
+        ]
+      ],
+      "queries": [
+        "waktu cadangan baterai",
+        "Kalkulator beban UPS"
+      ]
+    },
+    "electricity-cost": {
+      "title": "Kalkulator biaya listrik berdasarkan peralatan",
+      "description": "Perkirakan penggunaan energi harian dan biaya harian, bulanan, dan tahunan dari listrik, jam pengoperasian, dan harga per kilowatt-jam.",
+      "h1": "Biaya listrik",
+      "guide": "Masukkan daya rata-rata dalam watt, jam harian, dan tarif. Tetapkan jumlah hari dalam sebulan dan pilih mata uang.",
+      "example": "Peralatan 1000 W yang digunakan empat jam sehari akan mengkonsumsi 4 kWh per hari. Dengan 0,20 per kWh, satu bulan dengan 30 hari berharga 24 unit mata uang.",
+      "faq": [
+        [
+          "Mengapa tagihannya mungkin berbeda?",
+          "Perkiraan tersebut menggunakan tarif tunggal dan beban harian tetap. Biaya tetap, perubahan tarif, dan penggunaan daya yang bervariasi tidak termasuk dalam perhitungan."
+        ]
+      ],
+      "queries": [
+        "menghitung konsumsi listrik",
+        "biaya pengoperasian peralatan"
+      ]
+    },
+    "raid-calculator": {
+      "title": "Kalkulator RAID – Kapasitas efektif disk",
+      "description": "Bandingkan kapasitas total dan ruang efektif RAID 0, 1, 5, 6, dan 10. Cek toleransi kegagalan disk dengan ukuran sama atau berbeda.",
+      "h1": "Kalkulator RAID",
+      "guide": "RAID menggabungkan disk untuk mendistribusikan data atau menyimpan salinan berlebihan. Pilih level dan jumlah disk. Masukkan ukuran umum atau daftarkan setiap disk secara terpisah dalam unit yang sama.",
+      "example": "Empat disk 4 TB menyediakan 16 TB mentah. RAID 5 menyisakan 12 TB yang dapat digunakan dan RAID 6 menyisakan 8 TB. Itu adalah 75% versus 50% sebelum memformat.",
+      "faq": [
+        [
+          "Mengapa 12 TB muncul sekitar 10,91 TiB?",
+          "Satu TB sama dengan 10¹² byte dan satu TiB sama dengan 2⁴⁰ byte. Kapasitas yang sama memiliki nilai numerik yang berbeda. Pemformatan dan metadata dapat semakin mengurangi ruang."
+        ]
+      ],
+      "queries": [
+        "hitung kapasitas RAID",
+        "kapasitas RAID 5"
+      ]
+    },
+    "video-storage": {
+      "title": "Kalkulator ukuran file video dan waktu perekaman",
+      "description": "Perkirakan ukuran video dalam GB dan GiB dari durasi dan bitrate audio dan video. Temukan berapa jam rekaman yang muat di perangkat penyimpanan Anda.",
+      "h1": "Penyimpanan video",
+      "guide": "Masukkan kecepatan video dalam Mbps, kecepatan audio dalam kbps, dan durasi dalam menit. Atur kapasitas yang tersedia dalam GB untuk memperkirakan waktu perekaman.",
+      "example": "Satu jam pada 8 Mbps dengan 128 kbps membutuhkan audio sekitar 3,66 GB. Meningkatkan bitrate mana pun akan meningkatkan ukurannya.",
+      "faq": [
+        [
+          "Apakah resolusi saja yang menentukan ukuran file?",
+          "Perkiraannya menggunakan bitrate gabungan. Kompresi variabel, overhead container, dan perubahan kompleksitas pemandangan dapat memengaruhi ukuran sebenarnya."
+        ]
+      ],
+      "queries": [
+        "kalkulator penyimpanan video",
+        "waktu perekaman berdasarkan bitrate"
+      ]
+    },
+    "audio-size": {
+      "title": "Kalkulator ukuran file audio untuk PCM dan bitrate",
+      "description": "Perkirakan penyimpanan audio dalam MB dan MiB. Bandingkan PCM yang tidak terkompresi dari laju sampel, kedalaman bit, dan saluran dengan laju bit audio terkompresi.",
+      "h1": "Ukuran berkas audio",
+      "guide": "Pilih PCM atau audio terkompresi. Masukkan durasi dalam hitungan detik dan parameter pengambilan sampel atau kecepatan bit yang dikodekan.",
+      "example": "Tiga menit pada 320 kbps menghasilkan sekitar 7,2 MB. Stereo PCM pada 48 kHz dan 16 bit membutuhkan sekitar 34,56 MB untuk durasi yang sama.",
+      "faq": [
+        [
+          "Mengapa perkiraannya sedikit berbeda dari file saya?",
+          "Header, karya seni, dan metadata menambahkan byte. Untuk perekaman kecepatan bit variabel, gunakan kecepatan bit rata-rata di seluruh trek."
+        ]
+      ],
+      "queries": [
+        "Ukuran berkas PCM",
+        "kalkulator kecepatan bit audio"
+      ]
+    },
+    "ppi": {
+      "title": "Kalkulator PPI – Kepadatan piksel layar",
+      "description": "Hitung piksel per inci dan jarak piksel dari resolusi dan diagonal layar. Bandingkan kepadatan ponsel, laptop, atau monitor desktop.",
+      "h1": "Kalkulator PPI layar",
+      "guide": "Masukkan lebar dan tinggi fisik dalam piksel dan diagonal dalam inci. PPI adalah jumlah piksel per inci di sepanjang layar.",
+      "example": "Monitor 24 inci 1920 × 1080 memiliki sekitar 92 PPI. Ponsel 6,1 inci 2532 × 1170 memiliki sekitar 457 PPI. Kepadatan yang lebih tinggi berarti piksel yang lebih kecil.",
+      "faq": [
+        [
+          "Apa perbedaan antara PPI dan DPI?",
+          "PPI menjelaskan piksel layar per inci. DPI menggambarkan titik per inci yang dihasilkan oleh printer. Mengubah skala antarmuka membuat kerapatan piksel fisik tidak berubah."
+        ],
+        [
+          "Bagaimana cara menghitung jarak piksel?",
+          "Bagilah resolusi diagonal dalam piksel dengan diagonal fisik dalam inci. Jarak antara pusat piksel yang berdekatan dalam milimeter adalah 25,4 dibagi nilai PPI."
+        ]
+      ],
+      "queries": [
+        "hitung PPI monitor",
+        "kerapatan piksel HP"
+      ]
+    }
+  }
+}
