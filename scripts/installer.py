@@ -371,9 +371,11 @@ class Installer:
         try: install_official_nginx(self.paths, self.runner, self.say, write=atomic_write)
         except NginxRepositoryError as error: raise InstallerError(str(error)) from None
         needed = []
-        for command, package in (('rsync', 'rsync'), ('node', 'nodejs'), ('npm', 'npm')):
+        for command, package in (('rsync', 'rsync'), ('node', 'nodejs'), ('npm', 'npm'), ('curl', 'curl'), ('cc', 'gcc'), ('pkg-config', 'pkg-config')):
             if not self.which(command): needed.append(package)
         if not self.runner.ok(['dpkg-query', '-W', '-f=${Status}', 'python3-venv']): needed.append('python3-venv')
+        for package in ('libssl-dev', 'libc6-dev'):
+            if not self.runner.ok(['dpkg-query', '-W', '-f=${Status}', package]): needed.append(package)
         if needed:
             self.say('Устанавливаю необходимые системные пакеты: ' + ', '.join(needed))
             self.runner.run(['apt-get', 'update', '-qq'])
@@ -450,8 +452,12 @@ class Installer:
         if release.exists(): release = Path(tempfile.mkdtemp(prefix=release.name + '-', dir=self.paths.releases))
         old_release = self.current_release()
         self.say('Подготавливаю новый релиз. Предыдущий сайт продолжает работать.')
-        patterns = shutil.ignore_patterns('.git', '.venv', 'node_modules', '.env', '.qa', '.asset-cache', 'dist', '__pycache__', '.pytest_cache', '.local-data', 'telegram', '*.zip')
+        patterns = shutil.ignore_patterns('.git', '.venv', 'node_modules', '.env', '.qa', '.asset-cache', 'dist', '__pycache__', '.pytest_cache', '.local-data', 'telegram', 'target', 'telegram_bot', '*.zip')
         def ignore(directory, names):
+            if Path(directory) == self.source / 'backend':
+                return set(names) - {'__init__.py', 'security'}
+            if Path(directory) == self.source / 'backend/security':
+                return set(names) - {'__init__.py', 'passwords.py'}
             return set(patterns(directory, names)) | {name for name in names if (Path(directory) / name).resolve() in certificates}
         shutil.copytree(self.source, release, dirs_exist_ok=True, ignore=ignore)
         config = json.loads((self.paths.config if self.paths.config.exists() else self.source / 'site.config.json').read_text('utf-8'))
@@ -460,10 +466,10 @@ class Installer:
         config.update(origin='https://' + settings.domain, feedbackUrl=settings.feedback)
         staged_config = release / '.site-build.json'
         atomic_write(staged_config, json.dumps(config, ensure_ascii=False, indent=2))
-        python = release / '.venv/bin/python'
         self.runner.run(['python3', '-m', 'venv', str(release / '.venv')])
         self.say('Устанавливаю зависимости. Подробный вывод сохраняется в журнале.')
-        self.runner.run([str(python), '-m', 'pip', 'install', '--disable-pip-version-check', '-r', 'requirements.txt'], cwd=release)
+        self.say('Собираю API и Telegram-бота на Rust. Первая сборка может занять несколько минут.')
+        self.runner.run(['bash', 'scripts/build-rust.sh'], cwd=release)
         if old_release and (old_release / '.asset-cache').is_dir():
             self.runner.run(['rsync', '-a', str(old_release / '.asset-cache') + '/', str(release / '.asset-cache') + '/'])
         self.runner.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=release, env=dict(os.environ, ONNXRUNTIME_NODE_INSTALL='skip'))
@@ -609,36 +615,39 @@ class Installer:
 def main(argv=None):
     arguments = sys.argv[1:] if argv is None else argv
     actions = {'--сброс-пароля': 'password', '--установка': 'install', '--обновление': 'update', '--удаление': 'uninstall',
-               '--install': 'install', '--update': 'update', '--uninstall': 'uninstall'}
+               '--telegram': 'telegram', '--телеграм': 'telegram', '--install': 'install', '--update': 'update', '--uninstall': 'uninstall'}
     if arguments in (['--помощь'], ['--help'], ['-h']):
-        print('Управление Kelvorian\nЗапуск меню: sudo bash scripts/install.sh\nДействия: --установка, --обновление, --удаление, --сброс-пароля\nNginx устанавливается из официального репозитория nginx.org. Токен бота и пароль администратора вводятся видимо.')
+        print('Управление Kelvorian\nЗапуск меню: sudo bash scripts/install.sh\nДействия: --установка, --обновление, --удаление, --сброс-пароля, --телеграм\nNginx устанавливается из официального репозитория nginx.org. Токен бота и пароль администратора вводятся видимо.')
         return 0
     if arguments:
         if len(arguments) != 1 or arguments[0] not in actions:
             raise InstallerError('Неизвестный параметр. Используйте --помощь или запустите скрипт без параметров.')
         action = actions[arguments[0]]
     else:
-        print('\nKelvorian — управление сайтом\n\n1. Установить сайт\n2. Обновить сайт\n3. Полностью удалить сайт\n4. Сменить пароль администратора\n0. Выйти\n')
+        print('\nKelvorian — управление сайтом\n\n1. Установить сайт\n2. Обновить сайт\n3. Полностью удалить сайт\n4. Сменить пароль администратора\n5. Настроить Telegram-бота\n0. Выйти\n')
         while True:
-            choice = input('Выберите действие [0–4]: ').strip()
+            choice = input('Выберите действие [0–5]: ').strip()
             if choice == '0': print('Работа завершена.'); return 0
-            if choice in ('1', '2', '3', '4'):
-                action = {'1': 'install', '2': 'update', '3': 'uninstall', '4': 'password'}[choice]
+            if choice in ('1', '2', '3', '4', '5'):
+                action = {'1': 'install', '2': 'update', '3': 'uninstall', '4': 'password', '5': 'telegram'}[choice]
                 break
-            print('Введите 0, 1, 2, 3 или 4.')
+            print('Введите 0, 1, 2, 3, 4 или 5.')
     if not hasattr(os, 'geteuid') or os.geteuid() != 0:
         raise InstallerError('Запустите скрипт от администратора: sudo bash scripts/install.sh')
     installer = Installer()
     if action == 'password': installer.reset_password()
     elif action == 'uninstall': installer.uninstall()
-    elif action == 'update':
+    elif action in ('update', 'telegram'):
         if not installer.paths.config.is_file(): raise InstallerError('Kelvorian ещё не установлен. Выберите установку в главном меню.')
         settings = installer.saved_settings()
+        if action == 'telegram':
+            installer.install(installer.collect_telegram(settings))
+            return 0
         print('Обновление использует сохранённый домен, сертификат, кабинет и рекламные данные.')
         if (not settings.cert or not settings.key or not settings.password_hash
                 or input('Изменить домен, SSL или параметры кабинета? [д/Н]: ').strip().lower() in ('д', 'да')):
             settings = installer.collect_settings(settings)
-        installer.install(installer.collect_telegram(settings))
+        installer.install(settings)
     else:
         previous = installer.saved_settings() if installer.paths.config.exists() else None
         installer.install(installer.collect_telegram(installer.collect_settings(previous)))

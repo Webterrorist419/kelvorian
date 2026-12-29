@@ -1,0 +1,13 @@
+PRAGMA journal_mode=WAL;
+PRAGMA busy_timeout=5000;
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, browser TEXT NOT NULL, started INTEGER NOT NULL, last_seen INTEGER NOT NULL, source TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_browser ON sessions(browser, last_seen);
+CREATE INDEX IF NOT EXISTS sessions_started ON sessions(started);
+CREATE TABLE IF NOT EXISTS views (event TEXT PRIMARY KEY, session TEXT NOT NULL, time INTEGER NOT NULL, path TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS views_time ON views(time);
+CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS notifications (id TEXT PRIMARY KEY, created INTEGER NOT NULL, path TEXT NOT NULL, source TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS visitor_details (session TEXT PRIMARY KEY, browser_name TEXT NOT NULL, device TEXT NOT NULL, country TEXT NOT NULL, country_name TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS tool_events (event TEXT PRIMARY KEY, session TEXT NOT NULL, time INTEGER NOT NULL, tool TEXT NOT NULL, kind TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS tool_events_time ON tool_events(time);
+CREATE INDEX IF NOT EXISTS tool_events_session ON tool_events(session,tool,kind);

@@ -1038,5 +1038,17 @@
   "xray.field.logLevel": "लॉग स्तर",
   "xray.legacyProxy": "proxySettings → streamSettings.sockopt.dialerProxy",
   "xray.multiplexInvalid": "फ़ील्ड की संरचना जाँचें। (settings.multiplex)",
-  "xray.legacyReverse": "शीर्ष स्तर का reverse हटा दिया गया है। सर्वर पर VLESS उपयोगकर्ता और क्लाइंट की settings में reverse.tag सेट करें।"
+  "xray.legacyReverse": "शीर्ष स्तर का reverse हटा दिया गया है। सर्वर पर VLESS उपयोगकर्ता और क्लाइंट की settings में reverse.tag सेट करें।",
+  "xray.validator": "सत्यापन",
+  "xray.checked": "जाँचे गए फ़ील्ड में कोई त्रुटि नहीं",
+  "xray.errorsFound": "त्रुटियाँ मिलीं",
+  "xray.checksWarning": "चेतावनियाँ",
+  "xray.duplicateKey": "दोहराई गई JSON कुंजी",
+  "xray.noEndpoints": "inbounds या outbounds दें।",
+  "xray.portRange": "पोर्ट 1–65535 होना चाहिए।",
+  "xray.unknownKey": "अज्ञात अनुभाग",
+  "xray.checkLine": "पंक्ति",
+  "xray.checkColumn": "स्तंभ",
+  "xray.expected": "अपेक्षित",
+  "xray.checkCurrent": "वर्तमान JSON जाँचें"
 }

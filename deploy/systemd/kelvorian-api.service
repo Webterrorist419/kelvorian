@@ -9,8 +9,7 @@ User=kelvorian
 Group=kelvorian
 WorkingDirectory=/opt/kelvorian/current
 EnvironmentFile=/etc/kelvorian/kelvorian.env
-Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/opt/kelvorian/current/.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8081 --workers 1 --no-proxy-headers --no-access-log --limit-concurrency 64 --timeout-keep-alive 5
+ExecStart=/opt/kelvorian/current/bin/kelvorian-api
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

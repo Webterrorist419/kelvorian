@@ -7,7 +7,8 @@ import {tr} from '../xray/fields.js';
 import {action,applicableSettings,connectionRequirements,readFields,renderWizard,steps,updateWizard} from '../xray/wizard.js';
 import {editorSections,treeView} from '../xray/editor.js';
 
-const stages=['wizard','editor','preview'];
+import {diagnostics,selectIssue} from '../xray/diagnostics.js';
+const stages=['wizard','editor','preview','validator'];
 
 export function render(locale){
   const label=key=>tr(locale,key);
@@ -15,7 +16,7 @@ export function render(locale){
     <div class="xray-toolbar">
       <div class="xray-tabs" id="xr-tabs" role="tablist" aria-label="${esc(label('setupConfig'))}">
         ${stages.map((key,index)=>`<button id="xr-tab-${key}" type="button" class="button secondary" role="tab" data-stage="${key}"
-          aria-controls="xr-panel-${key}" aria-selected="${index===0}" tabindex="${index===0?0:-1}">${esc(label(key==='editor'?'visualEditor':key==='preview'?'jsonPreview':'setupConfig'))}</button>`).join('')}
+          aria-controls="xr-panel-${key}" aria-selected="${index===0}" tabindex="${index===0?0:-1}">${esc(label(key==='validator'?'validator':key==='editor'?'visualEditor':key==='preview'?'jsonPreview':'setupConfig'))}</button>`).join('')}
       </div>
       <div class="xray-mode" role="group" aria-label="${esc(label('formMode'))}">
         <button id="xr-simple" type="button" class="button secondary" aria-pressed="true">${esc(label('simpleMode'))}</button>
@@ -27,6 +28,13 @@ export function render(locale){
     <div class="xray-documents" id="xr-documents" role="group" aria-label="${esc(label('documents'))}" hidden>
       ${action('server',label('server'))}${action('client',label('client'))}${action('imported',label('imported'))}
     </div>
+    <div id="xr-check-output" class="xray-check" role="status" hidden></div>
+    <section class="xray-panel" id="xr-panel-validator" role="tabpanel" aria-labelledby="xr-tab-validator" hidden>
+      <div class="xray-panel-heading"><h2>${esc(label('validator'))}</h2>${action('current',label('checkCurrent'))}</div>
+      <label class="field"><span>${esc(label('pasteJson'))}</span><textarea rows="14" id="xr-validate" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="xr-check-input"></textarea></label>
+      <div id="xr-check-input" class="xray-check" role="status" hidden></div>
+      <div class="button-row"><label class="button secondary file-button">${esc(locale.files)}<input id="xr-check-file" type="file" accept=".json,application/json,text/plain"></label>${action('use-checked',label('importJson'),true)}</div>
+    </section>
     <section class="xray-panel" id="xr-panel-wizard" role="tabpanel" aria-labelledby="xr-tab-wizard">
       ${renderWizard(locale)}
     </section>
@@ -35,7 +43,8 @@ export function render(locale){
         <h2>${esc(label('visualEditor'))}</h2>
         <details class="xray-disclosure xray-card xray-import" id="xr-import-box">
           <summary>${esc(label('importJson'))}</summary>
-          <label class="field"><span>${esc(label('pasteJson'))}</span><textarea id="xr-source" rows="6" spellcheck="false" autocomplete="off" maxlength="${MAX_JSON}"></textarea></label>
+          <label class="field"><span>${esc(label('pasteJson'))}</span><textarea id="xr-source" rows="6" spellcheck="false" autocomplete="off" aria-describedby="xr-check-source"></textarea></label>
+          <div class="xray-check" id="xr-check-source" role="status" hidden></div>
           <div class="button-row">${action('import',label('importJson'),true)}<label class="button secondary file-button">${esc(locale.files)}<input id="xr-file" type="file" accept=".json,application/json,text/plain"></label></div>
         </details>
       </div>
@@ -83,6 +92,33 @@ function mount(locale){
   const professional=()=>root.dataset.mode==='professional';
   const controlFor=key=>key?document.getElementById('xr-field-'+key):null;
 
+  const area=$('#xr-validate'), source=$('#xr-source');
+  function live(input,box){
+    const invalid=diagnostics(box,input.value,label,issue=>selectIssue(input,issue));
+    input.setAttribute('aria-invalid',String(invalid));
+    if(input===area)$('#xr-use-checked').disabled=invalid||!input.value.trim();
+    return !invalid;
+  }
+  const check=()=>live(area,$('#xr-check-input'));
+  const checkSource=()=>live(source,$('#xr-check-source'));
+  for(const [input,run] of [[area,check],[source,checkSource]]){
+    let timer;
+    input.oninput=()=>{clearTimeout(timer);timer=setTimeout(run,120);};
+  }
+  function inspectOutput(issue){
+    area.value=output;check();showStage('validator');
+    if(issue)selectIssue(area,issue);
+  }
+  on('current',()=>inspectOutput());
+  $('#xr-check-file').onchange=async event=>{
+    const file=event.target.files[0];event.target.value='';
+    if(!file)return;
+    try{
+      if(file.size>MAX_JSON)throw Error();
+      area.value=await file.text();check();
+    }catch{area.value='';check();status(label('resourceLimit'));}
+  };
+
   function changeStep(key,focus=false){
     step=key;
     for(const button of stepButtons){
@@ -110,6 +146,11 @@ function mount(locale){
     docs.hidden=!active||stage==='wizard';
     if(key==='editor'&&!active)$('#xr-import-box').open=true;
     if(key!=='wizard')refresh();
+    else $('#xr-check-output').hidden=true;
+    if(key==='validator'){
+      if(!area.value&&output)area.value=output;
+      check();
+    }
   }
 
   function setMode(pro,leaveEditor=true){
@@ -181,7 +222,7 @@ function mount(locale){
     clearTimeout(editTimer);
     const data=configs[active], target=data?JSON.stringify(data,null,compact?0:2):'';
     const limit=target.length>MAX_JSON;
-    const checks=data?inspectConfig(data):{errors:[],warnings:[]};
+
     const editingInvalid=!!tree.querySelector('[aria-invalid=true]');
     output=limit?'':target;
     preview.replaceChildren();
@@ -195,13 +236,15 @@ function mount(locale){
     $('#xr-editor-guide').hidden=!!data;
     $('#xr-editor-layout').hidden=!data;
     $('#xr-edit-result').disabled=!data;
-    status(limit?label('resourceLimit'):editingInvalid?label('fixEditorField'):
-      [...checks.errors,...checks.warnings,...(active==='imported'&&migrated?['migrated']:[])].map(label).join(' · '));
+    const show=stage==='editor'||stage==='preview';
+    const invalid=diagnostics($('#xr-check-output'),show?output:'',label,inspectOutput,editingInvalid);
+    $('#xr-current').disabled=!output;
+    status(!show?'':limit?label('resourceLimit'):active==='imported'&&migrated?label('migrated'):'');
     for(const key of ['format','minify','copy','download']){
       const exportButton=['copy','download'].includes(key);
-      $('#xr-'+key).disabled=!data||limit||exportButton&&(editingInvalid||checks.errors.length>0);
+      $('#xr-'+key).disabled=!data||limit||exportButton&&(editingInvalid||invalid);
     }
-    docs.hidden=!data||stage==='wizard';
+    docs.hidden=!show||!data;
     for(const key of ['server','client','imported']){
       const button=$('#xr-'+key);button.hidden=!configs[key];
       button.setAttribute('aria-pressed',String(key===active));
@@ -222,7 +265,7 @@ function mount(locale){
     if(data)treeView(tree,data,locale,{
       section,opened:opening.get(active+'/'+section)||new Set(),redraw,
       changed:()=>{clearTimeout(editTimer);editTimer=setTimeout(refresh,100);},
-      problem:message=>status(label(message)),
+      problem:message=>{refresh();status(label(message));},
     });
     refresh();
   }
@@ -308,11 +351,12 @@ function mount(locale){
   });
 
   const load=()=>{
+    checkSource();
     try{
       const result=importConfig($('#xr-source').value);
       configs.imported=result.config;migrated=result.migrated;
       const ambiguous=inspectConfig(result.config).errors.includes('legacyOutbound');
-      if(!ambiguous)$('#xr-source').value='';
+      if(!ambiguous){source.value='';checkSource();}
       active='imported';section=ambiguous||!result.config.inbounds?'outbounds':'inbounds';
       for(const path of opening.keys())if(path.startsWith('imported/'))opening.delete(path);
       redraw(false);$('#xr-import-box').open=ambiguous;
@@ -320,6 +364,10 @@ function mount(locale){
     }catch(error){status(label(error.message));}
   };
   on('import',load);
+  on('use-checked',()=>{
+    if(!check()||!area.value.trim())return;
+    source.value=area.value;showStage('editor');load();
+  });
   $('#xr-file').onchange=async event=>{
     const file=event.target.files[0];event.target.value='';
     if(!file)return;

@@ -265,6 +265,24 @@ class LifecycleTests(unittest.TestCase):
         self.assertTrue(verify_password('long-password-2026', result.password_hash))
         self.assertNotIn('long-password-2026', repr(result))
 
+    def test_update_never_requests_telegram_token(self):
+        for token in ('', '123456:' + 'A' * 32):
+            self.settings.telegram_token = token
+            self.paths.config.parent.mkdir(parents=True, exist_ok=True)
+            self.paths.config.touch()
+            with patch('scripts.installer.Installer', return_value=self.installer), \
+                 patch.object(self.installer, 'saved_settings', return_value=self.settings), \
+                 patch.object(self.installer, 'install') as install, \
+                 patch.object(self.installer, 'collect_telegram') as telegram, \
+                 patch('builtins.input', return_value='') as ask:
+                self.assertEqual(main(['--update']), 0)
+                telegram.assert_not_called()
+                ask.assert_called_once()
+                install.assert_called_once_with(self.settings)
+                self.assertEqual(install.call_args.args[0].telegram_token, token)
+                self.assertEqual(main(['--telegram']), 0)
+                telegram.assert_called_once_with(self.settings)
+
     def test_update_preserves_advertisements_bot_credentials_and_analytics(self):
         token = '123456789:' + 'KELVORIAN_TEST_TOKEN_NOT_REAL_0000'
         self.settings.telegram_token = token
@@ -287,7 +305,7 @@ class LifecycleTests(unittest.TestCase):
         for key in ('TELEGRAM_BOT_TOKEN','TELEGRAM_ADMIN_ID','TELEGRAM_INTERNAL_KEY','ANALYTICS_SECRET','ADMIN_PASSWORD_HASH'):
             self.assertEqual(values[key], first_env[key])
         self.assertIn('kelvorian-bot.service', self.runner.active)
-        self.assertIn('telegram_bot.main', self.paths.unit('kelvorian-bot.service').read_text('utf-8'))
+        self.assertIn('/current/bin/kelvorian-bot', self.paths.unit('kelvorian-bot.service').read_text('utf-8'))
         self.assertNotIn(token, repr(self.runner.commands))
         self.assertNotIn(token, self.paths.state.read_text('utf-8'))
         self.assertNotIn(token, self.paths.config.read_text('utf-8'))

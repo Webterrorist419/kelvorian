@@ -8,9 +8,9 @@
     "postbuild": "npm run seo:audit",
     "seo:audit": "node scripts/python.mjs -X utf8 scripts/seo_audit.py",
     "seo:keywords": "npm run seo:audit -- --keywords",
-    "dev": "node scripts/python.mjs -m uvicorn backend.main:app --host 127.0.0.1 --port 8080 --no-proxy-headers --no-access-log",
+    "dev": "node scripts/dev.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:api": "node scripts/python.mjs -m pytest -q tests"
+    "test:api": "cargo test --manifest-path rust/Cargo.toml --locked && node scripts/python.mjs -m pytest -q tests"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.8",
@@ -24,6 +24,7 @@
     "dompurify": "3.5.1",
     "fflate": "0.8.4",
     "gifenc": "1.0.3",
+    "jsonc-parser": "3.3.1",
     "marked": "18.4.1",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "5.4.449",

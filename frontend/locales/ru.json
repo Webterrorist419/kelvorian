@@ -1038,5 +1038,17 @@
   "xray.field.logLevel": "Уровень журнала",
   "xray.legacyProxy": "proxySettings → streamSettings.sockopt.dialerProxy",
   "xray.multiplexInvalid": "Проверьте структуру указанных полей. (settings.multiplex)",
-  "xray.legacyReverse": "Корневой раздел reverse удалён. Задайте reverse.tag у пользователя VLESS на сервере и в settings на клиенте."
+  "xray.legacyReverse": "Корневой раздел reverse удалён. Задайте reverse.tag у пользователя VLESS на сервере и в settings на клиенте.",
+  "xray.validator": "Валидатор",
+  "xray.checked": "Ошибок в проверенных полях нет",
+  "xray.errorsFound": "Найдены ошибки",
+  "xray.checksWarning": "Есть предупреждения",
+  "xray.duplicateKey": "Повторяющийся ключ JSON",
+  "xray.noEndpoints": "Укажите inbounds или outbounds.",
+  "xray.portRange": "Порт должен быть от 1 до 65535.",
+  "xray.unknownKey": "Неизвестный раздел конфигурации",
+  "xray.checkLine": "Строка",
+  "xray.checkColumn": "Столбец",
+  "xray.expected": "Ожидается",
+  "xray.checkCurrent": "Проверить текущий JSON"
 }

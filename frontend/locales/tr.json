@@ -1038,5 +1038,17 @@
   "xray.field.logLevel": "Günlük düzeyi",
   "xray.legacyProxy": "proxySettings → streamSettings.sockopt.dialerProxy",
   "xray.multiplexInvalid": "Alanların yapısını denetleyin. (settings.multiplex)",
-  "xray.legacyReverse": "Genel reverse kaldırıldı. Sunucudaki VLESS kullanıcısında ve istemci settings alanında reverse.tag ayarlayın."
+  "xray.legacyReverse": "Genel reverse kaldırıldı. Sunucudaki VLESS kullanıcısında ve istemci settings alanında reverse.tag ayarlayın.",
+  "xray.validator": "Doğrulayıcı",
+  "xray.checked": "Kontrol edilen alanlarda hata yok",
+  "xray.errorsFound": "Hatalar bulundu",
+  "xray.checksWarning": "Uyarılar",
+  "xray.duplicateKey": "Yinelenen JSON anahtarı",
+  "xray.noEndpoints": "inbounds veya outbounds belirtin.",
+  "xray.portRange": "Port 1–65535 olmalıdır.",
+  "xray.unknownKey": "Bilinmeyen bölüm",
+  "xray.checkLine": "Satır",
+  "xray.checkColumn": "Sütun",
+  "xray.expected": "Beklenen",
+  "xray.checkCurrent": "Geçerli JSON’u denetle"
 }

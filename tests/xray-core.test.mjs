@@ -8,6 +8,7 @@ import {join,resolve} from 'node:path';
 import test from 'node:test';
 import {setTimeout as delay} from 'node:timers/promises';
 import {promisify} from 'node:util';
+import {validateText} from '../frontend/xray/validator.js';
 import {VERSION,createConfigs,importConfig,inspectConfig,inbound,outbound,keyPair,transport} from '../frontend/xray/model.js';
 import {generateEncryptionPair,parseEncryption,validateEncryptionPair} from '../frontend/xray/vless-encryption.js';
 
@@ -38,6 +39,7 @@ test('Xray-core validates Kelvorian exports and both reference vlessenc key pair
   function check(name,options){
     for(const [side,value] of Object.entries(createConfigs({...defaults,...options}))){
       assert.deepEqual(inspectConfig(value).errors,[],name+'-'+side);
+      assert.deepEqual(validateText(JSON.stringify(value)).issues.filter(v=>!v.warning),[],name+'-'+side);
       assert.match(run(['run','-test','-c',file(name+'-'+side,value)]),/Configuration OK/);
       count++;
     }
@@ -84,6 +86,7 @@ test('Xray-core validates Kelvorian exports and both reference vlessenc key pair
     const {config,migrated}=importConfig(JSON.stringify(old));
     assert.ok(migrated);
     assert.deepEqual(inspectConfig(config).errors,[]);
+    assert.deepEqual(validateText(JSON.stringify(config)).issues.filter(v=>!v.warning),[]);
     assert.match(run(['run','-test','-c',file('upgraded-'+protocol,config)]),/Configuration OK/);
     count++;
   }

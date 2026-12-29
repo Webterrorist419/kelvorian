@@ -1038,5 +1038,17 @@
   "xray.field.logLevel": "Log level",
   "xray.legacyProxy": "proxySettings → streamSettings.sockopt.dialerProxy",
   "xray.multiplexInvalid": "Check the shape of the selected fields. (settings.multiplex)",
-  "xray.legacyReverse": "Top-level reverse was removed. Set reverse.tag on the VLESS server user and in client settings."
+  "xray.legacyReverse": "Top-level reverse was removed. Set reverse.tag on the VLESS server user and in client settings.",
+  "xray.validator": "Validator",
+  "xray.checked": "No errors in checked fields",
+  "xray.errorsFound": "Errors found",
+  "xray.checksWarning": "Warnings",
+  "xray.duplicateKey": "Duplicate JSON key",
+  "xray.noEndpoints": "Specify inbounds or outbounds.",
+  "xray.portRange": "Port must be 1–65535.",
+  "xray.unknownKey": "Unknown configuration section",
+  "xray.checkLine": "Line",
+  "xray.checkColumn": "Column",
+  "xray.expected": "Expected",
+  "xray.checkCurrent": "Check current JSON"
 }

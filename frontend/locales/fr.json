@@ -1038,5 +1038,17 @@
   "xray.field.logLevel": "Niveau du journal",
   "xray.legacyProxy": "proxySettings → streamSettings.sockopt.dialerProxy",
   "xray.multiplexInvalid": "Vérifiez la structure des champs. (settings.multiplex)",
-  "xray.legacyReverse": "La section reverse globale a été supprimée. Définissez reverse.tag pour l’utilisateur VLESS du serveur et dans settings du client."
+  "xray.legacyReverse": "La section reverse globale a été supprimée. Définissez reverse.tag pour l’utilisateur VLESS du serveur et dans settings du client.",
+  "xray.validator": "Validation",
+  "xray.checked": "Aucune erreur dans les champs vérifiés",
+  "xray.errorsFound": "Erreurs détectées",
+  "xray.checksWarning": "Avertissements",
+  "xray.duplicateKey": "Clé JSON en double",
+  "xray.noEndpoints": "Indiquez inbounds ou outbounds.",
+  "xray.portRange": "Port entre 1 et 65535 requis.",
+  "xray.unknownKey": "Section inconnue",
+  "xray.checkLine": "Ligne",
+  "xray.checkColumn": "Colonne",
+  "xray.expected": "Attendu",
+  "xray.checkCurrent": "Vérifier le JSON actuel"
 }

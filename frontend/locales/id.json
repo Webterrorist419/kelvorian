@@ -1038,5 +1038,17 @@
   "xray.field.logLevel": "Tingkat log",
   "xray.legacyProxy": "proxySettings → streamSettings.sockopt.dialerProxy",
   "xray.multiplexInvalid": "Periksa struktur bidang. (settings.multiplex)",
-  "xray.legacyReverse": "Bagian reverse global telah dihapus. Atur reverse.tag pada pengguna VLESS di server dan di settings klien."
+  "xray.legacyReverse": "Bagian reverse global telah dihapus. Atur reverse.tag pada pengguna VLESS di server dan di settings klien.",
+  "xray.validator": "Validator",
+  "xray.checked": "Tidak ada kesalahan pada bidang yang diperiksa",
+  "xray.errorsFound": "Kesalahan ditemukan",
+  "xray.checksWarning": "Peringatan",
+  "xray.duplicateKey": "Kunci JSON duplikat",
+  "xray.noEndpoints": "Tentukan inbounds atau outbounds.",
+  "xray.portRange": "Port harus 1–65535.",
+  "xray.unknownKey": "Bagian tidak dikenal",
+  "xray.checkLine": "Baris",
+  "xray.checkColumn": "Kolom",
+  "xray.expected": "Diharapkan",
+  "xray.checkCurrent": "Periksa JSON saat ini"
 }

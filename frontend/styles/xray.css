@@ -274,3 +274,35 @@
 @media (max-width: 420px) {
   .xray-step-list { grid-template-columns: minmax(0, 1fr); }
 }
+
+.xray-check {
+  border: 1px solid var(--faint);
+  border-inline-start: 4px solid #45b987;
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--raised);
+  overflow-wrap: anywhere;
+  max-height: 22rem;
+  overflow: auto;
+}
+.xray-check[data-state=warning] { border-inline-start-color: var(--gold-bright); }
+.xray-check[data-state=error] { border-inline-start-color: #ef6656; }
+.xray-check button {
+  display: grid;
+  width: 100%;
+  gap: 4px;
+  background: transparent;
+  text-align: start;
+  border: none;
+  border-top: 1px solid var(--faint);
+  margin-top: 10px;
+  padding: 10px 0 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.xray-check button:is(:hover, :focus-visible) code { text-decoration: underline; }
+.xray-check code { color: var(--gold-bright); white-space: pre-wrap; }
+.xray-check small { color: var(--muted); }
+#xr-validate, #xr-source { font: 14px/21px monospace; tab-size: 2; resize: vertical; }
+#xr-panel-validator .button-row, #xr-check-input, #xr-check-source { margin-top: 14px; }

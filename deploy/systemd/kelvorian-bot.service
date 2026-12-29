@@ -10,8 +10,7 @@ User=kelvorian
 Group=kelvorian
 WorkingDirectory=/opt/kelvorian/current
 EnvironmentFile=/etc/kelvorian/kelvorian.env
-Environment=PYTHONDONTWRITEBYTECODE=1
-ExecStart=/opt/kelvorian/current/.venv/bin/python -m telegram_bot.main
+ExecStart=/opt/kelvorian/current/bin/kelvorian-bot
 Restart=on-failure
 RestartSec=5
 NoNewPrivileges=true

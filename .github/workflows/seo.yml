@@ -34,3 +34,5 @@ jobs:
             -ec "apk add --no-cache python3 openssl && python3 scripts/seo_nginx.py"
       - run: npm test
       - run: npm run test:api
+      - run: cargo build --manifest-path rust/Cargo.toml --locked --bins
+      - run: python tests/rust_http.py rust/target/debug/kelvorian-api

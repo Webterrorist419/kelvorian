@@ -10,3 +10,5 @@ dist/
 .local-data/
 .asset-cache/
 backend/data/
+rust/target/
+/bin/
