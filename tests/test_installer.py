@@ -270,7 +270,8 @@ class LifecycleTests(unittest.TestCase):
             self.settings.telegram_token = token
             self.paths.config.parent.mkdir(parents=True, exist_ok=True)
             self.paths.config.touch()
-            with patch('scripts.installer.Installer', return_value=self.installer), \
+            with patch('scripts.installer.os.geteuid', return_value=0, create=True), \
+                 patch('scripts.installer.Installer', return_value=self.installer), \
                  patch.object(self.installer, 'saved_settings', return_value=self.settings), \
                  patch.object(self.installer, 'install') as install, \
                  patch.object(self.installer, 'collect_telegram') as telegram, \
