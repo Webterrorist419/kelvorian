@@ -1,4 +1,4 @@
-import {createConfigs,inspectConfig,keyPair,parseConfig,permitted,randomKey} from '../frontend/xray/model.js';
+import {VERSION,importConfig,createConfigs,inspectConfig,keyPair,parseConfig,permitted,randomKey} from '../frontend/xray/model.js';
 import {generateEncryptionPair,parseEncryption,validateEncryptionPair} from '../frontend/xray/vless-encryption.js';
 import {render} from '../frontend/tools/xray-config.js';
 import {applicableSettings,connectionRequirements} from '../frontend/xray/wizard.js';
@@ -14,13 +14,66 @@ const options={direction:'pair',protocol:'vless',listen:'127.0.0.1',remote:'loca
  network:'raw',security:'tls',uuid:'550e8400-e29b-41d4-a716-446655440000',certificateFile:'cert.pem',keyFile:'key.pem'};
 test('VLESS Vision pair shares identity and excludes server private material from client JSON',()=>{
  const {server,client}=createConfigs({...options,vision:true});
- assert.equal(server.inbounds[0].settings.clients[0].id,client.outbounds[0].settings.vnext[0].users[0].id);
- assert.equal(client.outbounds[0].settings.vnext[0].users[0].flow,'xtls-rprx-vision');
+ assert.equal(server.inbounds[0].settings.clients[0].id,client.outbounds[0].settings.id);
+ assert.equal(client.outbounds[0].settings.flow,'xtls-rprx-vision');
  assert.equal(server.inbounds[0].streamSettings.security,'tls');
  assert.doesNotMatch(JSON.stringify(client),/key.pem|allowInsecure/);
  assert.equal(client.inbounds[0].listen,'127.0.0.1');
  assert.throws(()=>createConfigs({...options,security:'none'}),/plain/);
  assert.equal(permitted('vless','xhttp','reality',true),false);
+});
+test('all proxy clients use flat settings, with no legacy wrappers',()=>{
+ for(const protocol of ['vless','vmess','http','socks','trojan','shadowsocks']){
+  const {client}=createConfigs({...options,protocol,username:'test',password:'example',method:'aes-256-gcm'});
+  const s=client.outbounds[0].settings;
+  assert.equal(s.address,'localhost');assert.equal(s.port,443);
+  for(const key of ['vnext','servers','users'])assert.ok(!Object.hasOwn(s,key));
+  assert.deepEqual(inspectConfig(client).errors,[]);
+  if(['http','socks'].includes(protocol))assert.deepEqual([s.user,s.pass],['test','example']);
+ }
+ const {client}=createConfigs({...options,protocol:'blackhole',direction:'client'});
+ assert.deepEqual(client.outbounds[0],{tag:'out',protocol:'freedom',settings:{firewall:[{action:'block'}]}});
+});
+test('migration preserves extensions, DNS and new settings and does not lose ambiguous data',()=>{
+ const endpoint={address:'localhost',port:443,users:[{id:options.uuid,encryption:'none',extra:{ok:true}}]};
+ const old={dns:{servers:['localhost']},outbounds:[
+  {protocol:'vless',custom:123,settings:{vnext:[endpoint]},mux:{enabled:true,concurrency:8,xudpConcurrency:4}},
+  {protocol:'freedom',settings:{finalRules:[{action:'block',blockDelay:50}]}},
+ ]};
+ const {config,migrated}=importConfig(JSON.stringify(old));
+ assert.ok(migrated);assert.deepEqual(config.dns,old.dns);
+ assert.deepEqual(config.outbounds[0].settings.extra,{ok:true});
+ assert.equal(config.outbounds[0].custom,123);
+ assert.deepEqual(config.outbounds[0].settings.multiplex,{maxInnerConns:8,xudpMaxInnerConns:4});
+ assert.deepEqual(config.outbounds[1].settings,{firewall:[{action:'block',delay:50}]});
+ assert.deepEqual(importConfig(JSON.stringify(config)),{config,migrated:false});
+ for(const settings of [{vnext:[endpoint,endpoint]},{vnext:[{...endpoint,users:[...endpoint.users,...endpoint.users]}]},
+                         {address:'other',vnext:[endpoint]},{vnext:[]},{vnext:null}]){
+  const input={outbounds:[{protocol:'vless',settings}]};
+  const result=importConfig(JSON.stringify(input));
+  assert.deepEqual(result,{config:input,migrated:false});
+  assert.ok(inspectConfig(result.config).errors.includes('legacyOutbound'));
+ }
+});
+test('multiplex limits, legacy warnings and reverse routing follow the new schema',()=>{
+ const {server,client}=createConfigs({...options,maxInnerConns:'8',xudpProxyUDP443:'reject'});
+ const out=client.outbounds[0];
+ assert.deepEqual(out.settings.multiplex,{maxInnerConns:8,xudpProxyUDP443:'reject'});
+ assert.ok(!server.inbounds[0].settings.multiplex);
+ assert.throws(()=>createConfigs({...options,maxInnerConns:'32768'}),{field:'maxInnerConns'});
+ assert.throws(()=>createConfigs({...options,network:'xhttp',path:'/x',xmode:'auto',h2Params:'[]'}),{field:'h2Params'});
+ assert.equal(applicableSettings({...options,direction:'server'}).multiplex,false);
+ out.settings.reverse={tag:'rev-in'};
+ client.routing={rules:[{inboundTag:['rev-in'],outboundTag:'out'}]};
+ server.inbounds[0].settings.clients[0].reverse={tag:'rev-out'};
+ server.routing={rules:[{outboundTag:'rev-out'}]};
+ for(const value of [client,server])assert.deepEqual(inspectConfig(value).errors,[]);
+ out.settings.multiplex.maxInnerConns=-1;
+ out.mux={enabled:true};
+ client.reverse={bridges:[]};
+ const result=inspectConfig(client);
+ assert.ok(result.errors.includes('legacyReverse')&&result.errors.includes('multiplexInvalid'));
+ assert.ok(result.warnings.includes('legacyMux'));
 });
 test('XHTTP separates client-only limits and validates conflicting XMUX options',()=>{
  const shared={...options,network:'xhttp',path:'/proxy',xmode:'packet-up',xPaddingBytes:'10-30',headers:'{"X-Test":"1"}',maxConnections:'4'};
@@ -52,7 +105,7 @@ test('VLESS Encryption uses separate server and client settings for both authent
  for(const [authentication,lengths] of [['x25519',[32,32]],['mlkem768',[64,1184]]]){
   const keys=generateEncryptionPair(authentication);
   const {server,client}=createConfigs({...options,...keys,encryptionMode:'enabled',security:'none',remote:'example.org'});
-  const user=client.outbounds[0].settings.vnext[0].users[0];
+  const user=client.outbounds[0].settings;
   assert.equal(server.inbounds[0].settings.decryption,keys.decryption);
   assert.equal(user.encryption,keys.encryption);
   assert.equal(server.inbounds[0].settings.clients[0].encryption,undefined);
@@ -150,6 +203,7 @@ test('all registered languages render translated Xray parameters and a consisten
   const html=read('dist/'+lang+'/xray-config/index.html');
   const canonical=build.origin+'/'+lang+'/xray-config/';
   assert.match(form,/id="xr-field-protocol"[^>]+name="protocol"/);
+  assert.ok(html.includes('Xray-core '+VERSION));
   assert.ok(form.includes(locale['xray.xPaddingBytes']));
   assert.ok(form.includes(locale['xray.formatUUID']));
   assert.ok(form.includes('id="xr-panel-editor"'));
@@ -159,7 +213,7 @@ test('all registered languages render translated Xray parameters and a consisten
    assert.ok(form.includes('data-section="'+key+'"'));
    assert.ok(locale['xray.'+key]);
   }
-  for(const key of ['scMinPostsIntervalMs','maxConcurrency','serviceName','sniffing','sockopt','tcpKeepAliveInterval','statsUserUplink','queryStrategy']){
+  for(const key of ['h2Params','maxInnerConns','xudpMaxReuseTimes','firewall','scMinPostsIntervalMs','maxConcurrency','serviceName','sniffing','sockopt','tcpKeepAliveInterval','statsUserUplink','queryStrategy']){
    const metadata=parameterInfo(locale,key);
    assert.ok(metadata.label!==key&&metadata.label!==locale['xray.extensionField']);
    assert.ok(metadata.info&&metadata.info!==metadata.label&&metadata.info!==locale['xray.extensionHelp']);

@@ -1,5 +1,5 @@
 import {esc} from '../lib/ui.js';
-import {advancedXHTTP,object,parseConfig} from './model.js';
+import {advancedXHTTP,multiplexLimits,object,parseConfig} from './model.js';
 import {fieldCaption,fieldHeading,options,optionLabel,parameterInfo,tr} from './fields.js';
 
 const templates={
@@ -10,17 +10,24 @@ const templates={
   log:()=>({loglevel:'warning'}),
   policy:()=>({levels:{}}),
   observatory:()=>({subjectSelector:[],probeInterval:'1m'}),
-  reverse:()=>({bridges:[],portals:[]}),
+  reverse:()=>({tag:''}),
   sniffing:()=>({enabled:false,destOverride:[]}),
   sockopt:()=>({}),
-  mux:()=>({enabled:false}),
+  multiplex:()=>({maxInnerConns:8}),
+  reply:()=>({type:'none'}),
+  xudpProxyUDP443:()=>'reject',
+  delay:()=>0,
   streamSettings:()=>({network:'raw',security:'none'}),
   tlsSettings:()=>({}),
   realitySettings:()=>({}),
 };
+const outboundFields=new Map([
+  ['vless',['id','encryption','flow','multiplex','reverse']],['vmess',['id','security','multiplex']],
+  ['http',['user','pass','headers']],['socks',['user','pass']],['trojan',['password']],['shadowsocks',['method','password']],
+]);
 const suggestions={
   inbounds:['listen','port','protocol','tag','settings','streamSettings','sniffing'],
-  outbounds:['protocol','tag','settings','streamSettings','sendThrough','targetStrategy','mux'],
+  outbounds:['protocol','tag','settings','streamSettings','sendThrough','targetStrategy'],
   routing:['rules','balancers','domainStrategy'],
   rules:['inboundTag','outboundTag','balancerTag','domain','ip','port','sourcePort','network','protocol','user'],
   balancers:['tag','selector','fallbackTag','strategy'],
@@ -30,15 +37,17 @@ const suggestions={
   system:['statsInboundUplink','statsInboundDownlink','statsOutboundUplink','statsOutboundDownlink'],
   log:['loglevel','access','error','dnsLog','maskAddress'],
   observatory:['subjectSelector','probeURL','probeInterval','enableConcurrency'],
-  reverse:['bridges','portals'],
+  reverse:['tag','sniffing'],
   sniffing:['enabled','destOverride','routeOnly','metadataOnly','domainsExcluded'],
   streamSettings:['network','security','rawSettings','wsSettings','grpcSettings','httpupgradeSettings','kcpSettings','xhttpSettings','tlsSettings','realitySettings','sockopt'],
   sockopt:['tcpFastOpen','tcpKeepAliveIdle','tcpKeepAliveInterval','domainStrategy','mark','interface'],
-  mux:['enabled','concurrency','xudpConcurrency'],
+  multiplex:[...Object.keys(multiplexLimits),'xudpProxyUDP443'],
+  firewall:['action','network','ip','port','delay','logLevel','reply'],
+  reply:['type','customResponseData'],
   tlsSettings:['serverName','certificates','alpn','minVersion','maxVersion','allowInsecure'],
   realitySettings:['serverName','serverNames','target','privateKey','password','shortId','shortIds','fingerprint','spiderX','show'],
   certificates:['certificateFile','keyFile'],
-  xhttpSettings:['host','path','mode','headers',...advancedXHTTP.ranges,...advancedXHTTP.strings,...advancedXHTTP.flags,...advancedXHTTP.numbers,'xmux','downloadSettings'],
+  xhttpSettings:['host','path','mode','headers',...advancedXHTTP.ranges,...advancedXHTTP.strings,...advancedXHTTP.flags,...advancedXHTTP.numbers,'xmux','h2Params','downloadSettings'],
   xmux:advancedXHTTP.xmux,
   grpcSettings:['serviceName','multiMode'],
   wsSettings:['host','path','headers'],
@@ -47,14 +56,14 @@ const suggestions={
   wireguard:['secretKey','peers','address','mtu'],
   peers:['publicKey','preSharedKey','allowedIPs','endpoint','keepAlive'],
 };
-const arrayFields=new Set(['rules','balancers','bridges','portals','servers','users','clients','inboundTag','domain','ip',
+const arrayFields=new Set(['rules','balancers','firewall','servers','users','clients','inboundTag','domain','ip',
   'selector','subjectSelector','destOverride','domainsExcluded','certificates','alpn','serverNames','shortIds','peers','allowedIPs']);
 const objectFields=new Set(['hosts','levels','system','settings','headers','strategy','rawSettings','wsSettings','grpcSettings',
-  'httpupgradeSettings','kcpSettings','xhttpSettings','tlsSettings','realitySettings','xmux','downloadSettings']);
+  'httpupgradeSettings','kcpSettings','xhttpSettings','tlsSettings','realitySettings','xmux','h2Params','downloadSettings']);
 const toggleFields=new Set(['enabled','routeOnly','metadataOnly','enableConcurrency','tcpFastOpen','multiMode','allowInsecure',
   'show','dnsLog','disableCache','disableFallback','disableFallbackIfMatch','udp',...advancedXHTTP.flags,
   ...suggestions.levels.filter(key=>key.startsWith('stats')),...suggestions.system]);
-const numericFields=new Set(['port','mark','tcpKeepAliveIdle','tcpKeepAliveInterval','concurrency','xudpConcurrency','mtu','tti',
+const numericFields=new Set(['port','mark','tcpKeepAliveIdle','tcpKeepAliveInterval',...Object.keys(multiplexLimits),'mtu','tti',
   'handshake','connIdle','uplinkOnly','downlinkOnly','bufferSize','keepAlive','level',...advancedXHTTP.numbers,'hKeepAlivePeriod']);
 const rangeFields=new Set([...advancedXHTTP.ranges,...advancedXHTTP.xmux.filter(key=>key!=='hKeepAlivePeriod')]);
 const types={auto:'typeAuto',string:'typeString',number:'typeNumber',boolean:'typeBoolean',object:'typeObject',array:'typeArray',null:'typeNull'};
@@ -95,21 +104,21 @@ function assign(owner,key,value){
   Object.defineProperty(owner,key,{value,writable:true,configurable:true,enumerable:true});
 }
 
-function sampleItem(key,items,protocol,onlyOne){
+function sampleItem(key,items,protocol){
   if(key==='inbounds'||key==='outbounds'){
     const sample=templates[key](), base=sample.tag;
     for(let n=1;items.some(item=>item?.tag===sample.tag);n++)sample.tag=base+'-'+n;
     if(key==='inbounds')while(items.some(item=>Number(item?.port)===sample.port))sample.port++;
     return sample;
   }
+  if(key==='firewall')return {action:'block'};
   if(key==='rules')return {outboundTag:''};
   if(key==='balancers')return {tag:'',selector:[]};
   if(key==='servers'||key==='subjectSelector'||key==='inboundTag'||key==='domain'||key==='ip'||key==='allowedIPs')return '';
   if(key==='destOverride')return 'http';
   if(['vless','vmess'].includes(protocol)&&['users','clients'].includes(key)){
-    return {id:crypto.randomUUID(),...(onlyOne?{encryption:'none'}:{})};
+    return {id:crypto.randomUUID()};
   }
-  if(onlyOne)return {address:'127.0.0.1',port:443,users:[{id:crypto.randomUUID(),encryption:'none'}]};
   return {};
 }
 
@@ -197,7 +206,7 @@ export function treeView(root,config,locale,{changed,redraw,problem,opened,secti
     if(value===null||typeof value!=='object')return primitive(parent,key,path);
     const array=Array.isArray(value);
     const entry=config[path[0]]?.[path[1]];
-    const onlyOne=path[0]==='outbounds'&&entry?.protocol==='vless'&&['vnext','users'].includes(key);
+    const legacyList=path[0]==='outbounds'&&['vnext','users','servers'].includes(key)&&outboundFields.has(entry?.protocol);
     const node=element('details','xray-node');
     const summary=element('summary'), container=element('div','xray-node-body');
     const semantic=typeof key==='number'?path.at(-1):key, meta=text(semantic,path,value);
@@ -225,7 +234,7 @@ export function treeView(root,config,locale,{changed,redraw,problem,opened,secti
             move.setAttribute('aria-label',locale[delta<0?'x.up':'x.down']);
             controls.append(move);
           }
-          if(!onlyOne)controls.append(button(label('duplicate'),()=>{value.splice(child+1,0,structuredClone(value[child]));redraw();}));
+          if(!legacyList)controls.append(button(label('duplicate'),()=>{value.splice(child+1,0,structuredClone(value[child]));redraw();}));
         }
         controls.append(button(locale.remove,()=>{if(array)value.splice(child,1);else delete value[child];redraw();}));
         row.append(controls);container.append(row);
@@ -234,15 +243,19 @@ export function treeView(root,config,locale,{changed,redraw,problem,opened,secti
         const kind=typeof key==='number'?path.at(-1):key;
         let names=Object.hasOwn(suggestions,kind)?suggestions[kind]:[];
         if(key==='settings'&&entry?.protocol==='wireguard')names=suggestions.wireguard;
-        else if(key==='settings'&&['vless','vmess','trojan'].includes(entry?.protocol)){
-          if(path[0]==='inbounds'&&!Object.hasOwn(value,'users'))names=['clients',...(entry.protocol==='vless'?['decryption']:[])];
-          else if(path[0]==='outbounds'&&entry.protocol==='vless'&&!Object.hasOwn(value,'vnext'))names=['address','port','id','encryption','flow'];
+        else if(key==='settings'&&path[0]==='outbounds'&&path.length===2){
+          if(outboundFields.has(entry.protocol))names=['address','port',...outboundFields.get(entry.protocol),'level','email'];
+          if(['direct','freedom'].includes(entry.protocol))names=['firewall','redirect'];
+        }else if(path[0]==='inbounds'&&['vless','vmess','trojan'].includes(entry?.protocol)){
+          if(key==='settings'&&!Object.hasOwn(value,'users'))names=['clients',...(entry.protocol==='vless'?['decryption']:[])];
+          if(entry.protocol==='vless'&&['users','clients'].includes(kind))names=['id','email','level','flow','reverse'];
+          if(kind==='reverse')names=['tag'];
         }else if(path.includes('levels')&&path.at(-1)==='levels')names=suggestions.levels;
         if(kind==='levels')names=[];
         addField(container,value,names,here);
-      }else if(!onlyOne||!value.length){
+      }else if(!legacyList){
         container.append(button(label('add')+' · '+label('sample'),()=>{
-          value.push(sampleItem(key,value,entry?.protocol,onlyOne));redraw();
+          value.push(sampleItem(key,value,entry?.protocol));redraw();
         }));
       }
     });
@@ -298,13 +311,11 @@ export function treeView(root,config,locale,{changed,redraw,problem,opened,secti
         title.textContent=label(side)+' · '+(value.tag||index+1)+(value.protocol?' · '+optionLabel(locale,value.protocol):'');
         if(isEncryption){
           const settings=value.settings;
-          const account=settings?.address!==undefined?settings:settings?.vnext?.[0]?.users?.[0];
-          if(side==='outbounds'&&!object(account))return;
-          if(side==='inbounds'&&!object(settings)){
+          if(side==='outbounds'&&object(settings)&&Object.hasOwn(settings,'vnext'))return;
+          if(!object(settings)){
             panel.append(title,rootField(value,'settings',path));root.append(panel);found=true;return;
           }
-          if(side==='inbounds')panel.append(title,rootField(settings,'decryption',[...path,'settings']));
-          else panel.append(title,rootField(account,'encryption',account===settings?[...path,'settings']:[...path,'settings','vnext',0,'users',0]));
+          panel.append(title,rootField(settings,side==='inbounds'?'decryption':'encryption',[...path,'settings']));
         }else if(projection.stream){
           const stream=value.streamSettings;
           panel.append(title);
@@ -327,7 +338,7 @@ export function treeView(root,config,locale,{changed,redraw,problem,opened,secti
   if(Object.hasOwn(projections,section)||section==='encryptionSettings')projectConnections();
   else if(section==='other'){
     for(const key of Object.keys(config).filter(name=>!rootKeys.slice(0,6).includes(name)))root.append(rootField(config,key));
-    for(const key of ['observatory','reverse'])if(!Object.hasOwn(config,key))root.append(rootField(config,key));
+    if(!Object.hasOwn(config,'observatory'))root.append(rootField(config,'observatory'));
     addField(root,config,[],[]);
   }else root.append(rootField(config,section));
 }

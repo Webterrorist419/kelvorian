@@ -1,5 +1,5 @@
 import {escapeHTML as esc} from '../lib/json.js';
-import {VERSION,advancedXHTTP,inbound,outbound,permitted,transport,xhttpServerOnly} from './model.js';
+import {VERSION,advancedXHTTP,multiplexLimits,udp443Policies,inbound,outbound,permitted,transport,xhttpServerOnly} from './model.js';
 import {fieldCaption,fieldHeading,options,parameterInfo,tr} from './fields.js';
 
 export const steps=['main','connection','credentials'];
@@ -87,7 +87,8 @@ export function renderWizard(locale){
       ${expandable('network',name('networkOptions'),
         group('filter',[parameter(locale,'parameterSearch',{type:'search'})])+
         group('grpcAdvanced',[flag('multiMode')])+
-        group('xhttpAdvanced',[area('headers'),...advancedHTTP])+
+        group('xhttpAdvanced',[area('headers'),area('h2Params'),...advancedHTTP])+
+        group('multiplex',[...Object.keys(multiplexLimits).map(key=>number(key)),select('xudpProxyUDP443',['',...udp443Policies],'')])+
         group('xmux',[...advancedXHTTP.xmux.map(key=>key==='hKeepAlivePeriod'?number(key):advancedOption(key)),area('downloadSettings')]),
         'data-pro hidden')}
     </div>
@@ -132,7 +133,7 @@ export function applicableSettings(settings){
   return {
     direction:true,stream,server:server&&(stream||wg),remote:client&&(stream||wg),client,port:stream||wg,
     route:httpPath,httpHost:httpPath,grpc,kcp:stream&&network==='kcp',xhttp,
-    grpcAdvanced:grpc,xhttpAdvanced:xhttp,xmux:xhttp&&client,filter:xhttp||grpc,
+    grpcAdvanced:grpc,xhttpAdvanced:xhttp,xmux:xhttp&&client,multiplex:uuid&&client,filter:xhttp||grpc||uuid&&client,
     plain:stream&&security==='none'&&protocol!=='shadowsocks'&&!encrypted,
     tlsServer:stream&&server&&security==='tls',
     sni:stream&&(security==='reality'||client&&security==='tls'),reality:stream&&security==='reality',

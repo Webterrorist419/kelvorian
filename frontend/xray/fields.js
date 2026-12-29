@@ -1,5 +1,5 @@
 import {escapeHTML as esc} from '../lib/json.js';
-import {advancedXHTTP,inbound,outbound,proxyNames,transport,xhttpChoices,xhttpServerOnly} from './model.js';
+import {advancedXHTTP,multiplexLimits,udp443Policies,inbound,outbound,proxyNames,transport,xhttpChoices,xhttpServerOnly} from './model.js';
 
 export const tr=(locale,key)=>locale['xray.'+key]??locale[key]??key;
 const own=(values,key)=>Object.hasOwn(values,key);
@@ -66,6 +66,7 @@ const defaults={
   handshake:4,connIdle:300,uplinkOnly:2,downlinkOnly:5,
 };
 const numeric={
+  ...Object.fromEntries(Object.entries(multiplexLimits).map(([key,max])=>[key,{min:0,max}])),
   port:{min:1,max:65535},localPort:{min:1,max:65535},
   kcpMTU:{min:576,max:1460},wgMTU:{min:576,max:1500},tti:{min:10,max:100},
   scMaxBufferedPosts:{min:0,max:2147483647},serverMaxHeaderBytes:{min:0,max:2147483647},
@@ -76,7 +77,7 @@ const popupSources={
   httpHost:'host',xmode:'mode',security:'security',realityPrivate:'privateKey',realityPublic:'realityPublic',
   shortId:'shortId',serverName:'serverName',psk:'preSharedKey',
 };
-const clientFields=['remote','localPort','encryption','realityPublic',...advancedXHTTP.xmux,'downloadSettings'];
+const clientFields=[...Object.keys(multiplexLimits),'xudpProxyUDP443','remote','localPort','encryption','realityPublic',...advancedXHTTP.xmux,'downloadSettings'];
 const serverFields=['listen','decryption','certificateFile','keyFile','target','realityPrivate',...xhttpServerOnly];
 const guidance={
   choices:['direction','protocol','network','security','settings','streamSettings'],
@@ -88,7 +89,9 @@ const guidance={
   xhttpSession:['sessionIDLength','sessionIDTable','sessionIDKey','sessionIDPlacement','seqKey','seqPlacement'],
   xhttpUpload:['uplinkDataPlacement','uplinkDataKey','uplinkHTTPMethod','uplinkChunkSize','scMaxEachPostBytes','scMinPostsIntervalMs','scMaxBufferedPosts'],
   xhttpResponse:['noGRPCHeader','noSSEHeader','scStreamUpServerSecs','serverMaxHeaderBytes'],
-  xmux:['xmux','downloadSettings','mux','concurrency','xudpConcurrency',...advancedXHTTP.xmux],
+  xmux:['xmux','downloadSettings',...advancedXHTTP.xmux],
+  multiplex:['multiplex','xudpProxyUDP443',...Object.keys(multiplexLimits)],
+  firewall:['firewall','action','delay','logLevel','reply','customResponseData'],
   tls:['tlsSettings','minVersion','maxVersion','serverName','certificates','certificateFile','keyFile','alpn','allowInsecure'],
   reality:['realitySettings','target','serverNames','realityPrivate','realityPublic','privateKey','shortId','shortIds','fingerprint','spiderX','show'],
   tunnel:['serverAddress','clientAddress','serverPrivate','clientPrivate','serverPublic','clientPublic','serverAllowed','clientAllowed',
@@ -101,7 +104,7 @@ const guidance={
   logs:['log','loglevel','access','error','dnsLog','maskAddress'],
   policy:['policy','levels','system','handshake','connIdle','uplinkOnly','downlinkOnly','bufferSize',
     'statsUserUplink','statsUserDownlink','statsUserOnline','statsInboundUplink','statsInboundDownlink','statsOutboundUplink','statsOutboundDownlink'],
-  reverse:['reverse','bridges','portals'],
+  reverse:['reverse'],
 };
 
 export function optionLabel(locale,value,key=''){
@@ -136,6 +139,9 @@ export function parameterInfo(locale,key,{wizard=false,path=[],value}={}){
 }
 
 function editorOptions(key,path,value){
+  if(key==='xudpProxyUDP443'&&path.includes('multiplex'))return udp443Policies;
+  if(key==='action'&&path.includes('firewall'))return ['block','allow'];
+  if(key==='type'&&path.includes('reply'))return ['none','http','custom'];
   if(key==='mode')return path.some(item=>['xhttpSettings','splithttpSettings'].includes(item))?enumValues.xmode:undefined;
   if(key==='network'&&path.includes('streamSettings'))return transport;
   if(key==='protocol'&&path[0]==='inbounds'&&path.length===2)return inbound;

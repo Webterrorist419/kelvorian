@@ -8,7 +8,7 @@ import {join,resolve} from 'node:path';
 import test from 'node:test';
 import {setTimeout as delay} from 'node:timers/promises';
 import {promisify} from 'node:util';
-import {VERSION,createConfigs,inbound,outbound,keyPair,transport} from '../frontend/xray/model.js';
+import {VERSION,createConfigs,importConfig,inspectConfig,inbound,outbound,keyPair,transport} from '../frontend/xray/model.js';
 import {generateEncryptionPair,parseEncryption,validateEncryptionPair} from '../frontend/xray/vless-encryption.js';
 
 const binary=process.env.KELVORIAN_XRAY_TEST_BIN&&resolve(process.env.KELVORIAN_XRAY_TEST_BIN);
@@ -37,6 +37,7 @@ test('Xray-core validates Kelvorian exports and both reference vlessenc key pair
   let count=0;
   function check(name,options){
     for(const [side,value] of Object.entries(createConfigs({...defaults,...options}))){
+      assert.deepEqual(inspectConfig(value).errors,[],name+'-'+side);
       assert.match(run(['run','-test','-c',file(name+'-'+side,value)]),/Configuration OK/);
       count++;
     }
@@ -67,7 +68,26 @@ test('Xray-core validates Kelvorian exports and both reference vlessenc key pair
     validateEncryptionPair(parseEncryption(decryption,'server'),parseEncryption(encryption,'client'));
     check('reference-'+i,{encryptionMode:'manual',decryption,encryption,security:'none'});
   });
-  assert.equal(count,58);
+  check('xhttp-h2',{network:'xhttp',h2Params:'{"MaxConcurrentStreams":64}'});
+  for(const protocol of ['vless','vmess']){
+    check('multiplex-'+protocol,{protocol,direction:'client',maxInnerConns:'8',maxReuseTimes:'256',
+      xudpMaxInnerConns:'4',xudpMaxReuseTimes:'64',xudpProxyUDP443:'reject'});
+  }
+  for(const protocol of ['vless','vmess','trojan','shadowsocks','http','socks']){
+    const legacy={address:loopback,port:24443};
+    const byId=['vless','vmess'].includes(protocol);
+    if(byId)legacy.users=[{id:defaults.uuid,...(protocol==='vless'?{encryption:'none'}:{security:'auto'})}];
+    else if(protocol==='http'||protocol==='socks')legacy.users=[{user:'demo',pass:'test-only'}];
+    else Object.assign(legacy,{password:'test-only',...(protocol==='shadowsocks'?{method:defaults.method}:{})});
+    const old={outbounds:[{protocol,settings:{[byId?'vnext':'servers']:[legacy]},
+      ...(byId?{mux:{enabled:true,concurrency:8}}:{})}]};
+    const {config,migrated}=importConfig(JSON.stringify(old));
+    assert.ok(migrated);
+    assert.deepEqual(inspectConfig(config).errors,[]);
+    assert.match(run(['run','-test','-c',file('upgraded-'+protocol,config)]),/Configuration OK/);
+    count++;
+  }
+  assert.equal(count,68);
   context.diagnostic(count+' exported configurations accepted by Xray-core '+VERSION);
 });
 
@@ -91,7 +111,7 @@ for(const authentication of ['x25519','mlkem768']){
     const {client,server}=createConfigs({...defaults,...generateEncryptionPair(authentication),encryptionMode:'enabled',
       security:'none',port:String(port),localPort:String(localPort)});
     // Test-only exception to the core's default block on private destinations.
-    server.outbounds[0].settings.finalRules=[{action:'allow',network:'tcp',ip:[loopback+'/32'],port:destination}];
+    server.outbounds[0].settings.firewall=[{action:'allow',network:'tcp',ip:[loopback+'/32'],port:destination}];
     const processes=[['server',server],['client',client]].map(([side,value])=>
       spawn(binary,['run','-c',file(side,value)],{cwd,stdio:'ignore',windowsHide:true}));
     try{

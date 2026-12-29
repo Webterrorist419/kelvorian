@@ -1,11 +1,13 @@
 import {calculateSubnet} from '../lib/subnet.js';
 import {parseEncryption,validateEncryptionPair} from './vless-encryption.js';
 
-export const VERSION='v26.11.9';
+export const VERSION='v26.12.22';
 export const MAX_JSON=512*1024;
 export const inbound=['vless','vmess','trojan','shadowsocks','socks','http','wireguard'];
 export const outbound=[...inbound,'freedom','blackhole'];
 export const transport=['raw','xhttp','ws','grpc','httpupgrade','kcp'];
+export const multiplexLimits={maxInnerConns:32767,xudpMaxInnerConns:32767,maxReuseTimes:2147483647,xudpMaxReuseTimes:2147483647};
+export const udp443Policies=['reject','allow','skip'];
 export const advancedXHTTP={
   ranges:['xPaddingBytes','sessionIDLength','uplinkChunkSize','scMaxEachPostBytes','scMinPostsIntervalMs','scStreamUpServerSecs'],
   strings:['xPaddingKey','xPaddingHeader','xPaddingPlacement','xPaddingMethod','uplinkHTTPMethod','sessionIDPlacement','sessionIDKey','sessionIDTable','seqPlacement','seqKey','uplinkDataPlacement','uplinkDataKey'],
@@ -107,6 +109,7 @@ function stream(d,side,relay,encrypted){
   if(network==='xhttp'){
     if(!['auto','packet-up','stream-up','stream-one'].includes(d.xmode))fail('invalidInput','xmode');
     const x={...s.xhttpSettings,mode:d.xmode};
+    if(d.h2Params?.trim())x.h2Params=at('h2Params',parseConfig,d.h2Params);
     if(d.headers?.trim())x.headers=at('headers',optionsJSON,d.headers);
     const applicable=k=>side==='server'||!xhttpServerOnly.includes(k);
     for(const k of advancedXHTTP.ranges)if(d[k]&&applicable(k))x[k]=at(k,range,d[k]);
@@ -188,11 +191,25 @@ export function createConfigs(d){
     const target=port?{address:remote,port}:null;
     let settings={};
     if(p==='wireguard')settings=wg(d,'client',remote,port);
-    else if(p==='vless')settings={vnext:[{...target,users:[{...account,encryption}]}]};
-    else if(p==='vmess')settings={vnext:[{...target,users:[{...account,security:'auto'}]}]};
-    else if(['shadowsocks','trojan'].includes(p))settings={servers:[{...target,...account}]};
-    else if(['http','socks'].includes(p))settings={servers:[{...target,users:[account]}]};
-    const outgoing={tag:'out',protocol:p,settings};
+    else if(p==='blackhole')settings={firewall:[{action:'block'}]};
+    else if(hasStream(p)){
+      settings={...target,...account};
+      if(p==='vless')settings.encryption=encryption;
+      if(p==='vmess')settings.security='auto';
+      if(p==='vless'||p==='vmess'){
+        const mux={};
+        for(const [key,max] of Object.entries(multiplexLimits)){
+          if(d[key]!=null&&d[key]!=='')mux[key]=at(key,integer,d[key],0,max);
+        }
+        if(d.xudpProxyUDP443){
+          if(!udp443Policies.includes(d.xudpProxyUDP443))fail('invalidInput','xudpProxyUDP443');
+          mux.xudpProxyUDP443=d.xudpProxyUDP443;
+        }
+        if(mux.maxInnerConns||mux.xudpMaxInnerConns)settings.multiplex=mux;
+        else if(mux.maxReuseTimes||mux.xudpMaxReuseTimes||mux.xudpProxyUDP443)fail('invalidInput','maxInnerConns');
+      }
+    }
+    const outgoing={tag:'out',protocol:p==='blackhole'?'freedom':p,settings};
     if(hasStream(p))outgoing.streamSettings=stream(d,'client',remote,!!clientKey);
     configs.client={log:log(),inbounds:[{tag:'local',listen:'127.0.0.1',port:at('localPort',integer,d.localPort,1,65535),protocol:'socks',settings:{udp:false}}],outbounds:[outgoing]};
   }
@@ -205,6 +222,92 @@ function wg(d,side,remote,port){
       ...(d.psk?{preSharedKey:at('psk',key32,d.psk)}:{}),
       ...(server?{}:{endpoint:at('remote',endpoint,(remote.includes(':')?'['+remote+']':remote)+':'+port),keepAlive:25})}]};
 }
+const flatProxies=['vless','vmess','trojan','shadowsocks','http','socks'];
+const usesId=p=>p==='vless'||p==='vmess';
+const legacyKey=p=>usesId(p)?'vnext':'servers';
+
+// Flatten only unambiguous endpoints. Never pick the first account or overwrite an extension.
+function flattenOutbound(settings,protocol){
+  const key=legacyKey(protocol),targets=settings[key];
+  if(!Array.isArray(targets)||targets.length!==1||!object(targets[0]))return;
+  const target={...targets[0]},base={...settings};
+  delete base[key];
+  let account={};
+  if(usesId(protocol)||(['http','socks'].includes(protocol)&&own(target,'users'))){
+    if(!Array.isArray(target.users)||target.users.length!==1||!object(target.users[0]))return;
+    account=target.users[0];
+    delete target.users;
+  }
+  const fields=[...Object.entries(base),...Object.entries(target),...Object.entries(account)];
+  const names=new Set(fields.map(([name])=>name.toLowerCase()));
+  if(names.size!==fields.length||names.has(key))return;
+  return Object.fromEntries(fields);
+}
+
+export function importConfig(text){
+  const config=parseConfig(text);
+  let migrated=false;
+  for(const entry of Array.isArray(config.outbounds)?config.outbounds:[]){
+    if(!object(entry)||!object(entry.settings))continue;
+    const p=entry.protocol;
+    if(flatProxies.includes(p)&&own(entry.settings,legacyKey(p))){
+      const flat=flattenOutbound(entry.settings,p);
+      if(!flat)continue;
+      entry.settings=flat;
+      migrated=true;
+    }
+    const s=entry.settings,m=entry.mux;
+    if(usesId(p)&&object(m)&&!own(s,'multiplex')&&
+       Object.keys(m).every(k=>['enabled','concurrency','xudpConcurrency','xudpProxyUDP443'].includes(k))){
+      if(m.enabled===true&&[m.concurrency,m.xudpConcurrency].every(n=>n===undefined||Number.isInteger(n))){
+        const maxInnerConns=m.concurrency===undefined||m.concurrency===0?128:Math.max(0,m.concurrency);
+        s.multiplex={maxInnerConns,xudpMaxInnerConns:Math.max(0,m.xudpConcurrency??0)};
+        if(own(m,'xudpProxyUDP443'))s.multiplex.xudpProxyUDP443=m.xudpProxyUDP443;
+        delete entry.mux;
+        migrated=true;
+      }else if(m.enabled===false&&Object.keys(m).length===1){
+        delete entry.mux;
+        migrated=true;
+      }
+    }
+    if(['direct','freedom'].includes(p)){
+      if(Array.isArray(s.finalRules)&&!own(s,'firewall')){
+        s.firewall=s.finalRules;delete s.finalRules;migrated=true;
+      }
+      for(const rule of Array.isArray(s.firewall)?s.firewall:[]){
+        if(object(rule)&&own(rule,'blockDelay')&&!own(rule,'delay')){
+          rule.delay=rule.blockDelay;delete rule.blockDelay;migrated=true;
+        }
+      }
+    }
+  }
+  return {config,migrated};
+}
+
+function inspectOutbound(entry,errors,warnings){
+  const s=entry.settings,p=entry.protocol;
+  if(own(entry,'mux'))warnings.add('legacyMux');
+  if(entry.proxySettings!=null)errors.add('legacyProxy');
+  if(flatProxies.includes(p)){
+    if(!object(s)){errors.add('shape');return;}
+    if(own(s,legacyKey(p))){errors.add('legacyOutbound');return;}
+    if(typeof s.address!=='string'||!s.address.trim()||!Number.isInteger(s.port)||!validPorts(s.port))errors.add('shape');
+    if(usesId(p)&&(typeof s.id!=='string'||!s.id.trim()))errors.add('shape');
+  }
+  if(usesId(p)&&s?.multiplex!=null){
+    const m=s.multiplex;
+    if(!object(m)||Object.entries(multiplexLimits).some(([k,max])=>own(m,k)&&(!Number.isInteger(m[k])||m[k]<0||m[k]>max))||
+       own(m,'xudpProxyUDP443')&&!['',...udp443Policies].includes(m.xudpProxyUDP443))errors.add('multiplexInvalid');
+  }
+  if(['freedom','direct'].includes(p)&&s?.firewall!=null){
+    if(!Array.isArray(s.firewall)||s.firewall.some(rule=>{
+      if(!object(rule)||typeof rule.action!=='string')return true;
+      const action=rule.action.toLowerCase();
+      return !['allow','block'].includes(action)||action==='allow'&&(rule.delay!=null||rule.reply!=null||rule.logLevel);
+    }))errors.add('shape');
+  }
+}
+
 export function inspectConfig(config){
   const errors=new Set(),warnings=new Set();
   const tagsBySection={inbounds:new Set(),outbounds:new Set()};
@@ -216,15 +319,17 @@ export function inspectConfig(config){
     for(const entry of entries){
       if(!object(entry)||typeof entry.protocol!=='string'){errors.add('shape');continue;}
       if(entry.settings!==undefined&&!object(entry.settings))errors.add('shape');
-      if(!protocols.includes(entry.protocol))warnings.add('unknownProtocol');
+      if(!protocols.includes(entry.protocol)&&!(section==='outbounds'&&['direct','block'].includes(entry.protocol)))warnings.add('unknownProtocol');
+      if(section==='outbounds')inspectOutbound(entry,errors,warnings);
       if(entry.tag!==undefined&&typeof entry.tag!=='string')errors.add('shape');
       if(entry.tag){if(tags.has(entry.tag))errors.add('duplicateTag');tags.add(entry.tag);}
       if(entry.port!==undefined&&!validPorts(entry.port))errors.add('shape');
-      if(entry.protocol==='vless')inspectVless(entry,section==='inbounds',errors);
+      if(entry.protocol==='vless'&&(section==='inbounds'||!own(entry.settings??{},'vnext')))inspectVless(entry,section==='inbounds',errors,tagsBySection);
       const s=entry.streamSettings;
       if(s!==undefined&&!object(s)){errors.add('shape');continue;}
       if(!s)continue;
       const network=({tcp:'raw',splithttp:'xhttp',mkcp:'kcp'})[s.network]||s.network||'raw',security=s.security||'none';
+      if(network==='xhttp'&&s.xhttpSettings?.h2Params!=null&&!object(s.xhttpSettings.h2Params))errors.add('shape');
       if(!transport.includes(network)||!['none','tls','reality'].includes(security))warnings.add('unknownProtocol');
       else if(security==='reality'&&!['raw','xhttp','grpc'].includes(network))errors.add('incompatible');
       if(security!=='none'&&!object(s[security+'Settings']))warnings.add('securityFields');
@@ -234,6 +339,7 @@ export function inspectConfig(config){
   for(const section of ['routing','dns','log','policy','observatory','reverse']){
     if(own(config,section)&&!object(config[section]))errors.add('shape');
   }
+  if(config.reverse!=null)errors.add('legacyReverse');
   inspectRoutes(config,tagsBySection,errors);
   return {errors:[...errors],warnings:[...warnings]};
 }
@@ -244,25 +350,26 @@ function validPorts(port){
     return min>=1&&max>=min&&max<=65535;
   })&&(typeof port==='string'||Number.isInteger(port));
 }
-function inspectVless(entry,server,errors){
+function inspectVless(entry,server,errors,tags){
   const settings=entry.settings;
   if(!object(settings)){errors.add('shape');return;}
   const users=settings.clients??settings.users;
-  const vnext=settings.vnext;
-  const target=settings.address!==undefined?settings:vnext?.[0];
-  const account=target===settings?settings:target?.users?.[0];
-  const value=server?settings.decryption:account?.encryption;
+  const value=server?settings.decryption:settings.encryption;
+  for(const user of server?(Array.isArray(users)?users:[]):[settings]){
+    if(user?.reverse==null)continue;
+    const {tag,sniffing}=user.reverse;
+    if(typeof tag!=='string'||!tag||server&&sniffing!=null)errors.add('shape');
+    else (server?tags.outbounds:tags.inbounds).add(tag);
+  }
   try{
     const encryption=parseEncryption(value,server?'server':'client');
     if(server){
       if(encryption&&settings.fallbacks!=null)errors.add('incompatible');
       if(users!==undefined&&(!Array.isArray(users)||users.some(user=>!object(user)||!!user.encryption)))errors.add('shape');
     }else{
-      if(target!==settings&&(!Array.isArray(vnext)||vnext.length!==1||!Array.isArray(target?.users)||target.users.length!==1))errors.add('shape');
-      if(typeof target?.address!=='string'||!target.address||!Number.isInteger(target.port)||!validPorts(target.port))errors.add('shape');
-      if(!encryption&&(!entry.streamSettings?.security||entry.streamSettings.security==='none')&&!privateAddress(target?.address)){
+      if(!encryption&&(!entry.streamSettings?.security||entry.streamSettings.security==='none')&&!privateAddress(settings.address)){
         // Xray's private-domain matcher can know about domains unavailable in the browser.
-        if(!target?.address||/^[\d.]+$|:/.test(target.address))errors.add('publicPlain');
+        if(!settings.address||/^[\d.]+$|:/.test(settings.address))errors.add('publicPlain');
       }
     }
   }catch{errors.add('encryptionInvalid');}
@@ -272,7 +379,6 @@ function inspectRoutes(config,tags,errors){
   if((rules!==undefined&&!Array.isArray(rules))||(balancers!==undefined&&!Array.isArray(balancers))){errors.add('shape');return;}
   const destinations=new Set(tags.outbounds);
   for(const key of ['api','metrics'])if(config[key]?.tag)destinations.add(config[key].tag);
-  if(Array.isArray(config.reverse?.portals))for(const portal of config.reverse.portals)if(portal?.tag)destinations.add(portal.tag);
   const balancerTags=new Set(balancers?.map(item=>item?.tag));
   for(const rule of rules??[]){
     if(!object(rule)){errors.add('shape');continue;}

@@ -1,7 +1,7 @@
 import {$,esc,copyText,download,pageData} from '../lib/ui.js';
 import {highlightJSON} from '../lib/json.js';
 import {reportUsage} from '../lib/usage.js';
-import {MAX_JSON,createConfigs,parseConfig,inspectConfig,keyPair,randomKey} from '../xray/model.js';
+import {MAX_JSON,createConfigs,importConfig,inspectConfig,keyPair,randomKey} from '../xray/model.js';
 import {generateEncryptionPair} from '../xray/vless-encryption.js';
 import {tr} from '../xray/fields.js';
 import {action,applicableSettings,connectionRequirements,readFields,renderWizard,steps,updateWizard} from '../xray/wizard.js';
@@ -76,6 +76,7 @@ function mount(locale){
   const docs=$('#xr-documents'), sectionSelect=$('#xr-section-select');
   const opening=new Map(), configs={};
   let step='main', stage='wizard', section='inbounds', active='', compact=false, output='';
+  let migrated=false;
   let preferredSecurity='tls', formTimer, editTimer, wizardError, attempted=false, showErrors=false;
   const on=(key,fn)=>$('#xr-'+key).addEventListener('click',fn);
   const status=message=>{bar.textContent=message;bar.hidden=!message||stage==='wizard';};
@@ -195,7 +196,7 @@ function mount(locale){
     $('#xr-editor-layout').hidden=!data;
     $('#xr-edit-result').disabled=!data;
     status(limit?label('resourceLimit'):editingInvalid?label('fixEditorField'):
-      [...checks.errors,...checks.warnings].map(label).join(' · '));
+      [...checks.errors,...checks.warnings,...(active==='imported'&&migrated?['migrated']:[])].map(label).join(' · '));
     for(const key of ['format','minify','copy','download']){
       const exportButton=['copy','download'].includes(key);
       $('#xr-'+key).disabled=!data||limit||exportButton&&(editingInvalid||checks.errors.length>0);
@@ -308,10 +309,13 @@ function mount(locale){
 
   const load=()=>{
     try{
-      configs.imported=parseConfig($('#xr-source').value);$('#xr-source').value='';
-      active='imported';section='inbounds';
+      const result=importConfig($('#xr-source').value);
+      configs.imported=result.config;migrated=result.migrated;
+      const ambiguous=inspectConfig(result.config).errors.includes('legacyOutbound');
+      if(!ambiguous)$('#xr-source').value='';
+      active='imported';section=ambiguous||!result.config.inbounds?'outbounds':'inbounds';
       for(const path of opening.keys())if(path.startsWith('imported/'))opening.delete(path);
-      redraw(false);$('#xr-import-box').open=false;
+      redraw(false);$('#xr-import-box').open=ambiguous;
       $('#xr-editor-heading').focus();reportUsage('success');
     }catch(error){status(label(error.message));}
   };
