@@ -349,6 +349,34 @@ class Installer:
             raise InstallerError('Ссылка текущего релиза выходит за каталог релизов Kelvorian.')
         return resolved
 
+    def prune_releases(self, current, previous):
+        """Keep both symlink targets and remove only completed installer releases."""
+        root = self.paths.releases
+        if not previous or root.is_symlink() or previous.parent != root or current.parent != root:
+            return
+        if self.current_release() != current or self.paths.previous.resolve() != previous:
+            return
+        mounts = {Path(line.split()[4]) for line in Path('/proc/self/mountinfo').read_text().splitlines()}
+        for old in root.iterdir():
+            if old in (current, previous) or old.is_symlink() or not old.is_dir():
+                continue
+            if not re.fullmatch(r'\d{8}T\d{6}Z-(?:rust\d+|\d+(?:-[a-zA-Z0-9_]+)?)', old.name):
+                continue
+            if any(path.is_relative_to(old) for path in mounts):
+                continue
+            marker = old / '.kelvorian-release'
+            managed = marker.is_file() and not marker.is_symlink() and marker.read_text().strip() == OWNER
+            legacy = (old / '.site-build.json').is_file() or all(
+                (old / name).is_file() for name in ('bin/kelvorian-api', 'bin/kelvorian-bot', 'rust/Cargo.lock'))
+            if not managed and not (legacy and (old / 'dist/sw.js').is_file() and (old / 'dist/en/index.html').is_file()):
+                continue
+            if any((old / name).exists() for name in ('.env', '.local-data', 'analytics.sqlite3', 'advertisements.json')):
+                continue
+            if old.stat().st_mtime_ns >= current.stat().st_mtime_ns:
+                continue
+            shutil.rmtree(old)
+            self.say(f'Удалён старый релиз {old.name}')
+
     def validate_owned_files(self):
         for directory in (self.paths.prefix, self.paths.config_dir, self.paths.data): self.safe_directory(directory)
         state = self.state()
@@ -460,6 +488,7 @@ class Installer:
                 return set(names) - {'__init__.py', 'passwords.py'}
             return set(patterns(directory, names)) | {name for name in names if (Path(directory) / name).resolve() in certificates}
         shutil.copytree(self.source, release, dirs_exist_ok=True, ignore=ignore)
+        atomic_write(release / '.kelvorian-release', OWNER + '\n', 0o600)
         config = json.loads((self.paths.config if self.paths.config.exists() else self.source / 'site.config.json').read_text('utf-8'))
         config.pop('telegramUsername', None)
         config.pop('ads', None)
@@ -472,13 +501,20 @@ class Installer:
         self.runner.run(['bash', 'scripts/build-rust.sh'], cwd=release)
         if old_release and (old_release / '.asset-cache').is_dir():
             self.runner.run(['rsync', '-a', str(old_release / '.asset-cache') + '/', str(release / '.asset-cache') + '/'])
-        self.runner.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=release, env=dict(os.environ, ONNXRUNTIME_NODE_INSTALL='skip'))
+        with tempfile.TemporaryDirectory(prefix='kelvorian-npm-') as npm_cache:
+            self.runner.run(['npm', 'ci', '--no-audit', '--no-fund'], cwd=release, env=dict(os.environ, ONNXRUNTIME_NODE_INSTALL='skip', npm_config_cache=str(npm_cache)))
         self.say('Собираю страницы сайта и офлайн-приложение.')
         self.runner.run(['npm', 'run', 'build'], cwd=release, env=dict(os.environ, KELVORIAN_CONFIG=str(staged_config)))
         if not (release / 'dist/en/index.html').is_file() or not (release / 'dist/sw.js').is_file():
             raise InstallerError('Сборка не создала необходимые файлы. Действующий релиз сохранён.')
+        # Record this build before adding compatibility assets. Do not copy inherited assets indefinitely.
+        assets = release / 'dist/assets'
+        own_assets = sorted(p.relative_to(assets).as_posix() for p in assets.rglob('*') if p.is_file())
+        atomic_write(release / '.build-assets', '\n'.join(own_assets) + '\n')
         if old_release and (old_release / 'dist/assets').is_dir():
-            self.runner.run(['rsync', '-a', '--ignore-existing', '--exclude=telegram-web-app.js', str(old_release / 'dist/assets') + '/', str(release / 'dist/assets') + '/'])
+            manifest = old_release / '.build-assets'
+            selection = ['--files-from=' + str(manifest)] if manifest.is_file() and not manifest.is_symlink() else []
+            self.runner.run(['rsync', '-a', '--ignore-existing', '--exclude=telegram-web-app.js', *selection, str(old_release / 'dist/assets') + '/', str(assets) + '/'])
         self.runner.run(['chown', '-R', 'root:kelvorian', str(release)])
         self.runner.run(['chmod', '-R', 'g+rX,o+rX', str(release)])
         values = read_env(self.paths.env) if self.paths.env.exists() else read_env(self.source / '.env.example')
@@ -557,6 +593,10 @@ class Installer:
         if old_release: self.replace_link(self.paths.previous, old_release)
         state.update(settings=settings.public(), phase='установлено', updated_at=datetime.now(timezone.utc).isoformat())
         self.save_state(state)
+        try:
+            self.prune_releases(release, old_release)
+        except (OSError, RuntimeError) as error:
+            self.say(f'Очистка старых релизов пропущена: {error}')
         self.say('\nKelvorian успешно установлен или обновлён: https://' + settings.domain)
         self.say('Кабинет администратора: https://' + settings.domain + '/admin/')
         self.say('Логин администратора: ' + settings.username)

@@ -59,7 +59,9 @@ class FakeRunner:
                 if '--now' in args: self.active.discard(name)
         if args[:1] == ['rsync']:
             source, destination = Path(args[-2]), Path(args[-1])
-            for file in source.rglob('*'):
+            manifest = next((Path(a.split('=', 1)[1]) for a in args if a.startswith('--files-from=')), None)
+            files = [source / name for name in manifest.read_text().splitlines()] if manifest else source.rglob('*')
+            for file in files:
                 target = destination / file.relative_to(source)
                 if file.is_file() and not target.exists():
                     target.parent.mkdir(parents=True, exist_ok=True)
@@ -201,6 +203,7 @@ class LifecycleTests(unittest.TestCase):
         self.paths.available.write_text(nginx, encoding='utf-8')
         first = self.paths.current.resolve()
         (first / 'dist/assets/old.js').write_text('старый модуль', encoding='utf-8')
+        (first / '.build-assets').write_text('new.js\nold.js\n', encoding='utf-8')
         values = read_env(self.paths.env)
         values['MY_SETTING'] = 'kept'
         atomic_write(self.paths.env, env_text(values), 0o600)
@@ -211,6 +214,37 @@ class LifecycleTests(unittest.TestCase):
         self.assertTrue((self.paths.current / 'dist/assets/old.js').exists())
         self.assertEqual(read_env(self.paths.env)['ADMIN_PASSWORD_HASH'], PASSWORD_HASH)
         self.assertEqual(self.paths.available.read_text('utf-8'), nginx)
+
+    def test_inherited_assets_expire_after_one_update(self):
+        self.installer.install(self.settings)
+        (self.paths.current / 'dist/assets/legacy.js').touch()
+        (self.paths.current / '.build-assets').unlink()
+        self.installer.install(self.settings)
+        self.assertTrue((self.paths.current / 'dist/assets/legacy.js').exists())
+        self.installer.install(self.settings)
+        self.assertFalse((self.paths.current / 'dist/assets/legacy.js').exists())
+        self.assertTrue((self.paths.previous / 'dist/assets/legacy.js').exists())
+
+    def test_rotation_only_after_success(self):
+        self.installer.install(self.settings)
+        first = self.paths.current.resolve()
+        os.utime(first, (1, 1))
+        foreign = self.paths.releases / '20260101T000000Z-8'
+        foreign.mkdir()
+        link = self.paths.releases / '20260101T000000Z-9'
+        link.symlink_to(foreign, target_is_directory=True)
+        self.installer.install(self.settings)
+        second = self.paths.current.resolve()
+        self.installer.health = lambda: False
+        with self.assertRaises(InstallerError):
+            self.installer.install(self.settings)
+        self.assertTrue(first.exists())
+        self.installer.health = lambda: True
+        self.installer.install(self.settings)
+        self.assertFalse(first.exists())
+        self.assertEqual(self.paths.previous.resolve(), second)
+        self.assertTrue(second.is_dir() and self.paths.current.is_dir())
+        self.assertTrue(link.is_symlink() and foreign.is_dir())
 
     def test_legacy_site_migration_preserves_listen_addresses(self):
         self.installer.install(self.settings)
